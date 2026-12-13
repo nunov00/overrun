@@ -1947,8 +1947,8 @@ function tapAt(ev) {
   const now = performance.now(), empty = !S.build && !S.grid.has(x + ',' + y);
   if (empty && Z > 1.01 && lastTap && now - lastTap.t < 320 && lastTap.x === x && lastTap.y === y) { lastTap = null; resetZoom(); return; }
   const t = S.grid.get(x + ',' + y);
-  // a quick second tap on the same defense upgrades it (the first tap already selected it)
-  if (t && lastTap && lastTap.tw === t && now - lastTap.t < 420) { lastTap = null; S.build = null; S.sel = t; quickUpgrade(t); return; }
+  // a quick second tap on the same defense upgrades it and closes the panel the first tap opened
+  if (t && lastTap && lastTap.tw === t && now - lastTap.t < 420) { lastTap = null; S.build = null; S.sel = null; quickUpgrade(t); refreshUI(); return; }
   lastTap = empty ? { t: now, x, y } : t ? { t: now, x, y, tw: t } : null;
   if (t) { S.build = null; S.sel = S.sel === t ? null : t; refreshUI(true); return; }
   if (S.build) {
