@@ -766,6 +766,12 @@ function upgrade(t) {
   const c = t.T.cost[t.lv + 1]; if (S.cash < c) return;
   S.cash -= c; t.spent += c; t.lv++; S.ups++; boosts(); learned = true; try { localStorage.setItem('dustline-upgraded', '1'); } catch (e) {} ring(t.x, t.y, 1, t.T.color, .5); burst(t.x, t.y, '#b6ff3b', 12); sfx('upgrade'); refreshUI();
 }
+function quickUpgrade(t) {
+  if (t.lv >= 2) { addText(t.x, Math.max(t.y - .3, .8), 'Max level', '#9fb3ff'); refreshUI(); return; }
+  const c = t.T.cost[t.lv + 1];
+  if (S.cash < c) { addText(t.x, Math.max(t.y - .3, .8), 'Need ' + c, '#ff4d6d'); ring(t.x, t.y, .6, '#ff4d6d', .35); refreshUI(); return; }
+  upgrade(t); addText(t.x, Math.max(t.y - .3, .8), 'Level ' + (t.lv + 1), '#b6ff3b');
+}
 function sell(t) {
   if (!t) return;
   const v = Math.floor(t.spent * .7); S.cash += v; S.sold++;
@@ -1902,7 +1908,8 @@ shop.addEventListener('click', e => {
 });
 function tileAt(ev) { const r = cv.getBoundingClientRect(); return [Math.floor((ev.clientX - r.left + OX) / TS), Math.floor((ev.clientY - r.top + OY) / TS)]; }
 // Gestures: a tap builds/selects (acted on when the finger lifts), dragging one finger moves the map,
-// two fingers pinch to zoom and move it, a double tap on empty ground (or the reset button) zooms back out.
+// two fingers pinch to zoom and move it, a double tap on empty ground (or the reset button) zooms back out,
+// and a double tap on a defense upgrades it.
 // A mouse wheel zooms too.
 const ptrs = new Map(); let gest = null, lastTap = null;
 const spot = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
@@ -1931,6 +1938,7 @@ function ptrUp(ev) {
   if (!ptrs.size) gest = null; else if (gest && gest.k === 'pinch') gest = { k: 'done' };
 }
 cv.addEventListener('pointerup', ptrUp); cv.addEventListener('pointercancel', ptrUp);
+cv.addEventListener('dblclick', ev => ev.preventDefault()); // never let a double tap zoom the page
 cv.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hover = null; });
 cv.addEventListener('wheel', ev => { ev.preventDefault(); const [x, y] = spot(ev); setZoom(Z * Math.exp(-ev.deltaY * .002), x, y); }, { passive: false });
 function tapAt(ev) {
@@ -1938,8 +1946,10 @@ function tapAt(ev) {
   const [x, y] = tileAt(ev); hover = [x, y];
   const now = performance.now(), empty = !S.build && !S.grid.has(x + ',' + y);
   if (empty && Z > 1.01 && lastTap && now - lastTap.t < 320 && lastTap.x === x && lastTap.y === y) { lastTap = null; resetZoom(); return; }
-  lastTap = empty ? { t: now, x, y } : null;
   const t = S.grid.get(x + ',' + y);
+  // a quick second tap on the same defense upgrades it (the first tap already selected it)
+  if (t && lastTap && lastTap.tw === t && now - lastTap.t < 320) { lastTap = null; S.build = null; S.sel = t; quickUpgrade(t); return; }
+  lastTap = empty ? { t: now, x, y } : t ? { t: now, x, y, tw: t } : null;
   if (t) { S.build = null; S.sel = S.sel === t ? null : t; refreshUI(true); return; }
   if (S.build) {
     if (canBuild(x, y)) {
@@ -2134,7 +2144,7 @@ function showOverlay(kind) {
     const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
     box.innerHTML = `<h1>Dustline</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
       <canvas id="lineup" width="720" height="380"></canvas>
-      <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Each defense has its own range, power and trick.</li><li><b>Tap a built defense to upgrade it</b> up to level 3. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
+      <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Each defense has its own range, power and trick.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
       ${resumeBtn}${levelList()}${runsBtn}`;
     box.insertAdjacentHTML('afterbegin', '<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>');
   } else if (kind === 'pause') {
