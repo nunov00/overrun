@@ -24,7 +24,7 @@ jobs:
           cp index.html manifest.webmanifest sw.js _site/
           cp -r icons _site/
           # New cache name each deploy so phones drop the old copy.
-          sed -i "s/dustline-v1/dustline-${GITHUB_SHA::8}/" _site/sw.js
+          sed -i -E "s/dustline-v[0-9]+/dustline-${GITHUB_SHA::8}/" _site/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
