@@ -86,6 +86,11 @@ button:disabled{opacity:.45;cursor:default}
 #up.nudge{animation:nudge 1s infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 4px #b6ff3b66}}
 #sell{background:#3e1a22;border-color:#7a3040}
+#specs p{margin:0 0 4px;font-size:13px;color:var(--gold);text-align:center}
+#specs div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+#specs button{white-space:normal;line-height:1.15;padding:6px;min-height:52px;font-size:14px;background:#2a5a10;border-color:#6fbf2a;color:#f2ffe0}
+#specs button small{display:block;font-size:11px;font-weight:400;opacity:.85}
+#specs button:disabled{background:#173a4a;border-color:#2b7fa0;color:#9fb3c8}
 #acts button{white-space:nowrap;padding:0 6px}
 #x{width:44px;padding:0;flex:none}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:#120810d9;z-index:5;padding:20px}
@@ -199,6 +204,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
     <div id="info">
       <header><canvas id="iic" width="76" height="76"></canvas><div><h3 id="iname"></h3><p id="idesc"></p></div><button id="x" aria-label="Close">&#x2715;</button></header>
       <div id="stats"></div>
+      <div id="specs" hidden><p>Level 3: pick a specialty</p><div><button id="sp0"></button><button id="sp1"></button></div></div>
       <div id="acts"><button id="up"></button><button id="sell"></button><button id="aim"></button></div>
     </div>
   </div>
@@ -565,6 +571,28 @@ const TOWERS = {
   // support: boosts the damage of defenses in range and reveals cloaked shades. Boosts don't stack.
   beacon: { name: 'Beacon', short: 'Beacon', desc: 'Boosts the damage of nearby defenses and reveals cloaked Shades in range.', color: '#b98cff', cost: [100, 90, 140], dmg: [0, 0, 0], range: [2, 2.3, 2.6], rate: [0, 0, 0], boost: [.25, .35, .5], kind: 'boost', air: false }
 };
+/* Specialties: upgrading a defense to level 3 asks the player to pick one of two. Each one changes
+   that defense's level-3 stats (x = multiply, + = add). Upgrading without a pick (the test players)
+   gives the plain level 3. */
+const SPECS = {
+  pulse:  [{ name: 'Rapid fire', desc: 'Shoots 40% faster', rate: ['x', .6], dmg: ['x', .9] }, { name: 'Long barrel', desc: 'More range and harder hits', range: ['+', .9], dmg: ['x', 1.2] }],
+  frost:  [{ name: 'Deep freeze', desc: 'Slows aliens much more', slow: ['+', .15], range: ['+', .3] }, { name: 'Frostbite', desc: 'Chill does triple damage', dmg: ['x', 3] }],
+  arc:    [{ name: 'Storm', desc: 'Lightning jumps to 4 more aliens', chain: ['+', 4] }, { name: 'Overcharge', desc: 'Each bolt hits 60% harder', dmg: ['x', 1.6] }],
+  mortar: [{ name: 'Big shells', desc: 'Much wider blasts', splash: ['+', .6], dmg: ['x', 1.1] }, { name: 'Autoloader', desc: 'Fires 40% faster', rate: ['x', .6] }],
+  rail:   [{ name: 'Heavy lance', desc: 'Hits 50% harder', dmg: ['x', 1.5] }, { name: 'Repeater', desc: 'Fires 40% faster', rate: ['x', .6] }],
+  laser:  [{ name: 'Focus', desc: 'Burns much hotter when locked on', heat: ['+', 2] }, { name: 'Wide lens', desc: 'More range, quicker warm-up', range: ['+', .9], warm: ['=', 1.5] }],
+  beacon: [{ name: 'Amplifier', desc: 'Boosts nearby defenses +75%', boost: ['+', .25] }, { name: 'Watchtower', desc: 'Much wider boost and reveal range', range: ['+', 1.2] }]
+};
+function specT(base, i) {
+  const S2 = (SPECS[Object.keys(TOWERS).find(k => TOWERS[k] === base)] || [])[i]; if (!S2) return base;
+  const T = Object.assign({}, base);
+  for (const [k, v] of Object.entries(S2)) {
+    if (!Array.isArray(v)) continue; const [op, n] = v;
+    if (Array.isArray(T[k])) { T[k] = T[k].slice(); T[k][2] = +(op === 'x' ? T[k][2] * n : op === '+' ? T[k][2] + n : n).toFixed(2); }
+    else T[k] = op === 'x' ? T[k] * n : op === '+' ? T[k] + n : n;
+  }
+  return T;
+}
 const ORDER = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon'];
 // the classic five; a level lists its own defenses in LV.towers, otherwise it gets these
 const CLASSIC = ['pulse', 'frost', 'arc', 'mortar', 'rail'];
@@ -784,17 +812,21 @@ function setTips(on) { tipsOn = on; try { localStorage.setItem('dustline-tips', 
 let spedUp = false; try { spedUp = localStorage.getItem('dustline-sped') === '1'; } catch (e) {}
 let learned = false; try { learned = localStorage.getItem('dustline-upgraded') === '1'; } catch (e) {}
 const canUp = t => t.lv < 2 && S.cash >= t.T.cost[t.lv + 1];
-function upgrade(t) {
+function upgrade(t, spec) {
   if (!t || t.lv >= 2) return;
   const c = t.T.cost[t.lv + 1]; if (S.cash < c) return;
-  S.cash -= c; t.spent += c; t.lv++; S.ups++; boosts(); learned = true; try { localStorage.setItem('dustline-upgraded', '1'); } catch (e) {} ring(t.x, t.y, 1, t.T.color, .5); burst(t.x, t.y, '#b6ff3b', 12); sfx('upgrade'); refreshUI();
+  S.cash -= c; t.spent += c; t.lv++;
+  if (t.lv === 2 && spec != null && SPECS[t.type] && SPECS[t.type][spec]) { t.spec = spec; t.T = specT(TOWERS[t.type], spec); addText(t.x, Math.max(t.y - .7, .6), SPECS[t.type][spec].name, '#ffd166'); }
+  pickSpec = false; S.ups++; boosts(); learned = true; try { localStorage.setItem('dustline-upgraded', '1'); } catch (e) {} ring(t.x, t.y, 1, t.T.color, .5); burst(t.x, t.y, '#b6ff3b', 12); sfx('upgrade'); refreshUI();
 }
 function quickUpgrade(t) {
   if (t.lv >= 2) { addText(t.x, Math.max(t.y - .3, .8), 'Max level', '#9fb3ff'); refreshUI(); return; }
   const c = t.T.cost[t.lv + 1];
   if (S.cash < c) { addText(t.x, Math.max(t.y - .3, .8), 'Need ' + c, '#ff4d6d'); ring(t.x, t.y, .6, '#ff4d6d', .35); refreshUI(); return; }
+  if (t.lv === 1 && SPECS[t.type]) { S.sel = t; pickSpec = true; specFor = t; refreshUI(true); return; }
   upgrade(t); addText(t.x, Math.max(t.y - .3, .8), 'Level ' + (t.lv + 1), '#b6ff3b');
 }
+let pickSpec = false, specFor = null;
 function sell(t) {
   if (!t) return;
   const v = Math.floor(t.spent * .7); S.cash += v; S.sold++;
@@ -1879,11 +1911,12 @@ function refreshUI(force) {
   info.classList.toggle('on', !!t); if (t) info.classList.toggle('top', t.y * TS - OY > VH * .55);
   if (t) {
     const T = t.T, lv = t.lv, nx = lv < 2 ? lv + 1 : null;
-    const key = [t.gx, t.gy, lv, t.aim, t.boost, S.cash >= (nx ? T.cost[nx] : 1e9)].join();
+    if (t !== specFor) pickSpec = false;
+    const key = [t.gx, t.gy, lv, t.aim, t.boost, S.cash >= (nx ? T.cost[nx] : 1e9), pickSpec].join();
     if (key !== lastKey || force) {
       lastKey = key;
       icon($('iic'), t.type, lv);
-      $('iname').textContent = T.name + ' · level ' + (lv + 1);
+      $('iname').textContent = T.name + ' · level ' + (lv + 1) + (t.spec != null && SPECS[t.type] ? ' · ' + SPECS[t.type][t.spec].name : '');
       $('idesc').textContent = T.desc + (t.boost ? ` Boosted +${Math.round(t.boost * 100)}% by a beacon.` : '');
       const st = T.kind === 'boost' ? [['Boost', T.boost.map(v => '+' + Math.round(v * 100) + '%')], ['Range', T.range], ['Reveals', ['Shades', 'Shades', 'Shades']]]
         : T.kind === 'laser' ? [['Dmg/s', T.dmg.map(v => Math.round(v * (1 + (t.boost || 0))))], ['Range', T.range], ['Heats to', T.heat.map(v => 'x' + v)]]
@@ -1896,6 +1929,11 @@ function refreshUI(force) {
       $('stats').innerHTML = st.map(([n, a]) => `<span>${n}<b>${a[lv]}${nx ? ` <em>→ ${a[nx]}</em>` : ''}</b></span>`).join('');
       const up = $('up');
       if (nx) { up.textContent = 'Upgrade · ' + T.cost[nx]; up.disabled = S.cash < T.cost[nx]; } else { up.textContent = 'Max level'; up.disabled = true; }
+      // level 3 needs a specialty: the Upgrade button opens the two choices
+      const sp = nx === 2 && SPECS[t.type], show = !!sp && pickSpec;
+      $('specs').hidden = !show;
+      if (sp) up.textContent = show ? 'Choose above' : 'Level 3 · ' + T.cost[nx];
+      if (show) for (const i of [0, 1]) { const b = $('sp' + i); b.innerHTML = `${sp[i].name} · ${T.cost[nx]}<small>${sp[i].desc}</small>`; b.disabled = S.cash < T.cost[nx]; }
       up.classList.toggle('nudge', !learned && !!nx && S.cash >= T.cost[nx]);
       $('sell').textContent = 'Sell +' + Math.floor(t.spent * .7);
       const aim = $('aim'); aim.textContent = AIM_LABEL[t.aim]; aim.disabled = T.kind === 'aura' || T.kind === 'boost'; if (T.kind === 'aura' || T.kind === 'boost') aim.textContent = 'Area';
@@ -1971,7 +2009,7 @@ function tapAt(ev) {
   if (empty && Z > 1.01 && lastTap && now - lastTap.t < 320 && lastTap.x === x && lastTap.y === y) { lastTap = null; resetZoom(); return; }
   const t = S.grid.get(x + ',' + y);
   // a quick second tap on the same defense upgrades it and closes the panel the first tap opened
-  if (t && lastTap && lastTap.tw === t && now - lastTap.t < 420) { lastTap = null; S.build = null; S.sel = null; quickUpgrade(t); refreshUI(); return; }
+  if (t && lastTap && lastTap.tw === t && now - lastTap.t < 420) { lastTap = null; S.build = null; S.sel = null; quickUpgrade(t); refreshUI(true); return; }
   lastTap = empty ? { t: now, x, y } : t ? { t: now, x, y, tw: t } : null;
   if (t) { S.build = null; S.sel = S.sel === t ? null : t; refreshUI(true); return; }
   if (S.build) {
@@ -1986,7 +2024,8 @@ $('x').onclick = () => { S.sel = null; refreshUI(); };
 $('zoomr').onclick = () => resetZoom();
 $('hint').onclick = () => { hintClosed = true; if (hintTip) markTip(hintTip); refreshUI(); };
 $('spdtip').onclick = () => { spdTipAt = 1; refreshUI(); };
-$('up').onclick = () => upgrade(S.sel);
+$('up').onclick = () => { const t = S.sel; if (t && t.lv === 1 && SPECS[t.type]) { pickSpec = !pickSpec; specFor = t; refreshUI(true); } else upgrade(t); };
+for (const i of [0, 1]) $('sp' + i).onclick = () => { const t = S.sel; if (t) { upgrade(t, i); refreshUI(true); } };
 $('sell').onclick = () => sell(S.sel);
 $('aim').onclick = () => { const t = S.sel; if (!t) return; t.aim = AIMS[(AIMS.indexOf(t.aim) + 1) % AIMS.length]; refreshUI(); };
 $('wave').onclick = () => launch();
@@ -2008,7 +2047,7 @@ addEventListener('keydown', ev => {
 const BALANCE = 'b6', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function snapshot(result) {
-  const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1); alive[k] = (alive[k] || 0) + 1; }
+  const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1) + (t.spec != null && SPECS[t.type] ? ' ' + SPECS[t.type][t.spec].name : ''); alive[k] = (alive[k] || 0) + 1; }
   const worst = Object.entries(S.leaks).sort((a, b) => b[1] - a[1])[0];
   return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst[0]].name : null };
 }
@@ -2025,7 +2064,7 @@ const SAVE_KEY = 'dustline-save';
 function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ id: LV.id, diff: S.diff, endless: !!S.endless, wave: S.wave, cash: S.cash, lives: S.lives, kills: S.kills, t: S.t, started: S.started, built: S.built, ups: S.ups, leaks: S.leaks, sold: S.sold,
-      towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent]) }));
+      towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent, t.spec]) }));
   } catch (e) {}
 }
 function loadSave() { try { const g = JSON.parse(localStorage.getItem(SAVE_KEY)); return g && LEVELS.findIndex(L => L.id === g.id) >= 0 ? g : null; } catch (e) { return null; } }
@@ -2036,9 +2075,10 @@ function resumeGame() {
   if (DIFFS[g.diff]) S.diff = g.diff;
   if (g.endless) { S.endless = true; S.wave = g.wave; topUpEndless(); }
   Object.assign(S, { wave: g.wave, cash: g.cash, lives: g.lives, kills: g.kills, t: g.t, started: g.started, built: g.built || {}, ups: g.ups || 0, leaks: g.leaks || {}, sold: g.sold || 0, timer: WAVE_GAP });
-  for (const [type, x, y, lv, aim, spent] of g.towers) {
+  for (const [type, x, y, lv, aim, spent, spec] of g.towers) {
     const T = TOWERS[type]; if (!T || !roster().includes(type) || !canBuild(x, y)) continue;
     const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim, flash: 0, born: -9 };
+    if (lv === 2 && spec != null && SPECS[type] && SPECS[type][spec]) { t.spec = spec; t.T = specT(T, spec); }
     S.towers.push(t); S.grid.set(x + ',' + y, t);
   }
   boosts();
@@ -2251,7 +2291,7 @@ window.dustline = {
   saveGame, resumeGame,
   get S() { return S; }, get WAVES() { return WAVES; }, get ROAD() { return ROAD; }, get COLS() { return COLS; }, get ROWS() { return ROWS; },
   get ROUTES() { return ROUTES; }, get SKY() { return SKY; }, get Z() { return Z; }, get LEVEL() { return LEVEL; }, get ROSTER() { return roster(); }, LEVELS, TOWERS, FOES,
-  load(i) { loadLevel(i); newGame(); resize(); }, setDifficulty(d) { setDiff(d); }, startEndless, endlessWave, get DIFF() { return DIFF; }, DIFFS, setZoom, canBuild, step, build, launch, upgrade, sell, newGame
+  load(i) { loadLevel(i); newGame(); resize(); }, setDifficulty(d) { setDiff(d); }, startEndless, endlessWave, SPECS, get DIFF() { return DIFF; }, DIFFS, setZoom, canBuild, step, build, launch, upgrade, sell, newGame
 };
 }
 </script>
