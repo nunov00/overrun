@@ -99,6 +99,15 @@ button:disabled{opacity:.45;cursor:default}
 #ov .box{position:relative}
 #ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:var(--line);box-shadow:none;color:var(--cyan)}
 #ov #gear svg{width:22px;height:22px}
+#ov .achs{display:grid;gap:6px;text-align:left}
+#ov .ach{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.6}
+#ov .ach.on{opacity:1;border-color:#ffd23a88}
+#ov .ach i{font-style:normal;font-size:22px;color:var(--gold)}
+#ov .ach b{display:block;font-size:15px}#ov .ach small{display:block;font-size:12px;color:var(--dim);line-height:1.3}
+#ov .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;margin-bottom:8px}
+#ov .sgrid span{padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--dim)}#ov .sgrid b{display:block;font-size:18px;color:var(--ink)}
+#ov .achnew{display:grid;gap:6px;margin:4px 0 10px}#ov .achnew b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+#ov .achnew{font-weight:700}#ov .achnew small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
 #ov h1{font-size:44px;line-height:1.05;margin:0 0 6px;letter-spacing:.02em;color:var(--acid);text-shadow:0 0 24px #b6ff3b55}
 #ov h2{font-size:30px;line-height:1.05;margin:0 0 8px}
 #ov p{margin:0 0 10px;color:var(--dim)}
@@ -2073,7 +2082,72 @@ function snapshot(result) {
   return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst[0]].name : null };
 }
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY)) || []; } catch (e) { return []; } }
-function pushRun(r) { try { const a = loadRuns(); a.push(r); localStorage.setItem(RUNS_KEY, JSON.stringify(a.slice(-200))); localStorage.removeItem(CUR_KEY); } catch (e) {} }
+function pushRun(r) { countRun(r); try { const a = loadRuns(); a.push(r); localStorage.setItem(RUNS_KEY, JSON.stringify(a.slice(-200))); localStorage.removeItem(CUR_KEY); } catch (e) {} }
+
+/* ---------- Lifetime stats and achievements (kept on this device, carried by transfer codes) ---------- */
+const STATS_KEY = 'dustline-stats', ACH_KEY = 'dustline-ach';
+const blankStats = () => ({ runs: 0, wins: 0, losses: 0, kills: 0, built: 0, upgrades: 0, minutes: 0, waves: 0, flawless: 0, hardWins: 0, specWins: 0, smallWins: 0, pureWins: 0, seen: {} });
+function loadStats() { try { const v = JSON.parse(localStorage.getItem(STATS_KEY)); if (v) return Object.assign(blankStats(), v); } catch (e) {} return null; }
+// a run that was quit and later resumed is logged twice; `seen` remembers what each run (by start time) already added
+function addRun(st, r) {
+  if (!r) return;
+  const built = Object.values(r.built || {}).reduce((a, b) => a + b, 0), waves = Math.max(0, r.result === 'win' ? r.wave : r.wave - 1);
+  const key = r.when || ('x' + st.runs), was = st.seen[key] || { kills: 0, built: 0, upgrades: 0, minutes: 0, waves: 0 };
+  const now = { kills: r.kills || 0, built, upgrades: r.upgrades || 0, minutes: r.minutes || 0, waves };
+  for (const k of Object.keys(now)) st[k] += Math.max(0, now[k] - was[k]);
+  st.seen[key] = now; const ks = Object.keys(st.seen); for (const k of ks.slice(0, Math.max(0, ks.length - 60))) delete st.seen[k];
+  if (!st.seen[key + ':n']) { st.seen[key + ':n'] = 1; st.runs++; }
+  if (st.seen[key + ':' + r.result]) return; st.seen[key + ':' + r.result] = 1;
+  if (r.result === 'win') {
+    st.wins++;
+    if (r.lives >= 20) st.flawless++;
+    if (r.difficulty === 'Hard') st.hardWins++;
+    if (Object.keys(r.finalDefenses || {}).some(k => / L3 /.test(k))) st.specWins++;
+    if (built <= 8) st.smallWins++;
+    if (!r.upgrades) st.pureWins++;
+  } else if (r.result === 'lose') st.losses++;
+}
+function getStats() {
+  let st = loadStats();
+  if (!st) { st = blankStats(); for (const r of loadRuns()) addRun(st, r); try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch (e) {} }
+  return st;
+}
+const ACHS = [
+  { id: 'first', name: 'First contact', desc: 'Win any level', test: st => st.wins >= 1 },
+  { id: 'flawless', name: 'Untouchable', desc: 'Win a level without losing a single life', test: st => st.flawless >= 1 },
+  { id: 'hard', name: 'Hardened', desc: 'Win a level on Hard', test: st => st.hardWins >= 1 },
+  { id: 'spec', name: 'Specialist', desc: 'Win with a level-3 specialty defense on the board', test: st => st.specWins >= 1 },
+  { id: 'small', name: 'Minimalist', desc: 'Win a level building 8 defenses or fewer', test: st => st.smallWins >= 1 },
+  { id: 'pure', name: 'Old school', desc: 'Win a level without upgrading anything', test: st => st.pureWins >= 1 },
+  { id: 'stars5', name: 'Star general', desc: 'Get 3 stars on 5 levels', test: (st, p) => Object.values(p.stars).filter(n => n >= 3).length >= 5, prog: (st, p) => [Object.values(p.stars).filter(n => n >= 3).length, 5] },
+  { id: 'all', name: 'Every colony saved', desc: 'Beat every level that exists today', test: (st, p) => LEVELS.every(L => p.stars[L.id]), prog: (st, p) => [LEVELS.filter(L => p.stars[L.id]).length, LEVELS.length] },
+  { id: 'daily3', name: 'Daily driver', desc: 'Beat 3 of the daily levels', test: (st, p) => LEVELS.filter(L => L.daily && p.stars[L.id]).length >= 3, prog: (st, p) => [LEVELS.filter(L => L.daily && p.stars[L.id]).length, 3] },
+  { id: 'endless25', name: 'Marathon', desc: 'Hold 25 waves in endless mode', test: (st, p) => Math.max(0, ...Object.values(p.endless || {})) >= 25, prog: (st, p) => [Math.max(0, ...Object.values(p.endless || {})), 25] },
+  { id: 'k1000', name: 'Exterminator', desc: 'Destroy 1,000 aliens', test: st => st.kills >= 1000, prog: st => [st.kills, 1000] },
+  { id: 'k10000', name: 'Hive breaker', desc: 'Destroy 10,000 aliens', test: st => st.kills >= 10000, prog: st => [st.kills, 10000] },
+  { id: 'b250', name: 'Engineer', desc: 'Build 250 defenses', test: st => st.built >= 250, prog: st => [st.built, 250] }
+];
+function loadAch() { try { return JSON.parse(localStorage.getItem(ACH_KEY)) || {}; } catch (e) { return {}; } }
+let newAch = [];
+// checks every achievement and returns the ones unlocked just now
+function checkAch() {
+  const st = getStats(), p = loadProg(), got = loadAch(), fresh = [];
+  for (const a of ACHS) if (!got[a.id] && a.test(st, p)) { got[a.id] = stamp(); fresh.push(a); }
+  if (fresh.length) try { localStorage.setItem(ACH_KEY, JSON.stringify(got)); } catch (e) {}
+  return fresh;
+}
+function countRun(r) { try { const st = getStats(); addRun(st, r); localStorage.setItem(STATS_KEY, JSON.stringify(st)); newAch.push(...checkAch()); } catch (e) {} }
+const achHtml = () => { const a = newAch; newAch = []; return a.length ? `<div class="achnew">${a.map(x => `<b>Achievement unlocked</b>${x.name}<small>${x.desc}</small>`).join('')}</div>` : ''; };
+function showAchievements(back) {
+  checkAch(); newAch = [];
+  const st = getStats(), p = loadProg(), got = loadAch(), box = $('ovbox'), n = ACHS.filter(a => got[a.id]).length;
+  const fmt = v => Math.round(v).toLocaleString('en-US');
+  const stats = [['Aliens destroyed', fmt(st.kills)], ['Levels won', st.wins], ['Colonies lost', st.losses], ['Waves held', fmt(st.waves)], ['Defenses built', fmt(st.built)], ['Upgrades', fmt(st.upgrades)], ['Stars', Object.values(p.stars).reduce((a, b) => a + b, 0) + ' / ' + LEVELS.length * 3], ['Time played', st.minutes >= 60 ? (st.minutes / 60).toFixed(1) + ' h' : Math.round(st.minutes) + ' min']];
+  box.innerHTML = `<h2>Achievements</h2><p>${n} of ${ACHS.length} unlocked</p><div class="achs">${ACHS.map(a => { const on = !!got[a.id], pr = !on && a.prog ? a.prog(st, p) : null;
+    return `<div class="ach${on ? ' on' : ''}"><i>${on ? '★' : '☆'}</i><span><b>${a.name}</b><small>${a.desc}${pr ? ` · ${fmt(Math.min(pr[0], pr[1]))} / ${fmt(pr[1])}` : ''}</small></span></div>`; }).join('')}</div>
+    <h3 style="margin:16px 0 6px">Your stats</h3><div class="sgrid">${stats.map(([k, v]) => `<span>${k}<b>${v}</b></span>`).join('')}</div><button id="xback" class="alt">Back</button>`;
+  $('xback').onclick = back; $('ov').scrollTop = 0; box.scrollTop = 0;
+}
 function saveCurrent() { if (!S.started) S.started = stamp(); try { localStorage.setItem(CUR_KEY, JSON.stringify(snapshot('quit'))); } catch (e) {} }
 addEventListener('visibilitychange', () => { if (document.hidden && S && S.wave > 0 && !S.over) saveCurrent(); });
 // a run that was still going when the page closed counts as a quit
@@ -2145,7 +2219,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 /* Transfer code: progress lives in each browser separately (Safari, the home-screen app and other
    devices each have their own), and deleting the home-screen app deletes its copy. The code carries
    stars, skipped-ahead levels and the "already learned" flags, and loading it merges (best stars win). */
-const XFER_FLAGS = ['dustline-upgraded', 'dustline-sped', 'dustline-tips', 'dustline-muted', 'dustline-music', 'dustline-diff'];
+const XFER_FLAGS = ['dustline-upgraded', 'dustline-sped', 'dustline-tips', 'dustline-muted', 'dustline-music', 'dustline-diff', 'dustline-stats', 'dustline-ach'];
 function exportCode() {
   const p = loadProg(), f = {}; try { for (const k of XFER_FLAGS) { const v = localStorage.getItem(k); if (v != null) f[k] = v; } } catch (e) {}
   const json = JSON.stringify({ v: 1, s: p.stars, o: p.open || {}, d: p.diff || {}, f });
@@ -2229,7 +2303,7 @@ function showOverlay(kind) {
     box.innerHTML = `<h1>Dustline</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
       <canvas id="lineup" width="720" height="380"></canvas>
       <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Each defense has its own range, power and trick.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
-      ${resumeBtn}${levelList()}${runsBtn}`;
+      ${resumeBtn}${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
     box.insertAdjacentHTML('afterbegin', '<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>');
   } else if (kind === 'pause') {
     S.paused = true;
@@ -2237,15 +2311,15 @@ function showOverlay(kind) {
       <button id="restart" class="alt">Restart this level</button><button id="menu" class="alt">All levels</button><div class="row" style="margin-top:8px"><button id="snd" class="alt" style="margin:0">Sound effects: ${muted ? 'off' : 'on'}</button><button id="mus" class="alt" style="margin:0">Music: ${musicOn ? 'on' : 'off'}</button></div><button id="tipsb" class="alt" style="margin-top:8px;width:100%">Show tips: ${tipsOn ? 'on' : 'off'}</button>`;
   } else if (kind === 'lose' && S.endless) {
     pushRun(snapshot('endless')); clearSave();
-    const prev = endlessBest(LV.id), best = saveEndless(), reached = S.wave - 1;
-    box.innerHTML = `<h2>Endless run over</h2><p>${LV.name} (${diffOf().name}): you held ${reached} waves and destroyed ${S.kills} aliens.${reached > prev ? ' That is a new best!' : ' Your best is ' + best + ' waves.'}</p><button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
+    const prev = endlessBest(LV.id), best = saveEndless(), reached = S.wave - 1; newAch.push(...checkAch());
+    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held ${reached} waves and destroyed ${S.kills} aliens.${reached > prev ? ' That is a new best!' : ' Your best is ' + best + ' waves.'}</p><button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
   } else if (kind === 'lose') {
     pushRun(snapshot('lose')); clearSave();
-    box.innerHTML = `<h2>The colony fell</h2><p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.${S.diff !== 'easy' ? ' Easy mode is on the level list if you want a gentler try.' : ''}</p><button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
+    box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.${S.diff !== 'easy' ? ' Easy mode is on the level list if you want a gentler try.' : ''}</p><button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
   } else if (kind === 'win') {
     pushRun(snapshot('win')); clearSave();
-    const n = starsFor(S.lives, LV.lives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank);
-    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div><p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.lives} of ${LV.lives} lives left.${n < 3 ? ' Keep at least ' + Math.ceil(LV.lives * .9) + ' lives for 3 stars.' : ''}${hasNext ? '' : ' That was the last level. You saved every colony!'}</p>
+    const n = starsFor(S.lives, LV.lives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
+    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.lives} of ${LV.lives} lives left.${n < 3 ? ' Keep at least ' + Math.ceil(LV.lives * .9) + ' lives for 3 stars.' : ''}${hasNext ? '' : ' That was the last level. You saved every colony!'}</p>
       ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}<button id="endless" class="alt">Keep going: endless mode${endlessBest(LV.id) ? ' · best ' + endlessBest(LV.id) : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
   }
   $('ov').hidden = false; $('ov').scrollTop = 0; box.scrollTop = 0;
@@ -2254,6 +2328,7 @@ function showOverlay(kind) {
   if ($('xfer')) $('xfer').onclick = () => showTransfer(() => showOverlay(kind));
   if ($('gear')) $('gear').onclick = () => showSettings(() => showOverlay(kind));
   if ($('runs')) $('runs').onclick = () => showRuns(() => showOverlay(kind === 'pause' ? 'pause' : 'start'));
+  if ($('achb')) $('achb').onclick = () => showAchievements(() => showOverlay('start'));
   if ($('menu')) $('menu').onclick = () => { if (kind === 'pause' && S.wave > 0) saveCurrent(); showOverlay('start'); };
   if ($('resume')) $('resume').classList.add('res');
   if ($('resume')) $('resume').onclick = resumeGame;
