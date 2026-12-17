@@ -8,7 +8,13 @@ Open `index.html` in any browser. It is one self-contained file, built for an iP
 
 ## Status
 
-Seven levels with different maps (some with two alien entrances, two big maps made for pinch zoom), plus daily levels, five defenses with three upgrade levels each, seven alien types including a flyer and a boss, stars and saved progress.
+Development is focused on the existing maps. New levels, including daily maps, are on hold. Codex leads development.
+
+1. Make the opening minute feel effortless on a phone. Players should see where a defense can fire before spending credits.
+2. Make combat easy to read at speed. Give each weapon a distinct impact and make shields, healing and leaks clear even with sound off.
+3. Tune the existing waves so a loss suggests a different strategy on the next attempt. Check changes against the scripted players and preserve saved games.
+
+Pick a defense and tap to build, or hold and slide to compare coverage. Lift on the road to cancel.
 
 See [DESIGN.md](DESIGN.md) for the full game design.
 
