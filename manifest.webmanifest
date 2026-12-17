@@ -1,6 +1,6 @@
 {
-  "name": "Dustline",
-  "short_name": "Dustline",
+  "name": "Overrun",
+  "short_name": "Overrun",
   "description": "An alien tower defense on a rust-red moon.",
   "start_url": "./",
   "scope": "./",
