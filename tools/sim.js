@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
   await p.addScriptTag({ path: path.resolve(__dirname, 'bots.js') });
-  const n = await p.evaluate(() => window.dustline.LEVELS.length);
+  const n = await p.evaluate(() => window.overrun.LEVELS.length);
   const out = [];
   for (let lv = 0; lv < n; lv++) {
     if (only != null && lv !== only) continue;

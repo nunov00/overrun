@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dustline">
+<meta name="apple-mobile-web-app-title" content="Overrun">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05070f">
-<title>Dustline</title>
-<meta name="claude:search" content="Dustline is an original tower defense game in the browser. Aliens march down fixed roads on a rust-red moon and the player builds turrets, frost spires, lightning coils, mortars and rail guns beside them to stop them reaching the colony dome. Five levels with different maps, some with two alien entrances, each with 12 to 15 waves and up to three stars. Plays with touch on a phone or with a mouse on desktop.">
+<title>Overrun</title>
+<meta name="description" content="Overrun is an original tower defense game in the browser. Aliens march down fixed roads on a rust-red moon and the player builds turrets, frost spires, lightning coils, mortars and rail guns beside them to stop them reaching the colony dome. Five levels with different maps, some with two alien entrances, each with 12 to 15 waves and up to three stars. Plays with touch on a phone or with a mouse on desktop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
@@ -2259,11 +2259,11 @@ const XFER_FLAGS = ['dustline-upgraded', 'dustline-sped', 'dustline-tips', 'dust
 function exportCode() {
   const p = loadProg(), f = {}; try { for (const k of XFER_FLAGS) { const v = localStorage.getItem(k); if (v != null) f[k] = v; } } catch (e) {}
   const json = JSON.stringify({ v: 1, s: p.stars, o: p.open || {}, d: p.diff || {}, f });
-  return 'DUST-' + btoa(unescape(encodeURIComponent(json))).replace(/=+$/, '');
+  return 'OVERRUN-' + btoa(unescape(encodeURIComponent(json))).replace(/=+$/, '');
 }
 function importCode(code) {
   try {
-    const raw = String(code).trim().replace(/^DUST-/i, '').replace(/\s+/g, ''), d = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    const raw = String(code).trim().replace(/^(?:DUST|OVERRUN)-/i, '').replace(/\s+/g, ''), d = JSON.parse(decodeURIComponent(escape(atob(raw))));
     if (!d || d.v !== 1 || typeof d.s !== 'object') return false;
     const p = loadProg(); p.open = p.open || {};
     for (const [id, n] of Object.entries(d.s)) if (+n > (p.stars[id] || 0)) p.stars[id] = Math.min(3, +n);
@@ -2283,7 +2283,7 @@ function showTransfer(back) {
     <textarea id="xcode" readonly rows="3" style="width:100%;font:13px monospace;border-radius:10px;padding:8px;background:#060a18;color:#e8f3ff;border:1px solid #27d8ff55">${code}</textarea>
     <button id="xcopy">Copy my code</button>
     <p style="margin-top:14px">Have a code from another device? Paste it here:</p>
-    <textarea id="xin" rows="3" placeholder="DUST-..." style="width:100%;font:16px monospace;border-radius:10px;padding:8px;background:#060a18;color:#e8f3ff;border:1px solid #27d8ff55;-webkit-user-select:text;user-select:text"></textarea>
+    <textarea id="xin" rows="3" placeholder="OVERRUN-..." style="width:100%;font:16px monospace;border-radius:10px;padding:8px;background:#060a18;color:#e8f3ff;border:1px solid #27d8ff55;-webkit-user-select:text;user-select:text"></textarea>
     <button id="xload" class="alt">Load code</button><p id="xmsg" style="min-height:1.4em"></p><button id="xback" class="alt">Back</button>`;
   $('xcode').onclick = () => $('xcode').select();
   $('xcopy').onclick = () => { $('xcode').select(); const ok = () => { $('xcopy').textContent = 'Copied'; }; try { navigator.clipboard.writeText(code).then(ok, () => { document.execCommand('copy'); ok(); }); } catch (e) { document.execCommand('copy'); ok(); } };
@@ -2336,7 +2336,7 @@ function showOverlay(kind) {
   if (kind === 'start') {
     const fresh = !Object.keys(loadProg().stars).length, sv = loadSave();
     const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
-    box.innerHTML = `<h1>Dustline</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
+    box.innerHTML = `<h1>Overrun</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
       <canvas id="lineup" width="720" height="380"></canvas>
       <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
       ${resumeBtn}${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
@@ -2419,7 +2419,7 @@ requestAnimationFrame(frame);
 
 // hook for automated tests
 // load(i) switches level and starts a fresh game; step(dt) advances the simulation without rendering.
-window.dustline = {
+window.overrun = {
   saveGame, resumeGame,
   get S() { return S; }, get WAVES() { return WAVES; }, get ROAD() { return ROAD; }, get COLS() { return COLS; }, get ROWS() { return ROWS; },
   get ROUTES() { return ROUTES; }, get SKY() { return SKY; }, get Z() { return Z; }, get LEVEL() { return LEVEL; }, get ROSTER() { return roster(); }, LEVELS, TOWERS, FOES,
@@ -2428,7 +2428,7 @@ window.dustline = {
 }
 </script>
 <script>
-// Home-screen app: register the offline/updates worker only when hosted on its own page (not inside the Claude artifact frame).
+// Home-screen app: register the offline/updates worker only when hosted on its own page.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
