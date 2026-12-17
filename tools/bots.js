@@ -1,7 +1,7 @@
-// Test players for Dustline. Runs inside the game page (needs window.dustline).
+// Test players for Overrun. Runs inside the game page (needs window.overrun).
 // playLevel(level, botName, seed) plays one full game headless and returns a summary.
 (function () {
-  const D = window.dustline;
+  const D = window.overrun;
   function rand(seed) { let s = seed || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
   // how much road a defense of this type would cover from each free tile
