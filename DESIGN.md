@@ -33,6 +33,8 @@ Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN 
 
 ## The first map: Rust Flats
 
+On Hard, Rust Flats uses a map health multiplier that rises from 1 on wave 1 to 1.4 by wave 7, on top of the standard Hard bonus. It stays at 1.4 in Endless. Easy and Normal keep the introductory curve.
+
 A 9 by 14 tile board in portrait. The road enters at the top left, zig-zags across the board four times, and ends at the dome at the bottom. The long switchbacks leave two-tile strips between lanes, so a well placed defense can cover two lanes at once. Every tile that is not road can hold one defense.
 
 ## Defenses
@@ -134,7 +136,7 @@ Night on a rust moon. Deep maroon ground with dust and craters, a pale dusty roa
 
 ## Run history
 
-Every attempt is saved in the player's browser: when it started, whether it was won, lost or left unfinished, the wave reached, lives left, kills, time played, which defenses were built and upgraded, and how many lives each alien type took. "Your runs" on the start and end screens lists them with a summary, and "Copy all runs" copies the full data as JSON so it can be shared to help tune the balance. Each record carries a balance tag (currently `b6`) so data from different tunings can be told apart.
+Every attempt is saved in the player's browser: when it started, whether it was won, lost or left unfinished, the wave reached, lives left, kills, time played, which defenses were built and upgraded, and how many lives each alien type took. "Your runs" on the start and end screens lists them with a summary, and "Copy all runs" copies the full data as JSON so it can be shared to help tune the balance. Each record carries a balance tag (currently `b7`) so data from different tunings can be told apart.
 
 ## Counter tips
 
