@@ -1723,6 +1723,26 @@ function drawEdgeArrows(g, tm) {
   }
   g.globalAlpha = 1; g.shadowBlur = 0;
 }
+// Clip the road centreline to the actual range, including both entrances.
+function showCoverage(x, y, radius, tower) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.clip();
+  ctx.strokeStyle = tower.color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalAlpha = .85; ctx.lineWidth = .09;
+  ctx.beginPath();
+  for (const path of PATHS) {
+    ctx.moveTo(...path[0]);
+    for (let i = 1; i < path.length; i++) ctx.lineTo(...path[i]);
+  }
+  ctx.stroke();
+  if (tower.kind === 'boost') {
+    ctx.lineWidth = .06;
+    for (const t of S.towers) if (t.T.kind !== 'boost' && Math.hypot(t.x-x, t.y-y) <= radius) {
+      ctx.beginPath(); ctx.arc(t.x, t.y, .48, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 function render() {
   const tm = performance.now() / 1000;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1761,6 +1781,7 @@ function render() {
     const cx = hover[0] + .5, cy = hover[1] + .5;
     ctx.fillStyle = ok ? '#5fe1ff1c' : '#ff4d6d22'; ctx.strokeStyle = ok ? '#5fe1ff88' : '#ff4d6d88'; ctx.lineWidth = .04;
     ctx.beginPath(); ctx.arc(cx, cy, TOWERS[S.build].range[0], 0, 6.283); ctx.fill(); ctx.stroke();
+    if (ok) showCoverage(cx, cy, TOWERS[S.build].range[0], TOWERS[S.build]);
     ctx.fillStyle = ok ? '#5fe1ff33' : '#ff4d6d44'; ctx.fillRect(hover[0] + .04, hover[1] + .04, .92, .92);
   }
   if (S.build) {
@@ -1772,6 +1793,7 @@ function render() {
     const R = sel.T.range[sel.lv];
     ctx.fillStyle = '#ffffff12'; ctx.strokeStyle = sel.T.color; ctx.lineWidth = .04; ctx.setLineDash([.15, .1]);
     ctx.beginPath(); ctx.arc(sel.x, sel.y, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    showCoverage(sel.x, sel.y, R, sel.T);
   }
 
   for (const t of S.towers) {
@@ -1973,7 +1995,7 @@ function refreshUI(force) {
   // hides itself after a few seconds, closes with a tap, and the same tip is never shown twice.
   let hk = '', hh = '';
   if (t) {}
-  else if (S.build) { const B = TOWERS[S.build], need = B.cost[0] - S.cash; hk = 'build:' + S.build + ':' + (need > 0); hh = `<b>${B.name}</b>: ${B.desc} ${B.kind === 'boost' ? '' : B.air ? 'Hits flyers.' : 'Ground only.'} ` + (need > 0 ? `<b style="color:#ff8a8a">Need ${need} more credits.</b>` : 'Tap an empty tile to build.'); }
+  else if (S.build) { const B = TOWERS[S.build], need = B.cost[0] - S.cash; hk = 'build:' + S.build + ':' + (need > 0); hh = `<b>${B.name}</b>: ${B.desc} ${B.kind === 'boost' ? '' : B.air ? 'Hits flyers.' : 'Ground only.'} ` + (need > 0 ? `<b style="color:#ff8a8a">Need ${need} more credits.</b>` : 'Tap to build or hold and slide to preview.'); }
   else if (S.wave === 0 && S.towers.length < 3 && tipsOn && roster().find(k => TIPS[k] && !tipsSeen.has(k))) { const k = roster().find(k => TIPS[k] && !tipsSeen.has(k)); hk = 'new:' + k; hh = '<b>' + TIPS[k].replace('New defense: ', 'New defense: </b>'); if (!hh.includes('</b>')) hh += '</b>'; hintTip = k; }
   else if (S.wave === 0 && !S.towers.length) { hk = 'first'; hh = 'Pick a defense, then tap a tile beside the road.'; }
   else if (!spawning() && S.wave < WAVES.length && !S.over) {
@@ -2007,15 +2029,26 @@ const spot = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - 
 cv.addEventListener('pointerdown', ev => {
   audioOn(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
   ptrs.set(ev.pointerId, spot(ev));
-  if (ptrs.size === 1) gest = { k: 'tap', start: spot(ev), last: spot(ev), ev };
-  else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { k: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z0: Z, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
+  if (ptrs.size === 1) {
+    gest = { k: 'tap', start: spot(ev), last: spot(ev), ev };
+    if (S.build && ev.pointerType !== 'mouse') {
+      hover = tileAt(ev);
+      const press = gest, game = S, type = S.build;
+      setTimeout(() => {
+        if (gest === press && press.k === 'tap' && S === game && S.build === type)
+          Object.assign(press, { k: 'place', game, type });
+      }, 240);
+    }
+  } else hover = null;
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { k: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z0: Z, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
 });
 cv.addEventListener('pointermove', ev => {
   if (ev.pointerType === 'mouse' && !ptrs.size) { hover = tileAt(ev); return; }
   if (!ptrs.has(ev.pointerId)) return;
   const p = spot(ev); ptrs.set(ev.pointerId, p);
   if (!gest) return;
-  if (gest.k === 'tap' && Math.hypot(p[0] - gest.start[0], p[1] - gest.start[1]) > 10) gest.k = 'pan';
+  if (gest.k === 'tap' && Math.hypot(p[0] - gest.start[0], p[1] - gest.start[1]) > 10) { gest.k = 'pan'; hover = null; }
+  if (gest.k === 'place') hover = tileAt(ev);
   if (gest.k === 'pan') { panBy(gest.last[0] - p[0], gest.last[1] - p[1]); gest.last = p; }
   else if (gest.k === 'pinch' && ptrs.size >= 2) {
     const [a, b] = [...ptrs.values()], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -2026,6 +2059,9 @@ cv.addEventListener('pointermove', ev => {
 function ptrUp(ev) {
   if (!ptrs.delete(ev.pointerId)) return;
   if (ev.type === 'pointerup' && gest && gest.k === 'tap' && !ptrs.size) tapAt(gest.ev);
+  if (ev.type === 'pointerup' && gest?.k === 'place' && !ptrs.size &&
+      S === gest.game && S.build === gest.type && canBuild(...tileAt(ev))) tapAt(ev);
+  if (ev.pointerType !== 'mouse') hover = null;
   if (!ptrs.size) gest = null; else if (gest && gest.k === 'pinch') gest = { k: 'done' };
 }
 cv.addEventListener('pointerup', ptrUp); cv.addEventListener('pointercancel', ptrUp);
@@ -2302,7 +2338,7 @@ function showOverlay(kind) {
     const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
     box.innerHTML = `<h1>Dustline</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
       <canvas id="lineup" width="720" height="380"></canvas>
-      <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Each defense has its own range, power and trick.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
+      <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
       ${resumeBtn}${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
     box.insertAdjacentHTML('afterbegin', '<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>');
   } else if (kind === 'pause') {
