@@ -237,7 +237,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 const LEVELS = [
   {
     id: 'rust-flats', name: 'Rust Flats', blurb: 'One long winding road. Learn the ropes.',
-    cols: 9, rows: 14, cash: 300, lives: 20, hp: 1,
+    cols: 9, rows: 14, cash: 300, lives: 20, hp: 1, hardHp: 1.4,
     theme: { crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39'] },
     paths: [[[1.5, -0.8], [1.5, 2.5], [7.5, 2.5], [7.5, 5.5], [1.5, 5.5], [1.5, 8.5], [7.5, 8.5], [7.5, 11.5], [4.5, 11.5], [4.5, 13.3]]],
     waves: [
@@ -653,7 +653,12 @@ const DIFFS = {
 };
 let DIFF = 'normal'; try { const d = localStorage.getItem('dustline-diff'); if (DIFFS[d]) DIFF = d; } catch (e) {}
 const diffOf = () => DIFFS[(S && S.diff) || DIFF] || DIFFS.normal;
-const hpScale = w => (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (LV.hp - 1) * Math.min(1, (w - 1) / 6)) * diffOf().hp;
+function hpScale(w) {
+  const difficulty = diffOf();
+  const mapHp = difficulty === DIFFS.hard && LV.hardHp ? LV.hardHp : LV.hp;
+  const ramp = Math.min(1, (w - 1) / 6);
+  return (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (mapHp - 1) * ramp) * difficulty.hp;
+}
 const TIP_ORDER = ['shade', 'aegis', 'mender', 'skyray', 'queen', 'wraith', 'brute', 'splitter', 'skitter', 'drone'];
 const TIPS = {
   drone: 'pulse turrets make short work of drones.',
@@ -2110,7 +2115,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b6', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b7', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function snapshot(result) {
   const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1) + (t.spec != null && SPECS[t.type] ? ' ' + SPECS[t.type][t.spec].name : ''); alive[k] = (alive[k] || 0) + 1; }
