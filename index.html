@@ -968,7 +968,11 @@ function step(dt) {
     t.cd = T.rate[lv]; t.flash = .1;
     const mx = t.x + Math.cos(t.ang) * .38, my = t.y + Math.sin(t.ang) * .38;
     if (T.kind === 'bullet') { S.shots.push({ k: 'b', x: mx, y: my, tg: e, tx: e.x, ty: e.y, dmg: T.dmg[lv] * pw, c: T.color }); sfx('pulse'); }
-    else if (T.kind === 'beam') { hurt(e, T.dmg[lv] * pw, true, 'rail'); S.fx.push({ k: 'beam', x: mx, y: my, x2: e.x, y2: e.y, c: T.color, t: 0, life: .22 }); burst(e.x, e.y, T.color, 8); ring(e.x, e.y, .45, '#ffffff', .2); ring(mx, my, .25, T.color, .2); sfx('rail'); }
+    else if (T.kind === 'beam') {
+      hurt(e, T.dmg[lv] * pw, true, 'rail');
+      S.fx.push({ k: 'beam', x: mx, y: my, x2: e.x, y2: e.y, armor: e.D.armor ? e.D.r : 0, c: T.color, t: 0, life: .26 });
+      ring(mx, my, .25, T.color, .2); sfx('rail');
+    }
     else if (T.kind === 'shell') {
       const [px, py] = posAt(e.d + foeSpeed(e) * .8, e.pi);
       S.shots.push({ k: 's', sx: mx, sy: my, tx: px, ty: py, t: 0, dur: .8, dmg: T.dmg[lv] * pw, rad: T.splash[lv], c: T.color }); sfx('mortar');
@@ -999,7 +1003,8 @@ function step(dt) {
       if (s.t >= s.dur) {
         s.done = true;
         for (const e of S.foes) if (!e.dead && !e.fly && (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2 <= s.rad * s.rad) hurt(e, s.dmg, false, 'mortar');
-        ring(s.tx, s.ty, s.rad, s.c, .35); S.fx.push({ k: 'boom', x: s.tx, y: s.ty, r: s.rad, c: s.c, t: 0, life: .28 }); burst(s.tx, s.ty, s.c, 14); S.shake = Math.max(S.shake, .08); sfx('boom');
+        S.fx.push({ k: 'boom', x: s.tx, y: s.ty, r: s.rad, c: s.c, t: 0, life: .4 });
+        S.shake = Math.max(S.shake, .08); sfx('boom');
       }
     }
   }
@@ -1816,8 +1821,42 @@ function render() {
       ctx.fillStyle = '#b6ff3b'; ctx.beginPath(); ctx.moveTo(ax, ay - .1); ctx.lineTo(ax + .09, ay + .01); ctx.lineTo(ax + .035, ay + .01); ctx.lineTo(ax + .035, ay + .09); ctx.lineTo(ax - .035, ay + .09); ctx.lineTo(ax - .035, ay + .01); ctx.lineTo(ax - .09, ay + .01); ctx.closePath(); ctx.fill(); ctx.restore();
     }
   }
-  // neon halos under aliens
+  // Keep heavy impacts beneath silhouettes, flyers and health bars.
   ctx.globalCompositeOperation = 'lighter';
+  for (const f of S.fx) {
+    if (f.k !== 'boom' && f.k !== 'beam') continue;
+    const a = 1 - f.t / f.life;
+    ctx.save();
+    ctx.globalAlpha = a;
+    if (f.k === 'boom') {
+      // The dust front reaches the actual splash radius, then fades in place.
+      const r = f.r * (1 - .7 * a ** 4);
+      ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, 2 * Math.PI);
+      ctx.strokeStyle = f.c + '55'; ctx.lineWidth = .22; ctx.stroke();
+      ctx.strokeStyle = f.c; ctx.lineWidth = .055; ctx.stroke();
+      ctx.setLineDash([.13, .19, .05, .24]);
+      ctx.strokeStyle = '#ffda98'; ctx.lineWidth = .09; ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x2, f.y2);
+      ctx.strokeStyle = f.c; ctx.lineWidth = .12 * a + .02; ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = .03; ctx.stroke();
+      if (f.armor) {
+        // Fan hot shards out of the far side of the plate.
+        ctx.translate(f.x2, f.y2);
+        ctx.rotate(Math.atan2(f.y2 - f.y, f.x2 - f.x));
+        ctx.beginPath();
+        const x = f.armor + .36 * (1 - a);
+        for (let i = -2; i <= 2; i++) {
+          ctx.moveTo(x, i * .12);
+          ctx.lineTo(x + (.65 - Math.abs(i) * .18) * a, i * .29);
+        }
+        ctx.strokeStyle = f.c; ctx.lineWidth = .08; ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = .035; ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  // neon halos under aliens
   for (const e of S.foes) {
     if (e.phased || e.d < 0) continue; const r = e.D.r * 1.9, q = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, r);
     q.addColorStop(0, e.D.color + (e.hit > 0 ? '88' : '44')); q.addColorStop(1, e.D.color + '00'); ctx.fillStyle = q; ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, 6.283); ctx.fill();
@@ -1862,19 +1901,10 @@ function render() {
       ctx.beginPath(); ctx.moveTo(f.x - f.vx * .05, f.y - f.vy * .05); ctx.lineTo(f.x, f.y); ctx.stroke();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .55, 0, 6.283); ctx.fill();
     }
-    else if (f.k === 'boom') {
-      const rr = f.r * (.35 + .75 * (1 - a)), q = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rr);
-      q.addColorStop(0, '#ffffff'); q.addColorStop(.3, f.c + 'cc'); q.addColorStop(1, f.c + '00');
-      ctx.globalAlpha = a; ctx.fillStyle = q; ctx.beginPath(); ctx.arc(f.x, f.y, rr, 0, 6.283); ctx.fill();
-    }
     else if (f.k === 'smoke') { ctx.globalAlpha = a * .25; ctx.fillStyle = '#8fa6d8'; ctx.beginPath(); ctx.arc(f.x, f.y, .06 + (1 - a) * .14, 0, 6.283); ctx.fill(); }
     else if (f.k === 'flash') { ctx.globalAlpha = a * .5; ctx.fillStyle = '#fff6d8'; ctx.fillRect(0, 0, COLS, ROWS); }
     else if (f.k === 'r') { ctx.globalAlpha = a * .8; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (.4 + .6 * (1 - a)), 0, 6.283); ctx.strokeStyle = f.c + '40'; ctx.lineWidth = .16; ctx.stroke(); ctx.strokeStyle = f.c; ctx.lineWidth = .04; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = .012; ctx.stroke(); }
-    else if (f.k === 'beam') {
-      ctx.globalAlpha = a; ctx.strokeStyle = f.c; ctx.shadowColor = f.c; ctx.shadowBlur = 12; ctx.lineWidth = .12 * a + .02;
-      ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x2, f.y2); ctx.stroke();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = .03; ctx.stroke(); ctx.shadowBlur = 0;
-    } else if (f.k === 'zap') {
+    else if (f.k === 'zap') {
       ctx.globalAlpha = a; ctx.strokeStyle = f.c; ctx.shadowColor = f.c; ctx.shadowBlur = 10; ctx.lineWidth = .05;
       ctx.beginPath();
       for (let i = 0; i < f.pts.length - 1; i++) {
