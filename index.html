@@ -38,8 +38,6 @@ button:disabled{opacity:.45;cursor:default}
 #zoomr{position:absolute;right:14px;top:12px;z-index:3;height:30px;padding:0 12px;font-size:13px;border-radius:15px;background:#070c1ccc;color:#27d8ff;border:1px solid #27d8ff88}
 #cv{display:block;touch-action:none;border-radius:14px;box-shadow:0 0 0 1px #5a3344,0 18px 50px #0009}
 #dock{grid-area:dock;padding:2px 8px 8px;display:grid;gap:6px}
-#wave{width:100%;font-weight:700;font-size:16px;background:linear-gradient(#3d7a1a,#2a5a10);border-color:#6fbf2a;color:#f2ffe0}
-#wave.wait{background:var(--panel2);border-color:var(--line);color:var(--dim)}
 #shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .card{position:relative;overflow:hidden;display:grid;justify-items:center;gap:0;padding:4px 2px 7px;height:auto;border-radius:12px;background:var(--panel);transition:border-color .2s,box-shadow .2s,background .2s}
 .card.ok{border-color:#6fbf2a;background:#24301a;box-shadow:0 0 14px #b6ff3b2e inset}
@@ -156,8 +154,9 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #prog{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 #top button{background:#0a1022d9;border-color:#6f86d066}
 #cv{box-shadow:0 0 0 1px #27d8ff44,0 0 34px #27d8ff1c,0 18px 50px #000c}
-#wave{background:#06140f;border-color:var(--mint);color:#d4fff0;box-shadow:0 0 16px #3dffb544,inset 0 0 14px #3dffb522;text-shadow:0 0 8px #3dffb5aa}
-#wave.wait{background:var(--panel);border-color:var(--line);color:var(--dim);box-shadow:none;text-shadow:none}
+#wave{width:100%;font-weight:700;font-size:16px;background:linear-gradient(#56ffc6,#22d99c);border-color:#9affdf;color:#041c19;box-shadow:0 0 14px #3dffb533}
+#wave:enabled:active{background:#aaffdf}
+#wave:disabled{background:var(--panel);border-color:var(--line);color:var(--dim);box-shadow:none;opacity:1}
 .card{background:var(--panel)}
 .card.ok{border-color:#3dffb599;background:#081a19;box-shadow:0 0 12px #3dffb52a inset}
 .card.ok i{color:var(--mint);text-shadow:0 0 6px #3dffb5aa}
@@ -2046,12 +2045,13 @@ function refreshUI(force) {
   }
   prevCash = S.cash;
   const wb = $('wave');
-  if (S.over) { wb.textContent = S.won ? 'Colony saved' : 'Colony lost'; wb.disabled = true; wb.className = 'wait'; }
-  else if (S.wave >= WAVES.length) { wb.textContent = 'Final wave'; wb.disabled = true; wb.className = 'wait'; }
-  else if (spawning()) { wb.textContent = 'Wave ' + S.wave + ' incoming'; wb.disabled = true; wb.className = 'wait'; }
-  else if (S.wave === 0) { wb.textContent = 'Launch wave 1'; wb.disabled = false; wb.className = ''; }
-  else if (S.timer == null) { wb.textContent = `Send wave ${S.wave + 1} early · +${EARLY_BONUS}`; wb.disabled = false; wb.className = 'wait'; }
-  else { const s = Math.ceil(S.timer); wb.textContent = `Wave ${S.wave + 1} in ${s}s · start now` + (Math.floor(S.timer) > 0 ? ` +${Math.min(EARLY_BONUS, Math.floor(S.timer))}` : ''); wb.disabled = false; wb.className = ''; }
+  wb.disabled = S.over || S.wave >= WAVES.length || spawning();
+  if (S.over) { wb.textContent = S.won ? 'Colony saved' : 'Colony lost'; }
+  else if (S.wave >= WAVES.length) { wb.textContent = 'Final wave'; }
+  else if (spawning()) { wb.textContent = 'Wave ' + S.wave + ' incoming'; }
+  else if (S.wave === 0) { wb.textContent = 'Launch wave 1'; }
+  else if (S.timer == null) { wb.textContent = `Send wave ${S.wave + 1} early · +${EARLY_BONUS}`; }
+  else { const s = Math.ceil(S.timer); wb.textContent = `Wave ${S.wave + 1} in ${s}s · start now` + (Math.floor(S.timer) > 0 ? ` +${Math.min(EARLY_BONUS, Math.floor(S.timer))}` : ''); }
   if (!S.over && flyingBossNext()) {
     const bonus = S.timer == null ? EARLY_BONUS : Math.floor(S.timer);
     const action = spawning() ? 'next wave' : S.timer == null ? 'send early +' + bonus :
