@@ -925,7 +925,10 @@ function step(dt) {
     let dr = tr - (e.rot || 0); while (dr > Math.PI) dr -= 6.283; while (dr < -Math.PI) dr += 6.283;
     e.rot = (e.rot || 0) + dr * Math.min(1, dt * 9);
     if (e.d >= (e.fly ? SKY : ROUTES)[e.pi].total) {
-      e.dead = true; S.lives = Math.max(0, S.lives - e.D.leak); S.leaks[e.type] = (S.leaks[e.type] || 0) + e.D.leak; S.hurtFlash = .5; S.shake = .25; sfx('leak');
+      // Count only lives actually lost, even if a queen reaches a nearly empty colony.
+      const lost = Math.min(S.lives, e.D.leak);
+      if (lost) S.leaks[e.type] = (S.leaks[e.type] || 0) + lost;
+      e.dead = true; S.lives -= lost; S.hurtFlash = .5; S.shake = .25; sfx('leak');
       ring(BASE[0], BASE[1], 1.2, '#ff4d6d', .5);
       if (S.lives <= 0 && !S.over) { S.over = true; sfx('lose'); setTimeout(() => showOverlay('lose'), 900); }
     }
@@ -2147,10 +2150,14 @@ addEventListener('keydown', ev => {
 /* ---------- Run history (kept on this device) ---------- */
 const BALANCE = 'b7', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
+function worstLeak() {
+  return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
+    .sort((a, b) => S.leaks[b] - S.leaks[a])[0];
+}
 function snapshot(result) {
   const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1) + (t.spec != null && SPECS[t.type] ? ' ' + SPECS[t.type][t.spec].name : ''); alive[k] = (alive[k] || 0) + 1; }
-  const worst = Object.entries(S.leaks).sort((a, b) => b[1] - a[1])[0];
-  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst[0]].name : null };
+  const worst = worstLeak();
+  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst].name : null };
 }
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY)) || []; } catch (e) { return []; } }
 function pushRun(r) { countRun(r); try { const a = loadRuns(); a.push(r); localStorage.setItem(RUNS_KEY, JSON.stringify(a.slice(-200))); localStorage.removeItem(CUR_KEY); } catch (e) {} }
@@ -2364,6 +2371,32 @@ function levelList() {
 }
 function startLevel(i) { if (pendingQuit) { pushRun(pendingQuit); pendingQuit = null; } clearSave(); if (S && S.wave > 0 && !S.over) pushRun(snapshot('quit')); loadLevel(i); newGame(); resize(); $('ov').hidden = true; audioOn(); }
 let ovKind = '';
+function retryTip() {
+  const type = worstLeak();
+  if (!type) return '';
+  const lost = Number(S.leaks[type]);
+  const subject = type === 'queen' ? 'The hive queen' : type === 'aegis' ? 'Aegis aliens' : FOES[type].name + 's';
+  let advice = '';
+  if (tipsOn) {
+    const available = roster();
+    const [tower, tip] = {
+      drone: ['pulse', 'Upgrade Pulse near a bend to hit drones on both sides.'],
+      skitter: ['arc', 'Put Arc at a bend to zap the swarm.'],
+      splitter: ['arc', 'Place Arc farther down the road to catch the skitters.'],
+      skyray: ['pulse', 'Place Pulse under the dotted flight path.'],
+      wraith: ['frost', 'Place Frost at a bend to hit invisible wraiths.'],
+      brute: ['rail', 'Use Rail to punch through armor.'],
+      queen: ['rail', 'Upgrade Rail where it can cover two bends.'],
+      mender: ['pulse', 'Put an upgraded Pulse near the rift to hit healers early.'],
+      aegis: ['arc', 'Put Arc first to strip shields in one hit.'],
+      shade: ['beacon', 'Place a Beacon by the road to reveal shades.']
+    }[type] || [];
+    if (available.includes(tower)) advice = tip;
+    else if (tower === 'rail' && available.includes('laser')) advice = 'Use Laser on a long stretch to burn through armor.';
+    else if (tower === 'frost' && available.includes('mortar')) advice = 'Use Mortar near groups to hit invisible wraiths.';
+  }
+  return `<p><b>${subject} cost you ${lost} ${lost === 1 ? 'life' : 'lives'}.</b> ${advice}</p>`;
+}
 function showOverlay(kind) {
   const box = $('ovbox'); ovKind = kind;
   const runsBtn = loadRuns().length ? '<button id="runs" class="alt">Your runs</button>' : '';
@@ -2383,10 +2416,10 @@ function showOverlay(kind) {
   } else if (kind === 'lose' && S.endless) {
     pushRun(snapshot('endless')); clearSave();
     const prev = endlessBest(LV.id), best = saveEndless(), reached = S.wave - 1; newAch.push(...checkAch());
-    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held ${reached} waves and destroyed ${S.kills} aliens.${reached > prev ? ' That is a new best!' : ' Your best is ' + best + ' waves.'}</p><button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
+    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held ${reached} waves and destroyed ${S.kills} aliens.${reached > prev ? ' That is a new best!' : ' Your best is ' + best + ' waves.'}</p>${retryTip()}<button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
   } else if (kind === 'lose') {
     pushRun(snapshot('lose')); clearSave();
-    box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.${S.diff !== 'easy' ? ' Easy mode is on the level list if you want a gentler try.' : ''}</p><button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
+    box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.</p>${retryTip()}<button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
   } else if (kind === 'win') {
     pushRun(snapshot('win')); clearSave();
     const n = starsFor(S.lives, LV.lives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
