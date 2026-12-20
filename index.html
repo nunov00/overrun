@@ -246,7 +246,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 const LEVELS = [
   {
     id: 'rust-flats', name: 'Rust Flats', blurb: 'One long winding road. Learn the ropes.',
-    cols: 9, rows: 14, cash: 300, lives: 20, hp: 1, hardHp: 1.4,
+    cols: 9, rows: 14, cash: 300, hp: 1.25,
     theme: { crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39'] },
     paths: [[[1.5, -0.8], [1.5, 2.5], [7.5, 2.5], [7.5, 5.5], [1.5, 5.5], [1.5, 8.5], [7.5, 8.5], [7.5, 11.5], [4.5, 11.5], [4.5, 13.3]]],
     waves: [
@@ -261,12 +261,12 @@ const LEVELS = [
       [['splitter', 10, 1.1, 0], ['drone', 15, .55, 1], ['brute', 4, 2, 6]],
       [['queen', 1, 1, 0], ['skitter', 20, .5, 3]],
       [['brute', 9, 1.4, 0], ['wraith', 10, .9, 3], ['skitter', 24, .35, 8], ['skyray', 5, 1.3, 12]],
-      [['queen', 1, 1, 0], ['brute', 5, 2.4, 5], ['splitter', 5, 2, 10], ['wraith', 8, 1, 16], ['queen', 1, 1, 28]]
+      [['queen', 1, 1, 0], ['brute', 5, 2.4, 5], ['splitter', 5, 2, 10], ['wraith', 8, 1, 16], ['queen', 1, 1, 24]]
     ]
   },
   {
     id: 'crater-spiral', name: 'Crater Spiral', blurb: 'The road coils into a crater. Towers in the middle cover several rings.',
-    cols: 9, rows: 12, cash: 300, lives: 20, hp: 2.0,
+    cols: 9, rows: 12, cash: 320, hp: 1.9,
     theme: { crystal: '#c69bff', ground: ['#1f1428', '#2e1a2a'], road: ['#7c5a6a', '#94707f', '#6a4656'] },
     paths: [[[-0.8, 0.5], [7.5, 0.5], [7.5, 10.5], [1.5, 10.5], [1.5, 2.5], [5.5, 2.5], [5.5, 8.5], [3.5, 8.5], [3.5, 4.9]]],
     waves: [
@@ -278,7 +278,7 @@ const LEVELS = [
       [['brute', 5, 2, 0], ['splitter', 5, 1.6, 4], ['skyray', 4, 1.5, 6]],
       [['skitter', 30, .25, 0], ['wraith', 8, .9, 4]],
       [['brute', 8, 1.5, 0], ['splitter', 8, 1.2, 3]],
-      [['wraith', 14, .7, 0], ['brute', 5, 2, 5], ['skyray', 5, 1.3, 8]],
+      [['wraith', 14, .7, 0], ['brute', 5, 2, 5], ['skyray', 5, 2, 1]],
       [['queen', 1, 1, 0], ['drone', 18, .5, 2], ['skitter', 20, .4, 8]],
       [['brute', 10, 1.3, 0], ['splitter', 10, 1, 3], ['wraith', 10, .8, 8], ['skyray', 6, 1.3, 12]],
       [['queen', 1, 1, 0], ['brute', 6, 2, 4], ['wraith', 10, .9, 10], ['queen', 1, 1, 24], ['skitter', 30, .3, 30]]
@@ -286,7 +286,7 @@ const LEVELS = [
   },
   {
     id: 'twin-canyons', name: 'Twin Canyons', blurb: 'Two rifts, two roads that meet halfway. Guard the junction.',
-    cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.6,
+    cols: 9, rows: 12, cash: 380, hp: 1.38,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#ffd166', ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f'] },
     paths: [
@@ -298,10 +298,10 @@ const LEVELS = [
       [['skitter', 14, .6, 0]],
       [['drone', 10, .9, 0], ['brute', 2, 3, 5]],
       [['splitter', 6, 1.5, 0], ['skitter', 12, .5, 4]],
-      [['wraith', 8, 1, 0], ['brute', 3, 2.5, 4], ['skyray', 4, 1.5, 6]],
+      [['wraith', 8, 1, 0], ['brute', 3, 2.5, 4], ['skyray', 4, 2, 9]],
       [['skitter', 30, .3, 0], ['drone', 10, .7, 3], ['mender', 3, 2, 5]],
       [['brute', 8, 1.6, 0], ['wraith', 8, .9, 3]],
-      [['splitter', 12, 1, 0], ['drone', 14, .6, 2], ['skyray', 6, 1.2, 6]],
+      [['splitter', 12, 1, 0], ['drone', 14, .6, 2], ['skyray', 5, 1.65, 1]],
       [['queen', 1, 1, 0, 0], ['skitter', 24, .4, 3]],
       [['brute', 12, 1.2, 0], ['wraith', 12, .8, 4]],
       [['splitter', 12, 1, 0], ['brute', 8, 1.5, 4], ['skitter', 30, .3, 8], ['mender', 4, 1.8, 6]],
@@ -311,7 +311,7 @@ const LEVELS = [
   },
   {
     id: 'ember-narrows', name: 'Ember Narrows', blurb: 'A short road through hot rock. Aliens reach the dome fast.',
-    cols: 9, rows: 12, cash: 380, lives: 20, hp: 2.0,
+    cols: 9, rows: 12, cash: 420, hp: 1.52,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#ff9a4c', ground: ['#2e0f0c', '#40160e'], road: ['#9a4f2e', '#bf6a3c', '#7a3a20'] },
     paths: [[[4.5, -0.8], [4.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 8.5], [4.5, 8.5], [4.5, 11.4]]],
@@ -321,20 +321,20 @@ const LEVELS = [
       [['drone', 12, .8, 0], ['brute', 3, 2.4, 5]],
       [['splitter', 6, 1.4, 0], ['wraith', 4, 1.2, 5]],
       [['skitter', 30, .3, 0]],
-      [['brute', 6, 1.8, 0], ['drone', 12, .6, 3], ['skyray', 4, 1.5, 6]],
-      [['wraith', 12, .8, 0], ['splitter', 6, 1.3, 4], ['aegis', 2, 2.4, 6]],
+      [['brute', 6, 1.8, 0], ['drone', 12, .6, 3], ['skyray', 4, 2, 10]],
+      [['wraith', 12, .8, 0], ['splitter', 6, 1.3, 4], ['aegis', 2, 3, 10]],
       [['brute', 10, 1.4, 0], ['skitter', 24, .35, 5]],
       [['leviathan', 1, 1, 0], ['drone', 20, .5, 3]],
       [['splitter', 14, .9, 0], ['wraith', 12, .7, 4], ['aegis', 3, 2, 6]],
       [['brute', 14, 1.1, 0], ['skitter', 30, .3, 6]],
       [['queen', 1, 1, 0], ['wraith', 16, .6, 3], ['queen', 1, 1, 18]],
-      [['brute', 14, 1, 0], ['splitter', 12, .9, 4], ['wraith', 14, .6, 8], ['skyray', 6, 1.3, 10], ['aegis', 4, 1.8, 6]],
+      [['brute', 14, 1, 0], ['splitter', 12, .9, 4], ['wraith', 14, .6, 8], ['skyray', 6, 1.6, 15], ['aegis', 4, 1.8, 6]],
       [['queen', 2, 10, 0], ['brute', 12, 1.2, 3], ['skitter', 40, .25, 8], ['wraith', 14, .7, 14]]
     ]
   },
   {
     id: 'hive-gate', name: 'Hive Gate', blurb: 'Aliens pour in from both sides at once. The final stand.',
-    cols: 9, rows: 12, cash: 400, lives: 20, hp: 1.5,
+    cols: 9, rows: 12, cash: 480, hp: 1.24,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#b6ff3b', ground: ['#1c0f26', '#2a1236'], road: ['#7d5a8a', '#9a74a8', '#634370'] },
     paths: [
@@ -346,22 +346,22 @@ const LEVELS = [
       [['skitter', 18, .5, 0]],
       [['drone', 12, .8, 0], ['brute', 4, 2.2, 5]],
       [['splitter', 8, 1.3, 0], ['skitter', 14, .45, 4]],
-      [['wraith', 10, .9, 0], ['brute', 4, 2.2, 4], ['skyray', 4, 1.4, 6]],
+      [['wraith', 10, .9, 0], ['brute', 4, 2.2, 4], ['skyray', 4, 2, 10]],
       [['skitter', 36, .25, 0], ['drone', 12, .6, 3]],
       [['brute', 10, 1.4, 0], ['wraith', 10, .8, 3]],
-      [['splitter', 14, .9, 0], ['drone', 16, .5, 2], ['skyray', 8, 1, 6], ['mender', 4, 1.8, 4]],
+      [['splitter', 14, .9, 0], ['drone', 16, .5, 2], ['skyray', 6, 1.8, 14], ['mender', 3, 2.2, 10]],
       [['queen', 1, 1, 0, 0], ['skitter', 30, .35, 3]],
       [['brute', 14, 1.1, 0], ['wraith', 14, .7, 4]],
       [['splitter', 14, .9, 0], ['brute', 10, 1.3, 4], ['skitter', 36, .25, 8], ['aegis', 6, 1.8, 6]],
       [['queen', 1, 1, 0, 1], ['wraith', 20, .55, 3], ['brute', 10, 1.3, 8], ['skyray', 7, 1.2, 10]],
       [['brute', 16, 1, 0], ['splitter', 14, .8, 4], ['wraith', 16, .55, 8], ['skyray', 8, 1.1, 12]],
       [['queen', 1, 1, 0, 0], ['queen', 1, 1, 0, 1], ['skitter', 40, .25, 6], ['brute', 12, 1.2, 10]],
-      [['queen', 1, 1, 0, 0], ['queen', 1, 1, 8, 1], ['brute', 14, 1.2, 4], ['splitter', 12, 1, 10], ['wraith', 18, .6, 14], ['queen', 1, 1, 26, 0]]
+      [['queen', 1, 1, 0, 0], ['queen', 1, 1, 8, 1], ['brute', 14, 1.2, 4], ['splitter', 12, 1, 10], ['wraith', 18, .6, 14], ['queen', 1, 1, 22, 0]]
     ]
   },
   {
     id: 'dust-sea', name: 'Dust Sea', blurb: 'A huge plain and one very long road. Pinch to zoom, drag to look around.',
-    cols: 13, rows: 18, cash: 360, lives: 20, hp: 1.5,
+    cols: 13, rows: 18, cash: 380, hp: 1.48,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#5fe1ff', ground: ['#10182a', '#1a2236'], road: ['#5a6a8a', '#7484a6', '#46546e'] },
     paths: [[[1.5, -0.8], [1.5, 3.5], [11.5, 3.5], [11.5, 7.5], [3.5, 7.5], [3.5, 11.5], [9.5, 11.5], [9.5, 15.5], [6.5, 15.5], [6.5, 17.4]]],
@@ -369,9 +369,9 @@ const LEVELS = [
       [['drone', 10, 1.1, 0]],
       [['skitter', 18, .5, 0]],
       [['drone', 12, .8, 0], ['brute', 3, 2.4, 5]],
-      [['splitter', 7, 1.4, 0], ['skitter', 16, .45, 4]],
+      [['splitter', 7, 1.4, 0], ['skitter', 16, .55, 6]],
       [['wraith', 10, .9, 0], ['brute', 4, 2.2, 4], ['skyray', 4, 1.5, 6]],
-      [['skitter', 36, .25, 0], ['drone', 12, .6, 3], ['shade', 6, 1.2, 5]],
+      [['skitter', 36, .25, 0], ['drone', 12, .6, 3], ['shade', 6, 1.5, 10]],
       [['brute', 10, 1.4, 0], ['wraith', 10, .8, 3], ['skyray', 6, 1.2, 6]],
       [['splitter', 14, .9, 0], ['drone', 16, .5, 2]],
       [['leviathan', 1, 1, 0], ['skitter', 30, .35, 3], ['skyray', 6, 1.2, 8]],
@@ -384,7 +384,7 @@ const LEVELS = [
   },
   {
     id: 'shattered-basin', name: 'Shattered Basin', blurb: 'A wide basin with two long roads that meet at the end. Zoom in to build, zoom out to watch.',
-    cols: 14, rows: 18, cash: 420, lives: 20, hp: 1.5,
+    cols: 14, rows: 18, cash: 440, hp: 1.4,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#ff7ad9', ground: ['#200f22', '#2c1430'], road: ['#8a5a86', '#a674a2', '#6e4670'] },
     paths: [
@@ -398,7 +398,7 @@ const LEVELS = [
       [['splitter', 8, 1.3, 0], ['skitter', 16, .45, 4]],
       [['wraith', 10, .9, 0], ['brute', 4, 2.2, 4], ['skyray', 4, 1.4, 6]],
       [['skitter', 40, .25, 0], ['drone', 14, .6, 3]],
-      [['brute', 10, 1.4, 0], ['wraith', 12, .8, 3], ['skyray', 6, 1.2, 6]],
+      [['brute', 10, 1.4, 0], ['wraith', 12, .8, 3], ['skyray', 6, 1.45, 0]],
       [['splitter', 14, .9, 0], ['drone', 18, .5, 2]],
       [['queen', 1, 1, 0, 0], ['skitter', 30, .35, 3], ['skyray', 6, 1.2, 8]],
       [['brute', 14, 1.1, 0], ['wraith', 14, .7, 4], ['shade', 5, 1.2, 6]],
@@ -411,7 +411,7 @@ const LEVELS = [
   },
   {
     id: 'glass-run', name: 'Glass Run', blurb: 'Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-11',
-    cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.6,
+    cols: 9, rows: 12, cash: 340, hp: 1.94,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star', 'eclipse'],
     theme: {ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f']},
     paths: [[[6.5, -0.8], [6.5, 2.5], [1.5, 2.5], [1.5, 6.5], [5.5, 6.5], [5.5, 8.5], [1.5, 8.5], [1.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -427,12 +427,12 @@ const LEVELS = [
       [['splitter', 8, 1.6, 0], ['skitter', 42, 0.37, 4.9], ['drone', 23, 1.11, 10.2]],
       [['queen', 1, 12, 0], ['drone', 6, 1.23, 4], ['splitter', 3, 1.63, 10.7], ['skitter', 11, 0.45, 13.9]],
       [['splitter', 9, 1.63, 0], ['skitter', 49, 0.41, 6.5], ['brute', 7, 1.95, 10.1]],
-      [['queen', 1, 12, 0], ['splitter', 8, 1.34, 4], ['drone', 25, 1.06, 6.7], ['skitter', 45, 0.48, 8.7]]
+      [['queen', 2, 13, 0], ['splitter', 8, 1.05, 2], ['drone', 25, 1.06, 6.7], ['skitter', 45, 0.48, 8.7]]
     ]
   },
   {
     id: 'tidal-lock', name: 'Tidal Lock', blurb: 'Twin hooks curl towards the dome. Guard both bends and leave room for air cover.',
-    cols: 11, rows: 15, cash: 520, lives: 20, hp: 1.5,
+    cols: 11, rows: 15, cash: 570, hp: 1.34,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#45edff', ground: ['#082335', '#201641'], road: ['#28758a', '#4dabc2', '#214668'] },
     paths: [
@@ -443,14 +443,14 @@ const LEVELS = [
       [['drone', 7, 1.1, 0, 0], ['drone', 7, 1.1, 4, 1]],
       [['skitter', 16, .38, 0], ['drone', 8, .9, 2, 0]],
       [['drone', 16, .72, 0], ['brute', 2, 3, 3]],
-      [['drone', 18, .55, 0], ['skyray', 4, 1.6, 0]],
+      [['drone', 18, .55, 0], ['skyray', 4, 1.9, 2]],
       [['brute', 5, 1.9, 0, 1], ['wraith', 9, .85, 2, 0], ['skitter', 18, .32, 7, 1]],
-      [['splitter', 10, .85, 0], ['skitter', 24, .31, 9]],
+      [['splitter', 9, 1.1, 0], ['skitter', 22, .45, 11]],
       [['brute', 8, 1.6, 0], ['skyray', 6, 1.3, 5, 1], ['wraith', 9, .75, 7, 0], ['aegis', 3, 2, 9]],
-      [['splitter', 9, 1, 0, 0], ['drone', 16, .55, 1, 1], ['skyray', 7, 1.3, 3, 0]],
+      [['splitter', 9, 1, 0, 0], ['drone', 16, .55, 1, 1], ['skyray', 6, 1.9, 16, 0]],
       [['queen', 1, 1, 0, 0], ['brute', 5, 2, 4, 1], ['skitter', 22, .3, 11, 1]],
       [['wraith', 18, .65, 0], ['brute', 10, 1.3, 2], ['skyray', 8, 1.1, 9], ['shade', 10, .9, 5]],
-      [['splitter', 16, .7, 0], ['skitter', 48, .17, 5], ['skyray', 8, 1.1, 3]],
+      [['splitter', 16, .7, 0], ['skitter', 48, .17, 5], ['skyray', 6, 2, 18]],
       [['queen', 1, 1, 0, 1], ['brute', 8, 1.55, 3, 0], ['wraith', 12, .65, 11, 1], ['skyray', 6, 1.2, 16, 0], ['aegis', 4, 1.8, 6]],
       [['brute', 16, .96, 0], ['splitter', 12, .9, 4], ['wraith', 16, .6, 9], ['skyray', 10, 1, 1]],
       [['queen', 1, 1, 0, 0], ['leviathan', 1, 1, 0, 1], ['splitter', 12, .95, 7], ['skyray', 12, .9, 6], ['skitter', 42, .22, 22]]
@@ -458,7 +458,7 @@ const LEVELS = [
   },
   {
     id: 'ochre-drift', name: 'Ochre Drift', blurb: 'Two roads curl in from opposite edges to a dome in the middle. A bit of everything. Keep a balanced defense.', daily: '2026-12-12',
-    cols: 11, rows: 15, cash: 460, lives: 20, hp: 1.65,
+    cols: 11, rows: 15, cash: 475, hp: 1.53,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[7.5, -0.8], [7.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 7.5], [5.5, 7.5]], [[3.5, 15.8], [3.5, 12.5], [9.5, 12.5], [9.5, 9.5], [3.5, 9.5], [3.5, 7.5], [5.5, 7.5]]],
@@ -469,19 +469,19 @@ const LEVELS = [
       [['skyray', 8, 1.13, 0], ['brute', 2, 2.32, 4.8, 0]],
       [['skyray', 14, 1.1, 0], ['splitter', 5, 1.25, 2.9, 0]],
       [['splitter', 5, 1.21, 0, 0], ['skyray', 14, 1.13, 5.9, 1]],
-      [['skyray', 13, 1.06, 0], ['splitter', 4, 1.23, 2.6], ['drone', 13, 1.07, 5.5]],
-      [['drone', 20, 1.23, 0, 1], ['brute', 5, 1.91, 5], ['wraith', 11, 1.15, 7.9]],
+      [['skyray', 10, 1.55, 0], ['splitter', 4, 1.5, 9], ['drone', 13, 1.07, 12]],
+      [['drone', 20, 1.23, 0, 1], ['brute', 5, 1.91, 5], ['wraith', 9, 1.55, 14]],
       [['skitter', 42, 0.39, 0, 1], ['wraith', 13, 0.95, 3.4, 1], ['skyray', 14, 1.43, 5.8, 0]],
       [['queen', 1, 12, 0, 0], ['splitter', 3, 1.42, 4], ['drone', 6, 1.02, 10.4, 1], ['skyray', 6, 1.33, 14.7, 0]],
-      [['skitter', 49, 0.52, 0], ['skyray', 14, 1.4, 3.8, 0], ['brute', 7, 1.66, 10.1]],
+      [['skitter', 49, 0.52, 0], ['skyray', 12, 1.6, 12, 0], ['brute', 7, 1.66, 10.1]],
       [['splitter', 11, 1.43, 0, 1], ['drone', 32, 1.04, 5.3, 1], ['brute', 8, 2.11, 9.3, 1]],
       [['wraith', 20, 1.04, 0, 0], ['skitter', 60, 0.52, 5.7, 1], ['skyray', 14, 1.5, 9.3, 0]],
-      [['queen', 1, 1, 0, 0], ['queen', 1, 1, 5, 1], ['skyray', 14, 1.17, 4], ['drone', 24, 1.2, 6.2, 0], ['brute', 6, 2.05, 11.7, 0]]
+      [['queen', 1, 1, 0, 0], ['queen', 1, 1, 2, 1], ['skyray', 14, 1.17, 4], ['drone', 24, 1.2, 6.2, 0], ['brute', 6, 2.05, 11.7, 0]]
     ]
   },
   {
     id: 'ashen-pass', name: 'Ashen Pass', blurb: 'A bit of everything. Keep a balanced defense.', daily: '2026-12-13',
-    cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.8,
+    cols: 9, rows: 12, cash: 340, hp: 1.97,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39']},
     paths: [[[1.5, -0.8], [1.5, 1.5], [7.5, 1.5], [7.5, 3.5], [2.5, 3.5], [2.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -497,12 +497,12 @@ const LEVELS = [
       [['shade', 15, 0.96, 0], ['brute', 6, 1.62, 2.7], ['skyray', 14, 1.05, 8.6]],
       [['leviathan', 1, 12, 0], ['aegis', 3, 1.65, 4], ['wraith', 3, 0.91, 6.4], ['skitter', 11, 0.47, 11.3]],
       [['mender', 12, 1.84, 0], ['drone', 27, 1.12, 2.5], ['splitter', 9, 1.69, 5.9]],
-      [['queen', 1, 12, 0], ['skyray', 14, 1.09, 4], ['drone', 25, 1.04, 10.2], ['aegis', 9, 2.31, 12.4]]
+      [['queen', 1, 12, 0], ['skyray', 14, 1.09, 4], ['brute', 9, 1.65, 5], ['aegis', 9, 1.7, 6]]
     ]
   },
   {
     id: 'rust-terrace', name: 'Rust Terrace', blurb: 'Two roads curl in from opposite edges to a dome in the middle. Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-14',
-    cols: 11, rows: 15, cash: 460, lives: 20, hp: 1.5,
+    cols: 11, rows: 15, cash: 495, hp: 1.54,
     towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[8.5, -0.8], [8.5, 1.5], [4.5, 1.5], [4.5, 3.5], [8.5, 3.5], [8.5, 5.5], [3.5, 5.5], [3.5, 7.5], [5.5, 7.5]], [[2.5, 15.8], [2.5, 13.5], [6.5, 13.5], [6.5, 11.5], [2.5, 11.5], [2.5, 9.5], [7.5, 9.5], [7.5, 7.5], [5.5, 7.5]]],
@@ -511,9 +511,9 @@ const LEVELS = [
       [['skitter', 18, 0.44, 0]],
       [['skitter', 19, 0.53, 0], ['drone', 10, 1.19, 4.3, 1]],
       [['drone', 8, 1.29, 0], ['skitter', 15, 0.41, 2.1]],
-      [['drone', 14, 1.05, 0, 0], ['skyray', 14, 1.26, 4.7]],
-      [['wraith', 8, 1.06, 0], ['splitter', 5, 1.29, 5, 1]],
-      [['wraith', 7, 0.88, 0, 1], ['drone', 13, 1.03, 6, 1], ['skitter', 24, 0.39, 10.7, 1]],
+      [['drone', 14, 1.05, 0, 0], ['skyray', 10, 1.6, 7]],
+      [['wraith', 8, 1.06, 0], ['splitter', 5, 1.85, 8]],
+      [['wraith', 7, 0.88, 0, 1], ['drone', 13, 1.03, 6, 1], ['skitter', 24, 0.45, 13, 1]],
       [['wraith', 11, 1.01, 0], ['drone', 20, 1.2, 3.8, 0], ['skitter', 36, 0.53, 10.6]],
       [['skitter', 42, 0.52, 0], ['splitter', 8, 1.7, 3.6, 0], ['skyray', 14, 1.05, 8.8, 1]],
       [['queen', 1, 12, 0], ['wraith', 3, 1.03, 4, 1], ['brute', 1, 2.38, 10.5, 1], ['skitter', 11, 0.43, 16.6, 1]],
@@ -525,7 +525,7 @@ const LEVELS = [
   },
   {
     id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Guard the road and sky together.', daily: '2026-12-15',
-    cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.5,
+    cols: 9, rows: 12, cash: 360, hp: 1.6,
     towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#5fe1ff', ground: ['#14202a', '#1a2c36'], road: ['#5f7c8a', '#7896a4', '#4a6370']},
     paths: [[[3.5, -0.8], [3.5, 2.5], [7.5, 2.5], [7.5, 4.5], [3.5, 4.5], [3.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -535,13 +535,13 @@ const LEVELS = [
       [['drone', 10, 1.18, 0], ['skitter', 19, 0.41, 4.4]],
       [['drone', 8, 1.23, 0], ['skyray', 8, 1.08, 2.8]],
       [['drone', 14, 1.02, 0], ['skitter', 25, 0.44, 3.4]],
-      [['splitter', 5, 1.21, 0], ['skitter', 27, 0.38, 4.5]],
+      [['splitter', 5, 1.21, 0], ['skitter', 27, .49, 5]],
       [['brute', 3, 2.39, 0], ['aegis', 5, 1.96, 6.3], ['skitter', 24, 0.53, 11.9]],
       [['splitter', 7, 1.76, 0], ['wraith', 11, 0.86, 5.9], ['mender', 9, 2.12, 8.9]],
-      [['skyray', 14, 1.09, 0], ['brute', 6, 1.72, 3.5], ['wraith', 13, 0.92, 7.5]],
+      [['skyray', 12, 1.3, 1], ['brute', 6, 1.72, 3.5], ['wraith', 13, 0.92, 7.5]],
       [['queen', 1, 12, 0], ['skitter', 11, 0.37, 4], ['drone', 6, 0.91, 9.5], ['brute', 1, 2.07, 11.6]],
       [['splitter', 9, 1.52, 0], ['brute', 7, 2.08, 6.1], ['drone', 27, 0.91, 9.3]],
-      [['queen', 1, 12, 0], ['leviathan', 1, 12, 0], ['brute', 4, 1.95, 4], ['skitter', 32, 0.45, 8.3], ['mender', 8, 2, 14.4]]
+      [['queen', 1, 12, 0], ['leviathan', 1, 12, 0], ['brute', 4, 1.95, 4], ['skitter', 32, 0.45, 8.3], ['mender', 8, 1.7, 6]]
     ]
   }
 ];
@@ -676,19 +676,18 @@ const FOES = {
 const WAVE_GAP = 15, EARLY_BONUS = 15;
 // gentle early, steeper late: wave 1 = 1x, wave 4 = 1.3x, wave 8 = 1.8x, wave 12 = 2.5x
 // a level's extra toughness (LV.hp) phases in over its first 6 waves, so every level opens gently
-// difficulty the player picks on the level list: scales alien health and starting credits
+// Campaign and Endless share the selected starting lives.
 const DIFFS = {
-  easy: { name: 'Easy', hp: .7, cash: 1.25, rank: 1, note: 'Weaker aliens and extra credits. Relax and learn the map.' },
-  normal: { name: 'Normal', hp: 1, cash: 1, rank: 2, note: 'The level as designed.' },
-  hard: { name: 'Hard', hp: 1.2, cash: 1, rank: 3, note: 'Tougher aliens. For players who have beaten it already.' }
+  easy: { name: 'Easy', lives: 20, hp: .7, cash: 1.25, rank: 1, note: 'Weaker aliens and extra credits.' },
+  normal: { name: 'Normal', lives: 10, hp: 1, cash: 1, rank: 2, note: 'Keep at least 9 for three stars.' },
+  hard: { name: 'Hard', lives: 1, hp: 1.06, cash: 1, rank: 3, note: 'One alien through and the colony falls.' }
 };
+const lifeText = n => n + (n === 1 ? ' life' : ' lives');
 let DIFF = 'normal'; try { const d = localStorage.getItem('dustline-diff'); if (DIFFS[d]) DIFF = d; } catch (e) {}
 const diffOf = () => DIFFS[(S && S.diff) || DIFF] || DIFFS.normal;
 function hpScale(w) {
-  const difficulty = diffOf();
-  const mapHp = difficulty === DIFFS.hard && LV.hardHp ? LV.hardHp : LV.hp;
   const ramp = Math.min(1, (w - 1) / 6);
-  return (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (mapHp - 1) * ramp) * difficulty.hp;
+  return (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (LV.hp - 1) * ramp) * diffOf().hp;
 }
 const TIP_ORDER = ['leviathan', 'shade', 'aegis', 'mender', 'skyray', 'queen', 'wraith', 'brute', 'splitter', 'skitter', 'drone'];
 const TIPS = {
@@ -804,7 +803,8 @@ document.addEventListener('visibilitychange', () => { if (!ac) return; if (docum
 /* ---------- State ---------- */
 let S;
 function newGame() {
-  S = { level: LEVEL, diff: DIFF, cash: Math.round(LV.cash * (DIFFS[DIFF] || DIFFS.normal).cash), lives: LV.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
+  const difficulty = DIFFS[DIFF];
+  S = { level: LEVEL, diff: DIFF, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
   S.started = null; S.build = null;
   refreshUI(true);
 }
@@ -1956,7 +1956,7 @@ function drawRift(g, tm, P) {
 
 function drawBase(g, tm) {
   const [x, y] = [BASE[0], Math.min(ROWS - .45, BASE[1] + .25)];
-  const hurt = S.hurtFlash > 0, lf = S.lives / LV.lives, c = hurt ? NEON.pink : NEON.mint;
+  const hurt = S.hurtFlash > 0, lf = S.lives / S.maxLives, c = hurt ? NEON.pink : NEON.mint;
   g.save(); g.translate(x, y); g.lineCap = 'round';
   const q = g.createRadialGradient(0, -.2, 0, 0, -.2, 1.3); q.addColorStop(0, c + '40'); q.addColorStop(1, c + '00'); g.fillStyle = q; g.beginPath(); g.arc(0, -.2, 1.3, 0, 6.283); g.fill();
   g.beginPath(); g.ellipse(0, .05, .95, .22, 0, 0, 6.283); g.fillStyle = NEON.deck; g.fill(); glow(g, c, .03);
@@ -2442,7 +2442,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b10', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b11', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
@@ -2451,7 +2451,7 @@ function worstLeak() {
 function snapshot(result) {
   const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1) + (t.spec != null && SPECS[t.type] ? ' ' + SPECS[t.type][t.spec].name : ''); alive[k] = (alive[k] || 0) + 1; }
   const worst = worstLeak();
-  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst].name : null };
+  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, maxLives: S.maxLives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst].name : null };
 }
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY)) || []; } catch (e) { return []; } }
 function pushRun(r) { countRun(r); try { const a = loadRuns(); a.push(r); localStorage.setItem(RUNS_KEY, JSON.stringify(a.slice(-200))); localStorage.removeItem(CUR_KEY); } catch (e) {} }
@@ -2472,7 +2472,7 @@ function addRun(st, r) {
   if (st.seen[key + ':' + r.result]) return; st.seen[key + ':' + r.result] = 1;
   if (r.result === 'win') {
     st.wins++;
-    if (r.lives >= 20) st.flawless++;
+    if (r.lives === (r.maxLives ?? 20)) st.flawless++;
     if (r.difficulty === 'Hard') st.hardWins++;
     if (Object.keys(r.finalDefenses || {}).some(k => / L3 /.test(k))) st.specWins++;
     if (built <= 8) st.smallWins++;
@@ -2530,7 +2530,7 @@ let pendingQuit = null; try { pendingQuit = JSON.parse(localStorage.getItem(CUR_
 const SAVE_KEY = 'dustline-save';
 function saveGame() {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ id: LV.id, diff: S.diff, endless: !!S.endless, wave: S.wave, cash: S.cash, lives: S.lives, kills: S.kills, t: S.t, started: S.started, built: S.built, ups: S.ups, leaks: S.leaks, sold: S.sold,
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ id: LV.id, diff: S.diff, endless: !!S.endless, wave: S.wave, cash: S.cash, lives: S.lives, maxLives: S.maxLives, kills: S.kills, t: S.t, started: S.started, built: S.built, ups: S.ups, leaks: S.leaks, sold: S.sold,
       towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent, t.spec, t.charge]) }));
   } catch (e) {}
 }
@@ -2538,8 +2538,10 @@ function loadSave() { try { const g = JSON.parse(localStorage.getItem(SAVE_KEY))
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function resumeGame() {
   const g = loadSave(); if (!g) return;
+  if (DIFFS[g.diff]) setDiff(g.diff);
   loadLevel(LEVELS.findIndex(L => L.id === g.id)); newGame(); resize();
-  if (DIFFS[g.diff]) S.diff = g.diff;
+  // Earlier checkpoints and history entries always started with 20 lives.
+  S.maxLives = g.maxLives ?? 20;
   if (g.endless) { S.endless = true; S.wave = g.wave; topUpEndless(); }
   Object.assign(S, { wave: g.wave, cash: g.cash, lives: g.lives, kills: g.kills, t: g.t, started: g.started, built: g.built || {}, ups: g.ups || 0, leaks: g.leaks || {}, sold: g.sold || 0, timer: WAVE_GAP });
   for (const [type, x, y, lv, aim, spent, spec, charge] of g.towers) {
@@ -2561,7 +2563,7 @@ function showRuns(back) {
   const avg = runs.length ? (runs.reduce((a, r) => a + r.wave, 0) / runs.length).toFixed(1) : 0;
   const lab = { win: 'Won', lose: 'Lost', quit: 'Left' };
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const rows = runs.slice().reverse().slice(0, 30).map(r => `<tr><td>${esc((r.when || '').slice(5))}</td><td>${esc(r.level || 'Rust Flats')}</td><td>${lab[r.result] || ''}</td><td>${r.wave}</td><td>${r.lives}</td><td>${esc(r.lostMostTo || '-')}</td></tr>`).join('');
+  const rows = runs.slice().reverse().slice(0, 30).map(r => `<tr><td>${esc((r.when || '').slice(5))}</td><td>${esc(r.level || 'Rust Flats')}</td><td>${lab[r.result] || ''}</td><td>${r.wave}</td><td>${r.lives}/${r.maxLives ?? 20}</td><td>${esc(r.lostMostTo || '-')}</td></tr>`).join('');
   box.innerHTML = `<h2>Your runs</h2>
     <p>${runs.length ? `${runs.length} attempt${runs.length > 1 ? 's' : ''}, ${wins} won, average wave reached ${avg}.` : 'No runs recorded yet. Finish a game and it shows up here.'}</p>
     ${runs.length ? `<div class="runs"><table><thead><tr><th>Started</th><th>Level</th><th>Result</th><th>Wave</th><th>Lives</th><th>Lost most to</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
@@ -2645,7 +2647,7 @@ function askUnlock(i, back) {
 }
 const starTxt = n => '★'.repeat(n) + '<s>' + '★'.repeat(3 - n) + '</s>';
 function diffPicker() {
-  return '<div class="diff" role="group" aria-label="Difficulty">' + Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" class="${k === DIFF ? 'on' : ''}" aria-pressed="${k === DIFF}">${d.name}</button>`).join('') + `</div><div class="diffnote">${DIFFS[DIFF].note}</div>`;
+  return '<div class="diff" role="group" aria-label="Difficulty">' + Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" class="${k === DIFF ? 'on' : ''}" aria-pressed="${k === DIFF}">${d.name}</button>`).join('') + `</div><div class="diffnote">${lifeText(DIFFS[DIFF].lives)} · ${DIFFS[DIFF].note}</div>`;
 }
 // the defenses and aliens a level brings that no earlier level had
 function newOn(i) {
@@ -2699,7 +2701,7 @@ function showOverlay(kind) {
   const hasNext = LEVEL + 1 < LEVELS.length;
   if (kind === 'start') {
     const fresh = !Object.keys(loadProg().stars).length, sv = loadSave();
-    const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
+    const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${lifeText(sv.lives)} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
     box.innerHTML = `<h1>Overrun</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
       <canvas id="lineup" width="720" height="380"></canvas>
       <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
@@ -2718,8 +2720,8 @@ function showOverlay(kind) {
     box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.</p>${retryTip()}<button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
   } else if (kind === 'win') {
     pushRun(snapshot('win')); clearSave();
-    const n = starsFor(S.lives, LV.lives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
-    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.lives} of ${LV.lives} lives left.${n < 3 ? ' Keep at least ' + Math.ceil(LV.lives * .9) + ' lives for 3 stars.' : ''}${hasNext ? '' : ' That was the last level. You saved every colony!'}</p>
+    const n = starsFor(S.lives, S.maxLives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
+    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.maxLives === 1 ? 'a perfect defense' : S.lives + ' of ' + S.maxLives + ' lives left'}.${n < 3 ? ' Keep at least ' + lifeText(Math.ceil(S.maxLives * .9)) + ' for 3 stars.' : ''}${hasNext ? '' : ' That was the last level. You saved every colony!'}</p>
       ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}<button id="endless" class="alt">Keep going: endless mode${endlessBest(LV.id) ? ' · best ' + endlessBest(LV.id) : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
   }
   $('ov').hidden = false; $('ov').scrollTop = 0; box.scrollTop = 0;

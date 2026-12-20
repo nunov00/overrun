@@ -15,25 +15,35 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 
 ## Levels
 
-Seven campaign levels, unlocked one after another (daily levels are added after them). Each has its own map, colours and waves, and every level opens gently: its extra toughness phases in over the first six waves. Finishing a level earns 1 to 3 stars (3 stars for keeping at least 90% of lives, 2 for at least half). Progress is saved in the browser.
+The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. Every new Hard win is flawless. Endless carries over the lives left at victory. Older saves and run records keep their original 20-life maximum.
 
-| # | Level | Map | Waves | Start credits | Extra toughness |
-|---|---|---|---|---|---|
-| 1 | Rust Flats | One long zig-zag road | 12 | 300 | none |
-| 2 | Crater Spiral | Road spirals into a crater; inner towers cover several rings | 12 | 300 | 2.0x |
-| 3 | Twin Canyons | Two rifts whose roads meet halfway | 13 | 340 | 1.6x |
-| 4 | Ember Narrows | Short road, aliens arrive fast | 14 | 380 | 2.0x |
-| 5 | Hive Gate | Aliens enter from both sides at once | 15 | 400 | 1.5x |
-| 6 | Dust Sea | Big 13x18 plain with one very long road; made for zooming | 14 | 360 | 1.5x |
-| 7 | Shattered Basin | Big 14x18 basin, two long roads that meet near the dome | 15 | 420 | 1.5x |
+| Difficulty | Lives | Three stars | Alien health | Starting credits |
+|---|---:|---:|---:|---:|
+| Easy | 20 | 18+ | 70% | 125% |
+| Normal | 10 | 9+ | 100% | 100% |
+| Hard | 1 | 1 | 106% | 100% |
 
-The toughness numbers are not comparable across levels on their own, because map shape matters a lot: the spiral lets towers hit the road many times, so it needs tougher aliens to stay a step up from level 1.
+Map health scales from 1× on wave 1 to the listed factor on wave 7, on top of wave growth and difficulty. Tight turns give towers more chances to fire, so a higher multiplier can still be manageable. Base credits are shown before the Easy bonus.
+
+| # | Level | What to watch for | Waves | Credits | Map health |
+|---|---|---|---:|---:|---:|
+| 1 | Rust Flats | Winding road and two queens in the finale | 12 | 300 | 1.25× |
+| 2 | Crater Spiral | Towers in the centre can reach several rings | 12 | 320 | 1.90× |
+| 3 | Twin Canyons | Two roads meet halfway | 13 | 380 | 1.38× |
+| 4 | Ember Narrows | Short approach and shielded groups | 14 | 420 | 1.52× |
+| 5 | Hive Gate | Two entrances and a three-queen finale | 15 | 480 | 1.24× |
+| 6 | Dust Sea | Long road and the first cloaked shades | 14 | 380 | 1.48× |
+| 7 | Shattered Basin | Two long roads converge near the dome | 15 | 440 | 1.40× |
+| 8 | Glass Run | Ground swarms escort two queens | 12 | 340 | 1.94× |
+| 9 | Tidal Lock | Cover both bends before flyers follow the rush | 14 | 570 | 1.34× |
+| 10 | Ochre Drift | Repeated air attacks and nearly simultaneous queens | 14 | 475 | 1.53× |
+| 11 | Ashen Pass | Brutes and shields protect the final queen | 12 | 340 | 1.97× |
+| 12 | Rust Terrace | Splitters on both roads and a one-sided rush | 14 | 495 | 1.54× |
+| 13 | Shale Crossing | Menders support a queen and a Sky Leviathan | 12 | 360 | 1.60× |
 
 Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN */` and `/* LEVELS:END */`, so new levels can be appended without touching other code.
 
 ## The first map: Rust Flats
-
-On Hard, Rust Flats uses a map health multiplier that rises from 1 on wave 1 to 1.4 by wave 7, on top of the standard Hard bonus. It stays at 1.4 in Endless. Easy and Normal keep the introductory curve.
 
 A 9 by 14 tile board in portrait. The road enters at the top left, zig-zags across the board four times, and ends at the dome at the bottom. The long switchbacks leave two-tile strips between lanes, so a well placed defense can cover two lanes at once. Every tile that is not road can hold one defense.
 
@@ -83,7 +93,7 @@ Skyrays first show up in the late waves of Rust Flats (a small group in wave 8 a
 
 The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), Tidal Lock (14), Ashen Pass (10) and Shale Crossing (12). In Tidal Lock and Shale Crossing it arrives alongside a queen. In Endless on maps with flyers, one Leviathan replaces a queen on the fourth extra wave and every eight waves after that.
 
-## Waves
+## Rust Flats waves
 
 | Wave | What comes |
 |---|---|
@@ -94,15 +104,15 @@ The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), T
 | 5 | Splitters |
 | 6 | Wraiths and brutes |
 | 7 | Huge skitter rush with splitters |
-| 8 | Brutes and wraiths together |
+| 8 | Brutes, wraiths and the first skyrays |
 | 9 | Everything at once |
 | 10 | The first hive queen |
-| 11 | Mixed assault: brutes, wraiths and a skitter rush |
-| 12 | A hive queen with escorts, then a second queen at the end |
+| 11 | Brutes, wraiths, skitters and skyrays |
+| 12 | A hive queen with escorts, then another queen after 24 seconds |
 
 ## Economy
 
-- Start with 300 credits and 20 lives.
+- Rust Flats starts with 300 credits on Normal and Hard, or 375 on Easy. Other maps use the table above.
 - A supply drop arrives with every wave after the first: 15 credits plus 3 per wave reached.
 - Bounties for every kill.
 - Waves never pile up: the next wave only starts counting down (15 seconds) once every alien from the last one is gone. Starting it early pays a bonus of up to 15 credits, and confident players can send the next wave while aliens are still on the road for the full 15.
@@ -151,4 +161,4 @@ Between waves the hint line names what is coming and gives one tip for the tough
 
 `tools/sim.js` plays every level with three test players and prints the results (`node tools/sim.js [level] [runs]`, needs Playwright). The players live in `tools/bots.js`: a planner that mixes every defense the level allows and upgrades, a spammer that only builds level 1 pulse turrets and rail lances, and a slow, sloppy casual player. On levels that leave a defense out, the bots swap it for the closest one allowed (rail → laser, mortar → arc and so on). The planner and casual player add lasers after their classic mix, the planner also adds a beacon, and both put up a beacon just before the first wave with shades.
 
-On Normal, all three players should win level 1. Difficulty then rises so the spammer stops winning from level 3, and the casual player usually loses the last level while the planner still wins it. Test Hard separately using the [difficulty selection instructions](README.md#balance-tests).
+Compare the same builds and seeds on each difficulty using the [difficulty selection instructions](README.md#balance-tests). All three players should be able to clear Rust Flats on Normal. Later maps reward upgrades and covering both routes. If the usual builds all fail on Hard, check alternatives with air coverage and earlier upgrades before changing the waves.
