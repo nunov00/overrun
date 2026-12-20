@@ -53,7 +53,7 @@ Each defense has three levels. Upgrades raise damage and range. Selling refunds 
 
 **Defenses per level:** each level can list the defenses it allows (`towers` in its LEVELS entry); the dock shows only those. Levels without a list get the classic five (pulse, frost, arc, mortar, rail). Rust Flats and Crater Spiral keep the classic five. The laser arrives in Twin Canyons, the beacon in Dust Sea. Some levels leave one or two defenses out to make the map its own puzzle (Glass Run has no rail or beacon, Ochre Drift no laser). The level list says what is new on a level and what it leaves out, and the first time a player meets a new defense the hint line introduces it.
 
-**Flyers:** pulse turrets, arc coils and rail lances can hit flying aliens (marked with a small ✈ on their dock card and a "Flyers: Yes" stat). Frost spires and mortars are ground only.
+**Flyers:** pulse turrets, arc coils, rail lances and laser prisms can hit flying aliens (marked with a small ✈ on their dock card and a "Flyers: Yes" stat). Frost spires and mortars are ground only.
 
 Each attacking defense can be set to aim at the **first** alien on the road, the **strongest**, or the **last**.
 
@@ -66,7 +66,8 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 | Brute | high | slow | Armor: every hit loses 6 damage (never less than a quarter of the hit) | 14 | 2 |
 | Splitter | medium | medium-slow | Bursts into 3 skitters when it dies | 8 | 2 |
 | Wraith | low-medium | fast | Phases out for a moment every few seconds and cannot be targeted, though splash and frost still touch it | 9 | 1 |
-| Skyray | low (40 base) | slow | Flies: skips the road and glides along its own dotted sky route from the rift straight to the dome. Only pulse, arc and rail can hit it | 6 | 1 |
+| Skyray | low (40 base) | slow | Flies: skips the road and glides along its own dotted sky route from the rift straight to the dome. Only towers marked ✈ can hit it | 6 | 1 |
+| Sky Leviathan | high (380 base) | very slow | Flying boss that releases a Skyray every 5 seconds along its own flight path | 150 | 8 |
 | Hive queen | huge (1500 base) | very slow | Armored boss that keeps birthing skitters as she walks | 150 | 10 |
 | Mender | medium (110) | medium-slow | Every 2.5 s heals the aliens around it (and itself) by 5% of their health; one alien takes at most one heal every 2 s, so menders don't stack | 9 | 1 |
 | Aegis | medium (100) plus a 120 shield | slow | The blue shield bubble soaks up every hit before health. One arc coil zap pops the whole shield | 12 | 2 |
@@ -76,7 +77,9 @@ New aliens come in gradually: menders from Twin Canyons, aegis from Ember Narrow
 
 Health grows slowly in the first waves and faster later on: a wave 4 alien has about 1.3x its base health, wave 8 about 1.8x and wave 12 about 2.5x. The opening is meant to be forgiving and the finale tough.
 
-Skyrays first show up in the late waves of Rust Flats (a small group in wave 8 and wave 11) and from mid waves on in the other maps. The sky route is a gentle curve from each rift to the dome, drawn as a faint dotted line with drifting chevrons on maps that have flyers, so players can plan air cover along it. The wave banner says "Flyers incoming" when a wave brings them.
+Skyrays first show up in the late waves of Rust Flats (a small group in wave 8 and wave 11) and from mid waves on in the other maps. The sky route is a gentle curve from each rift to the dome, drawn as a faint dotted line with drifting chevrons on maps that have flyers, so players can plan air cover along it. The Sky Leviathan gets a banner one wave ahead and a reminder on the wave button even with tips off.
+
+The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), Tidal Lock (14), Ashen Pass (10) and Shale Crossing (12). In Tidal Lock and Shale Crossing it arrives alongside a queen. In Endless on maps with flyers, one Leviathan replaces a queen on the fourth extra wave and every eight waves after that.
 
 ## Waves
 
