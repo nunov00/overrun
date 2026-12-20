@@ -49,11 +49,12 @@ Each defense has three levels. Upgrades raise damage and range. Selling refunds 
 | Nova mortar | 130 / 110 / 170 | Area damage | Slow arcing shells that blast groups; fast aliens can dodge them |
 | Rail lance | 150 / 120 / 190 | Heavy hitter | Very long range, huge hits that ignore armor |
 | Laser prism | 140 / 110 / 170 | Tank melter | A steady beam that locks on to one alien. Its damage climbs from 1x to 3x / 3.5x / 4x over 2.5 seconds while it holds the same target, then resets when it switches. Ignores armor, hits flyers |
+| Star Spinner | 110 / 95 / 160 | Ground and air | Homing stars with rainbow trails. Level 2 adds an orbiting ring. At level 3, Double Rainbow fires at up to two distinct enemies. Supernova adds a burst every fourth shot that deals half a shot of damage to each visible enemy in range, including the primary target. |
 | Beacon | 100 / 90 / 140 | Support | No attack. Defenses in its range deal +25% / +35% / +50% damage (boosts don't stack: a defense takes the strongest beacon near it) and cloaked Shades in its range become visible |
 
-**Defenses per level:** each level can list the defenses it allows (`towers` in its LEVELS entry); the dock shows only those. Levels without a list get the classic five (pulse, frost, arc, mortar, rail). Rust Flats and Crater Spiral keep the classic five. The laser arrives in Twin Canyons, the beacon in Dust Sea. Some levels leave one or two defenses out to make the map its own puzzle (Glass Run has no rail or beacon, Ochre Drift no laser). The level list says what is new on a level and what it leaves out, and the first time a player meets a new defense the hint line introduces it.
+The default roster for Rust Flats and Crater Spiral includes Pulse, Frost, Arc, Mortar, Rail and Star Spinner. Each other map lists its available defenses in `towers`. Star Spinner is always available. Laser arrives in Twin Canyons and Beacon in Dust Sea. The level list shows which defenses a map adds or leaves out.
 
-**Flyers:** pulse turrets, arc coils, rail lances and laser prisms can hit flying aliens (marked with a small ✈ on their dock card and a "Flyers: Yes" stat). Frost spires and mortars are ground only.
+Pulse, Arc, Rail, Laser and Star Spinner can hit flyers. Look for ✈ on the dock card or “Flyers: Yes” in the stats. Frost and Mortar only hit ground targets.
 
 Each attacking defense can be set to aim at the **first** alien on the road, the **strongest**, or the **last**.
 
@@ -117,7 +118,7 @@ The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), T
 - The speed button (fast-forward icon plus 1x, 2x or 3x) cycles between normal, double and triple speed and glows when the game is sped up. Until a player has used it once, it pulses during a wave with a "Tap to speed up" bubble. Pause anytime.
 - Hints and tips sit at the bottom of the board, close with a tap (or their ✕), and hide on their own after 6 seconds. A tip that has been seen once is not shown again. The pause menu has a "Show tips" switch; turning it back on brings the tips back. Build-mode hints (cost, "Need N more credits") still show with tips off.
 - Progress (stars) is kept per browser: Safari, the home-screen app and each device have their own copy, and deleting the home-screen app deletes its copy. "Transfer progress" (in Settings, the gear at the top of the level screen) shows a OVERRUN- code (stars, skipped-ahead levels, learned flags) that can be copied and loaded elsewhere; loading merges and keeps the best stars. Locked levels can be tapped to skip ahead.
-- Desktop shortcuts: keys 1 to 7 pick a defense (in dock order), Space launches the next wave, U upgrades, Esc cancels, P pauses.
+- Desktop shortcuts: keys 1 to 8 pick a defense (in dock order), Space launches the next wave, U upgrades, Esc cancels, P pauses.
 
 ## Sound and music
 
@@ -125,7 +126,7 @@ All audio is synthesised in the browser, with no sound files. There are original
 
 ## Layout on phones
 
-The board takes the full width of the phone. The defense info panel and the hint line float over the board instead of pushing it smaller, and the dock is just the wave button and the five defenses. The pause button opens a menu with resume, restart, all levels and sound.
+The board takes the full width of the phone. The defense info panel and the hint line float over the board instead of pushing it smaller, and the dock is just the wave button and the six to eight available defenses. The pause button opens a menu with resume, restart, all levels and sound.
 
 ## Look and feel
 
