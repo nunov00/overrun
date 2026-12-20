@@ -58,11 +58,15 @@ button:disabled{opacity:.45;cursor:default}
 #shop.many .card b{font-size:10.5px;letter-spacing:-.2px}
 #shop.many .card i{font-size:13px}
 #shop.many .card .air{right:3px;font-size:10px}
-@media (max-width:410px){
+@media (max-width:460px){
   #shop.full{gap:2px}
   #shop.full .card{padding-inline:0}
-  #shop.full .card b{font-size:clamp(9px,2.6vw,10.5px)}
+  #shop.full .card b{font-size:clamp(9px,2.45vw,10.5px)}
+  #shop.full .card canvas{max-width:100%;object-fit:contain}
   #shop.full .card .air{top:1px;right:1px}
+}
+@media (max-width:359px){
+  #shop.full .card b{width:max-content;transform:scaleX(.86)}
 }
 #ov .lv em u.new{color:var(--gold);text-decoration:none;font-style:normal}
 .card.poor i{color:#ff8a8a}
@@ -283,7 +287,7 @@ const LEVELS = [
   {
     id: 'twin-canyons', name: 'Twin Canyons', blurb: 'Two rifts, two roads that meet halfway. Guard the junction.',
     cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.6,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#ffd166', ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f'] },
     paths: [
       [[1.5, -0.8], [1.5, 3.5], [4.5, 3.5], [4.5, 5.5], [1.5, 5.5], [1.5, 8.5], [7.5, 8.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]],
@@ -308,7 +312,7 @@ const LEVELS = [
   {
     id: 'ember-narrows', name: 'Ember Narrows', blurb: 'A short road through hot rock. Aliens reach the dome fast.',
     cols: 9, rows: 12, cash: 380, lives: 20, hp: 2.0,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#ff9a4c', ground: ['#2e0f0c', '#40160e'], road: ['#9a4f2e', '#bf6a3c', '#7a3a20'] },
     paths: [[[4.5, -0.8], [4.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 8.5], [4.5, 8.5], [4.5, 11.4]]],
     waves: [
@@ -331,7 +335,7 @@ const LEVELS = [
   {
     id: 'hive-gate', name: 'Hive Gate', blurb: 'Aliens pour in from both sides at once. The final stand.',
     cols: 9, rows: 12, cash: 400, lives: 20, hp: 1.5,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
     theme: { crystal: '#b6ff3b', ground: ['#1c0f26', '#2a1236'], road: ['#7d5a8a', '#9a74a8', '#634370'] },
     paths: [
       [[-0.8, 1.5], [3.5, 1.5], [3.5, 4.5], [1.5, 4.5], [1.5, 8.5], [4.5, 8.5], [4.5, 11.4]],
@@ -358,7 +362,7 @@ const LEVELS = [
   {
     id: 'dust-sea', name: 'Dust Sea', blurb: 'A huge plain and one very long road. Pinch to zoom, drag to look around.',
     cols: 13, rows: 18, cash: 360, lives: 20, hp: 1.5,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#5fe1ff', ground: ['#10182a', '#1a2236'], road: ['#5a6a8a', '#7484a6', '#46546e'] },
     paths: [[[1.5, -0.8], [1.5, 3.5], [11.5, 3.5], [11.5, 7.5], [3.5, 7.5], [3.5, 11.5], [9.5, 11.5], [9.5, 15.5], [6.5, 15.5], [6.5, 17.4]]],
     waves: [
@@ -381,7 +385,7 @@ const LEVELS = [
   {
     id: 'shattered-basin', name: 'Shattered Basin', blurb: 'A wide basin with two long roads that meet at the end. Zoom in to build, zoom out to watch.',
     cols: 14, rows: 18, cash: 420, lives: 20, hp: 1.5,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#ff7ad9', ground: ['#200f22', '#2c1430'], road: ['#8a5a86', '#a674a2', '#6e4670'] },
     paths: [
       [[2.5, -0.8], [2.5, 5.5], [5.5, 5.5], [5.5, 9.5], [2.5, 9.5], [2.5, 13.5], [7.5, 13.5], [7.5, 17.4]],
@@ -408,7 +412,7 @@ const LEVELS = [
   {
     id: 'glass-run', name: 'Glass Run', blurb: 'Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-11',
     cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.6,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star', 'eclipse'],
     theme: {ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f']},
     paths: [[[6.5, -0.8], [6.5, 2.5], [1.5, 2.5], [1.5, 6.5], [5.5, 6.5], [5.5, 8.5], [1.5, 8.5], [1.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
@@ -429,7 +433,7 @@ const LEVELS = [
   {
     id: 'tidal-lock', name: 'Tidal Lock', blurb: 'Twin hooks curl towards the dome. Guard both bends and leave room for air cover.',
     cols: 11, rows: 15, cash: 520, lives: 20, hp: 1.5,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#45edff', ground: ['#082335', '#201641'], road: ['#28758a', '#4dabc2', '#214668'] },
     paths: [
       [[3.5, -0.8], [3.5, 1.5], [9.5, 1.5], [9.5, 5.5], [1.5, 5.5], [1.5, 7.5], [5.5, 7.5]],
@@ -455,7 +459,7 @@ const LEVELS = [
   {
     id: 'ochre-drift', name: 'Ochre Drift', blurb: 'Two roads curl in from opposite edges to a dome in the middle. A bit of everything. Keep a balanced defense.', daily: '2026-12-12',
     cols: 11, rows: 15, cash: 460, lives: 20, hp: 1.65,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[7.5, -0.8], [7.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 7.5], [5.5, 7.5]], [[3.5, 15.8], [3.5, 12.5], [9.5, 12.5], [9.5, 9.5], [3.5, 9.5], [3.5, 7.5], [5.5, 7.5]]],
     waves: [
@@ -478,7 +482,7 @@ const LEVELS = [
   {
     id: 'ashen-pass', name: 'Ashen Pass', blurb: 'A bit of everything. Keep a balanced defense.', daily: '2026-12-13',
     cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.8,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39']},
     paths: [[[1.5, -0.8], [1.5, 1.5], [7.5, 1.5], [7.5, 3.5], [2.5, 3.5], [2.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
@@ -499,7 +503,7 @@ const LEVELS = [
   {
     id: 'rust-terrace', name: 'Rust Terrace', blurb: 'Two roads curl in from opposite edges to a dome in the middle. Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-14',
     cols: 11, rows: 15, cash: 460, lives: 20, hp: 1.5,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[8.5, -0.8], [8.5, 1.5], [4.5, 1.5], [4.5, 3.5], [8.5, 3.5], [8.5, 5.5], [3.5, 5.5], [3.5, 7.5], [5.5, 7.5]], [[2.5, 15.8], [2.5, 13.5], [6.5, 13.5], [6.5, 11.5], [2.5, 11.5], [2.5, 9.5], [7.5, 9.5], [7.5, 7.5], [5.5, 7.5]]],
     waves: [
@@ -522,7 +526,7 @@ const LEVELS = [
   {
     id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Guard the road and sky together.', daily: '2026-12-15',
     cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.5,
-    towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star'],
+    towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#5fe1ff', ground: ['#14202a', '#1a2c36'], road: ['#5f7c8a', '#7896a4', '#4a6370']},
     paths: [[[3.5, -0.8], [3.5, 2.5], [7.5, 2.5], [7.5, 4.5], [3.5, 4.5], [3.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
@@ -612,6 +616,7 @@ loadLevel(0);
 
 /* ---------- Content ---------- */
 const TOWERS = {
+  eclipse: { name: 'Eclipse', short: 'Eclipse', desc: 'Spinning throwing stars. Choose rapid fire or returning blades at level 3.', color: '#42daff', cost: [105, 90, 150], dmg: [18, 27, 40], range: [2.55, 2.85, 3.2], rate: [.44, .38, .32], kind: 'eclipse', air: true },
   star:   { name: 'Star Spinner', short: 'Star', desc: 'Fires homing stars with rainbow trails.', color: '#ff49c6', cost: [110, 95, 160], dmg: [30, 49, 68], range: [2.45, 2.75, 3.05], rate: [.8, .72, .64], kind: 'star', air: true },
   pulse:  { name: 'Pulse turret', short: 'Pulse', desc: 'Fast single shots. Cheap and reliable.', color: '#5fe1ff', cost: [50, 45, 85], dmg: [10, 17, 28], range: [2.3, 2.5, 2.8], rate: [.42, .36, .3], kind: 'bullet', air: true },
   frost:  { name: 'Frost spire', short: 'Frost', desc: 'Pulses a chill that hits and slows everything nearby.', color: '#9fd0ff', cost: [70, 60, 100], dmg: [4, 7, 11], range: [1.7, 1.9, 2.1], rate: [.6, .55, .5], slow: [.35, .45, .55], kind: 'aura', air: false },
@@ -627,6 +632,8 @@ const TOWERS = {
    that defense's level-3 stats (x = multiply, + = add). Upgrading without a pick (the test players)
    gives the plain level 3. */
 const SPECS = {
+  eclipse: [{ name: 'Ninja Stars', desc: 'Rapid fire at a single target', rate: ['=', .2] },
+            { name: 'Moon Blades', desc: 'Cut through groups on the way out and back', rate: ['=', .9], dmg: ['=', 46] }],
   star:   [{ name: 'Double Rainbow', desc: 'Fire at two enemies at once' }, { name: 'Supernova', desc: 'Every 4th shot adds a half-damage blast to all in range' }],
   pulse:  [{ name: 'Rapid fire', desc: 'Shoots 40% faster', rate: ['x', .6], dmg: ['x', .9] }, { name: 'Long barrel', desc: 'More range and harder hits', range: ['+', .9], dmg: ['x', 1.2] }],
   frost:  [{ name: 'Deep freeze', desc: 'Slows aliens much more', slow: ['+', .15], range: ['+', .3] }, { name: 'Frostbite', desc: 'Chill does triple damage', dmg: ['x', 3] }],
@@ -646,9 +653,9 @@ function specT(base, i) {
   }
   return T;
 }
-const ORDER = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star'];
+const ORDER = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'];
 // Default roster; a level lists its own defenses in LV.towers, otherwise it gets these
-const CLASSIC = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'star'];
+const CLASSIC = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'star', 'eclipse'];
 const roster = () => (LV.towers || CLASSIC).filter(k => TOWERS[k]);
 const FOES = {
   skitter:  { name: 'Skitter', hp: 28, spd: 2.1, bounty: 3, armor: 0, leak: 1, r: .22, color: '#b6ff3b' },
@@ -739,6 +746,7 @@ function noise(dur, vol, freq, when, bus, q) {
   s.connect(f); f.connect(g); g.connect(bus || sfxBus); s.start(t); s.stop(t + dur + .02);
 }
 const SFX = {
+  eclipse: () => tone('triangle', 1250, 360, .09, .022),
   star: () => tone('sine', 660, 1320, .13, .032),
   pulse: () => tone('square', 980, 520, .05, .02),
   laser: () => { tone('sine', 300, 1400, .18, .03); tone('sawtooth', 600, 900, .12, .012); },
@@ -922,6 +930,24 @@ function pickTarget(t, range, skip) {
 }
 function foeSpeed(e) { return e.D.spd * (e.slowT > 0 ? 1 - e.slowA : 1); }
 
+const BLADE_SPEED = 8;
+function moveBlade(s, dt) {
+  const returning = s.d >= s.range;
+  s.d += dt * BLADE_SPEED;
+  const r = Math.max(0, Math.min(s.d, 2 * s.range - s.d));
+  s.x = s.sx + Math.cos(s.angle) * r;
+  s.y = s.sy + Math.sin(s.angle) * r;
+  // A blade overlaps a foe for several frames. Count it once per pass.
+  S.foes.forEach(e => {
+    if (e.dead || e.phased || e.d < 0 || s.hit.has(e)) return;
+    if ((s.x - e.x) ** 2 + (s.y - e.y) ** 2 > (e.D.r + .2) ** 2) return;
+    s.hit.add(e);
+    hurt(e, s.dmg, false, 'eclipse');
+    sfx('hit');
+  });
+  if (!returning && s.d >= s.range) s.hit.clear();
+  s.done = s.d >= 2 * s.range;
+}
 function step(dt) {
   S.t += dt;
   // spawning
@@ -1004,6 +1030,19 @@ function step(dt) {
     t.cd = T.rate[lv]; t.flash = .1;
     const mx = t.x + Math.cos(t.ang) * .38, my = t.y + Math.sin(t.ang) * .38;
     if (T.kind === 'bullet') { S.shots.push({ k: 'b', x: mx, y: my, tg: e, tx: e.x, ty: e.y, dmg: T.dmg[lv] * pw, c: T.color }); sfx('pulse'); }
+    else if (T.kind === 'eclipse') {
+      const dmg = T.dmg[lv] * pw;
+      if (t.spec === 1) {
+        // Lead the target, then sweep the full radius along that line in both directions.
+        const lead = Math.hypot(e.x - t.x, e.y - t.y) / BLADE_SPEED;
+        const [px, py] = posAt(e.d + foeSpeed(e) * lead, e.pi, e.fly);
+        const angle = Math.atan2(py - t.y, px - t.x);
+        S.shots.push({ k: 'moon', sx: t.x, sy: t.y, x: t.x, y: t.y, angle, range: R, d: 0, hit: new Set(), dmg });
+      } else {
+        S.shots.push({ k: 'ninja', x: t.x, y: t.y, tg: e, tx: e.x, ty: e.y, dmg, c: T.color });
+      }
+      sfx('eclipse');
+    }
     else if (T.kind === 'star') {
       const dmg = T.dmg[lv] * pw;
       const shoot = target => S.shots.push({ k: 'star', x: t.x, y: t.y - .1, sx: t.x, sy: t.y - .1,
@@ -1049,10 +1088,17 @@ function step(dt) {
 
   // shots
   for (const s of S.shots) {
-    if (s.k === 'b' || s.k === 'star') {
+    if (s.k === 'moon') moveBlade(s, dt);
+    else if (s.k === 'b' || s.k === 'star' || s.k === 'ninja') {
       if (!s.tg.dead) { s.tx = s.tg.x; s.ty = s.tg.y; }
-      const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy), v = (s.k === 'star' ? 8 : 12) * dt;
-      if (d <= v + .1) { s.done = true; if (!s.tg.dead) { hurt(s.tg, s.dmg, false, s.k === 'star' ? 'star' : 'pulse'); burst(s.tx, s.ty, s.c, 3); sfx('hit'); } }
+      const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy), v = (s.k === 'b' ? 12 : 8) * dt;
+      if (d <= v + .1) {
+        s.done = true;
+        if (!s.tg.dead) {
+          const src = s.k === 'b' ? 'pulse' : s.k === 'ninja' ? 'eclipse' : 'star';
+          hurt(s.tg, s.dmg, false, src); burst(s.tx, s.ty, s.c, 3); sfx('hit');
+        }
+      }
       else { s.px = s.x; s.py = s.y; s.x += dx / d * v; s.y += dy / d * v; }
     } else {
       s.t += dt;
@@ -1281,6 +1327,33 @@ function starOrbit(g, tm, front) {
   if ((a < Math.PI) === front) orb(g,.53*Math.cos(a),.16*Math.sin(a),.052,'#ffbaff',true);
   g.restore();
 }
+// The large crescent and the returning blade share the same swept outline.
+function crescent(g) {
+  g.beginPath();
+  g.moveTo(36,-27);
+  g.bezierCurveTo(-65,-95,-65,95,36,27);
+  g.bezierCurveTo(-26,61,-26,-61,36,-27);
+  g.closePath();
+}
+function eclipseBlade(g, moon) {
+  g.lineJoin = 'round';
+  if (moon) {
+    crescent(g);
+    g.fillStyle = '#215aff'; g.fill();
+    g.strokeStyle = '#94ffff'; g.lineWidth = 6; g.stroke();
+  } else {
+    g.beginPath();
+    g.moveTo(0,-46); g.lineTo(13,-13); g.lineTo(46,0); g.lineTo(13,13);
+    g.lineTo(0,46); g.lineTo(-13,13); g.lineTo(-46,0); g.lineTo(-13,-13);
+    g.closePath(); g.fillStyle = '#1034bc'; g.fill();
+    g.strokeStyle = '#9fffff'; g.lineWidth = 5; g.stroke();
+    for (let i=0; i<4; i++) {
+      g.beginPath(); g.moveTo(0,-41); g.lineTo(0,0); g.lineTo(12,-12);
+      g.fillStyle = '#6aaaff'; g.fill(); g.rotate(Math.PI/2);
+    }
+    g.beginPath(); g.arc(0,0,10,0,2*Math.PI); g.fillStyle = '#030c3a'; g.fill(); g.stroke();
+  }
+}
 const towerArt = new Map();
 function makeTowerArt(type, lv) {
   const c = TOWERS[type].color, rim = lv === 2 ? NEON.gold : c;
@@ -1314,6 +1387,32 @@ function makeTowerArt(type, lv) {
   }
   function strip(x, y, w, h, fill) { g.fillStyle = fill; g.fillRect(x, y, w, h); }
   const metal = ramp(-20, 40, ice, mixHex(c, dark, .48), dark, '#233253', dark);
+  if (type === 'eclipse') {
+    // Midnight-blue projector, faceted outer shell and a luminous inner crescent.
+    const blue = '#183fef', edge = '#78bcff';
+    facet([-42,31,-31,15,31,15,42,31,36,40,-36,40],ramp(15,25,edge,blue,'#03114a',blue),dark,4);
+    for (const d of [-1,1]) {
+      g.save(); g.scale(d,1);
+      facet([11,23,34,19,40,33,12,39],ramp(19,20,blue,'#020a31'),edge,1);
+      facet([17,27,31,24,33,29,16,32],c,ice,1);
+      g.restore();
+    }
+    facet([-14,29,-7,15,7,15,14,29,7,42,-7,42], '#03114a', lv === 2 ? rim : edge, 2);
+    facet([0,19,6,29,0,39,-6,29],ice,c,2);
+    g = layer();
+    g.translate(0,-16); g.scale(.78 + .055*lv,.78 + .055*lv);
+    g.shadowColor = blue; g.shadowBlur = 10;
+    crescent(g); finish(ramp(-44,88,'#5295ff',blue,'#010939','#172abc','#02093d'),edge,2);
+    g.shadowBlur = 0;
+    facet([-35,-14,-23,-32,-27,-10,-39,3], '#476bff');
+    facet([-39,3,-27,-10,-28,17,-37,12], '#112678');
+    facet([-37,12,-28,17,-12,37,-25,30],blue);
+    g.beginPath(); g.moveTo(36,-27);
+    g.bezierCurveTo(-36,-78,-36,78,36,27);
+    g.bezierCurveTo(-26,61,-26,-61,36,-27);
+    finish(ramp(-40,80,'#f1ffff','#00cfff','#58ffff','#0d74fb'),ice,1.3);
+    return { plate, head: g.canvas };
+  }
   if (type === 'star') {
     // Suspended gem and a low, bevelled pink projector.
     if (lv === 2) {
@@ -1465,12 +1564,22 @@ function makeTowerArt(type, lv) {
   }
   return { plate, head: g.canvas };
 }
-function drawTower(g, type, lv, ang, tm, flash) {
+function drawTower(g, type, lv, ang, tm, flash, spec) {
   const key = type + lv, c = TOWERS[type].color;
   if (!towerArt.has(key)) towerArt.set(key, makeTowerArt(type, lv));
   const { plate, head } = towerArt.get(key);
   g.drawImage(plate, -.75, -.75, 1.5, 1.5);
   g.save();
+  if (type === 'eclipse') {
+    g.translate(0,.018*Math.sin(tm*3));
+    g.drawImage(head, -.75, -.75, 1.5, 1.5);
+    g.translate(.105,-.16);
+    if (flash > 0) orb(g,0,0,.12,c,true);
+    g.rotate(tm*(lv+1)); g.scale(.004,.004);
+    eclipseBlade(g,spec === 1);
+    g.restore();
+    return;
+  }
   if (type === 'star') {
     g.translate(0,-.1 + .025*Math.sin(tm*3));
     if (lv) starOrbit(g,tm,false);
@@ -1952,7 +2061,7 @@ function render() {
   for (const t of S.towers) {
     ctx.save(); ctx.translate(t.x, t.y);
     const b = Math.min(1, (S.t - t.born) * 5 + .3); ctx.scale(b, b);
-    drawTower(ctx, t.type, t.lv, t.ang, tm, t.flash);
+    drawTower(ctx, t.type, t.lv, t.ang, tm, t.flash, t.spec);
     ctx.restore();
     if (t.boost) { ctx.fillStyle = '#b98cff'; ctx.save(); ctx.translate(t.x + .34, t.y + .3); ctx.rotate(.785); ctx.fillRect(-.06, -.06, .12, .12); ctx.restore(); }
     if (canUp(t)) {
@@ -2005,6 +2114,18 @@ function render() {
     q.addColorStop(0, e.D.color + (e.hit > 0 ? '88' : '44')); q.addColorStop(1, e.D.color + '00'); ctx.fillStyle = q; ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, 6.283); ctx.fill();
   }
   ctx.globalCompositeOperation = 'source-over';
+  // Keep the blue trails under enemies and health bars.
+  for (const s of S.shots) if (s.k === 'ninja' || s.k === 'moon') {
+    const moon = s.k === 'moon';
+    const a = moon ? s.angle + (s.d >= s.range ? Math.PI : 0) : Math.atan2(s.ty-s.y,s.tx-s.x);
+    ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(a);
+    ctx.beginPath(); ctx.moveTo(-.72,0); ctx.lineTo(0,-.11); ctx.lineTo(0,.11);
+    ctx.fillStyle = '#186dff99'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-.45,0); ctx.lineTo(0,0); glow(ctx,'#42daff',.04);
+    ctx.rotate(S.t*(moon ? 9 : 18));
+    const scale = moon ? .0065 : .0046;
+    ctx.scale(scale,scale); eclipseBlade(ctx,moon); ctx.restore();
+  }
   // Rainbow trails and the expanding burst stay behind aliens and health bars.
   for (const s of S.shots) if (s.k === 'star') {
     const dx = s.x - s.sx, dy = s.y - s.sy;
@@ -2038,7 +2159,7 @@ function render() {
   // shots and effects add light, like real neon
   ctx.globalCompositeOperation = 'lighter';
   for (const s of S.shots) {
-    if (s.k === 'star') continue;
+    if (s.k === 'star' || s.k === 'moon' || s.k === 'ninja') continue;
     if (s.k === 'b') { if (s.px != null) { ctx.strokeStyle = s.c; ctx.globalAlpha = .5; ctx.lineWidth = .06; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.x - (s.x - s.px) * 3, s.y - (s.y - s.py) * 3); ctx.lineTo(s.x, s.y); ctx.stroke(); ctx.globalAlpha = 1; } ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, .05, 0, 6.283); ctx.fill(); ctx.fillStyle = s.c + '88'; ctx.beginPath(); ctx.arc(s.x, s.y, .1, 0, 6.283); ctx.fill(); }
     else {
       const f = s.t / s.dur, x = s.sx + (s.tx - s.sx) * f, y = s.sy + (s.ty - s.sy) * f - Math.sin(f * Math.PI) * 1.2;
@@ -2131,7 +2252,7 @@ function render() {
 /* ---------- UI ---------- */
 const $ = id => document.getElementById(id);
 const shop = $('shop');
-function icon(c, type, lv) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(c.width * .95, 0, 0, c.height * .95, c.width / 2, c.height * .52); drawTower(g, type, lv, -Math.PI / 4, 0, 0); }
+function icon(c, type, lv, spec) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(c.width * .95, 0, 0, c.height * .95, c.width / 2, c.height * .52); drawTower(g, type, lv, -Math.PI / 4, 0, 0, spec); }
 // the dock shows only the defenses this level allows
 let shopKey = '';
 function buildShop() {
@@ -2178,7 +2299,7 @@ function refreshUI(force) {
     const key = [t.gx, t.gy, lv, t.aim, t.boost, S.cash >= (nx ? T.cost[nx] : 1e9), pickSpec].join();
     if (key !== lastKey || force) {
       lastKey = key;
-      icon($('iic'), t.type, lv);
+      icon($('iic'), t.type, lv, t.spec);
       $('iname').textContent = T.name + ' · level ' + (lv + 1) + (t.spec != null && SPECS[t.type] ? ' · ' + SPECS[t.type][t.spec].name : '');
       $('idesc').textContent = T.desc + (t.boost ? ` Boosted +${Math.round(t.boost * 100)}% by a beacon.` : '');
       const st = T.kind === 'boost' ? [['Boost', T.boost.map(v => '+' + Math.round(v * 100) + '%')], ['Range', T.range], ['Reveals', ['Shades', 'Shades', 'Shades']]]
@@ -2321,7 +2442,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b9', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b10', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
