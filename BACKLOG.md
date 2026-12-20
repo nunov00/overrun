@@ -26,6 +26,8 @@ None.
 
 ## Done
 
+- **Campaign balance (b11)** — All 13 maps now start with 20, 10 or 1 life on Easy, Normal or Hard. Across 182 matched games per difficulty, wins changed from 171 to 178, 141 to 131 and 69 to 60 respectively. A separate mixed build cleared Shale Crossing on Hard in all four trials and ten further seeds. Checked saves, stars, flawless wins and Endless. Phone playtesting remains useful for judging the difficulty.
+
 - **Eclipse** — The midnight-blue tower offers Ninja Stars and Moon Blades at level 3 on all 13 maps. All 234 original scripted results matched. Another 312 runs compared builds using Eclipse. Both upgrades passed save and resume checks. The nine-tower dock still needs a physical phone check.
 
 - **Placement and upgrades** — PRs #29 and #31 covered touch placement, range previews and Rust Flats Hard upgrade strategy. The phone checks above cover how these feel in play.
