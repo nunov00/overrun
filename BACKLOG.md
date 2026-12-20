@@ -1,0 +1,33 @@
+# Overrun backlog
+
+Resume eligible work first, then take the first suitable Ready item. Move an item between sections as its status changes. Record the reason for a block and evidence for completion. If a check already passes, record the result without rebuilding the feature. Proposed ideas need owner agreement.
+
+Follow the [development and release rules](AGENTS.md). Use Rust Flats as the reference map, test one change at a time and use the [balance tests](README.md#balance-tests) for any tuning.
+
+## In progress
+
+None.
+
+## Ready
+
+- **Readable battles at double speed** — Watch Rust Flats waves 8 and 9 on a portrait phone with sound off at 2×. Check that Rail sparks, Mortar rings and Star Spinner effects leave flyers, health bars, shields, healing and leaks easy to follow.
+- **Useful advice after a loss** — On Hard, check that the defeat tip names the biggest source of lost lives and suggests an available counter. Try a different placement or upgrade to see whether it changes the outcome. Keep the advice on one screen.
+- **First-minute controls** — Check coverage before spending, slide to compare positions and lift on the road to cancel. Verify the early-wave action looks tappable and the flying boss warning stays legible.
+
+## Blocked
+
+- **New levels and daily maps** — On hold by owner decision. Keep work on the existing maps until the owner lifts this restriction.
+
+## Proposed
+
+- **Next threat on the wave button** — Test whether naming the next ordinary threat helps players judge an early call while enemies are still on the road. Preserve the flying boss warning and the 15-credit cap.
+- **Three-tower rematch** — Try Rust Flats with only Pulse, Frost and Rail in a test build. Keep the idea only if it changes placements and remains winnable without new maps, currency or rewards.
+- **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
+
+## Done
+
+- **Placement and upgrades** — PRs #29 and #31 covered touch placement, range previews and Rust Flats Hard upgrade strategy. The phone checks above cover how these feel in play.
+- **Weapon effects and defeat tips** — PRs #33 and #34 covered Rail and Mortar effects and roster-aware counter advice with automated checks.
+- **Flying boss and early calls** — PRs #36 and #37 added Sky Leviathan and a clearer early-wave action. The button warns about the flying boss.
+- **Star Spinner** — PR #38 added the pink rainbow tower across all 13 maps. The comparison matched all 234 baseline outcomes and tested the tower in 156 further trials. A physical phone check remains useful.
+- **Map progress and Endless** — The current map list includes two-entrance layouts. The game already saves map stars and personal bests and provides Endless play.
