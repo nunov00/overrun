@@ -26,6 +26,8 @@ None.
 
 ## Done
 
+- **Eclipse** — The midnight-blue tower offers Ninja Stars and Moon Blades at level 3 on all 13 maps. All 234 original scripted results matched. Another 312 runs compared builds using Eclipse. Both upgrades passed save and resume checks. The nine-tower dock still needs a physical phone check.
+
 - **Placement and upgrades** — PRs #29 and #31 covered touch placement, range previews and Rust Flats Hard upgrade strategy. The phone checks above cover how these feel in play.
 - **Weapon effects and defeat tips** — PRs #33 and #34 covered Rail and Mortar effects and roster-aware counter advice with automated checks.
 - **Flying boss and early calls** — PRs #36 and #37 added Sky Leviathan and a clearer early-wave action. The button warns about the flying boss.
