@@ -1,6 +1,6 @@
 # Overrun development
 
-Codex works alone on the existing maps. New levels and daily maps remain on hold. Use the [README](README.md) for current priorities.
+Codex works alone on the existing maps. New levels and daily maps remain on hold. Use the [backlog](BACKLOG.md) for current priorities.
 
 - Check recent changes on `main` and open PRs before starting. Skip overlapping runs. Pick at most one worthwhile, testable improvement per run.
 - For game changes, play or inspect the affected behavior in a portrait phone viewport. Test relevant regressions and preserve saved progress, offline play and performance.

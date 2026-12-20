@@ -132,15 +132,15 @@ The board takes the full width of the phone. The defense info panel and the hint
 
 Night on a rust moon. Deep maroon ground with dust and craters, a pale dusty road, a swirling green rift at the top and a glowing glass dome at the bottom. Defenses are cool steel with coloured cores (cyan, ice blue, yellow, orange, pink). Aliens are drawn in code in a glossy cartoon style, each with its own silhouette and animation: a scuttling bug with feelers, a one-eyed floating jelly, a horned armored beetle, a translucent egg sac with babies wriggling inside, a hooded ghost that trails wisps, and a crowned, winged hive queen. Everything stays original and the game is one small file. Aliens face their direction of travel and turn down or up on vertical stretches (floating aliens only tilt). The ground has lit crater rims, shaded rocks, glowing crystal clusters in each level's accent colour, wheel ruts along the road, drifting dust and a vignette. Defenses recoil when firing, pulse shots leave trails, rail hits flash, mortar shells trail smoke, and dead aliens leave fading goo splats; the hive queen goes out with shockwaves and a flash. The canvas renders at no more than 2x pixel density to keep phones smooth. The start screen shows the full alien lineup, and between waves the hint line says what the next wave brings.
 
-## Later ideas
+## Development
 
-- More maps, including ones with two entrances
-- Endless mode after wave 12, and a best-score board
-- Saved progress and star ratings per map
+See the [backlog](BACKLOG.md) for proposed changes, holds and completed work.
+
+Design references for earlier experiments include [damage coverage in Defense Grid 2](https://steamcommunity.com/app/221540/discussions/0/613937942968926146/), [early calls in Kingdom Rush](https://wikily.gg/kingdom-rush/game-modes/) and [roster constraints in Bloons TD 6](https://bloons.fandom.com/wiki/Primary_Only).
 
 ## Run history
 
-Every attempt is saved in the player's browser: when it started, whether it was won, lost or left unfinished, the wave reached, lives left, kills, time played, which defenses were built and upgraded, and how many lives each alien type took. "Your runs" on the start and end screens lists them with a summary, and "Copy all runs" copies the full data as JSON so it can be shared to help tune the balance. Each record carries a balance tag (currently `b7`) so data from different tunings can be told apart.
+Every attempt is saved in the player's browser: when it started, whether it was won, lost or left unfinished, the wave reached, lives left, kills, time played, which defenses were built and upgraded, and how many lives each alien type took. "Your runs" on the start and end screens lists them with a summary, and "Copy all runs" copies the full data as JSON so it can be shared to help tune the balance. Each record carries a balance tag so data from different tunings can be told apart.
 
 ## Counter tips
 
