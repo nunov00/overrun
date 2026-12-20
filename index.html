@@ -315,7 +315,7 @@ const LEVELS = [
       [['brute', 6, 1.8, 0], ['drone', 12, .6, 3], ['skyray', 4, 1.5, 6]],
       [['wraith', 12, .8, 0], ['splitter', 6, 1.3, 4], ['aegis', 2, 2.4, 6]],
       [['brute', 10, 1.4, 0], ['skitter', 24, .35, 5]],
-      [['queen', 1, 1, 0], ['drone', 20, .5, 3], ['skyray', 5, 1.4, 8]],
+      [['leviathan', 1, 1, 0], ['drone', 20, .5, 3]],
       [['splitter', 14, .9, 0], ['wraith', 12, .7, 4], ['aegis', 3, 2, 6]],
       [['brute', 14, 1.1, 0], ['skitter', 30, .3, 6]],
       [['queen', 1, 1, 0], ['wraith', 16, .6, 3], ['queen', 1, 1, 18]],
@@ -365,7 +365,7 @@ const LEVELS = [
       [['skitter', 36, .25, 0], ['drone', 12, .6, 3], ['shade', 6, 1.2, 5]],
       [['brute', 10, 1.4, 0], ['wraith', 10, .8, 3], ['skyray', 6, 1.2, 6]],
       [['splitter', 14, .9, 0], ['drone', 16, .5, 2]],
-      [['queen', 1, 1, 0], ['skitter', 30, .35, 3], ['skyray', 6, 1.2, 8]],
+      [['leviathan', 1, 1, 0], ['skitter', 30, .35, 3], ['skyray', 6, 1.2, 8]],
       [['brute', 14, 1.1, 0], ['wraith', 14, .7, 4], ['shade', 10, .9, 6]],
       [['splitter', 14, .9, 0], ['brute', 10, 1.3, 4], ['skitter', 36, .25, 8], ['skyray', 8, 1.1, 10]],
       [['queen', 1, 1, 0], ['wraith', 20, .55, 3], ['brute', 10, 1.3, 8], ['mender', 5, 1.6, 6]],
@@ -444,7 +444,7 @@ const LEVELS = [
       [['splitter', 16, .7, 0], ['skitter', 48, .17, 5], ['skyray', 8, 1.1, 3]],
       [['queen', 1, 1, 0, 1], ['brute', 8, 1.55, 3, 0], ['wraith', 12, .65, 11, 1], ['skyray', 6, 1.2, 16, 0], ['aegis', 4, 1.8, 6]],
       [['brute', 16, .96, 0], ['splitter', 12, .9, 4], ['wraith', 16, .6, 9], ['skyray', 10, 1, 1]],
-      [['queen', 1, 1, 0, 0], ['queen', 1, 1, 5, 1], ['splitter', 12, .95, 7], ['skyray', 12, .9, 6], ['skitter', 42, .22, 22]]
+      [['queen', 1, 1, 0, 0], ['leviathan', 1, 1, 0, 1], ['splitter', 12, .95, 7], ['skyray', 12, .9, 6], ['skitter', 42, .22, 22]]
     ]
   },
   {
@@ -486,7 +486,7 @@ const LEVELS = [
       [['splitter', 4, 1.56, 0], ['aegis', 5, 1.89, 4.2], ['skitter', 24, 0.4, 6.6]],
       [['aegis', 8, 1.8, 0], ['wraith', 11, 1.12, 5.1], ['drone', 20, 1.11, 8.1]],
       [['shade', 15, 0.96, 0], ['brute', 6, 1.62, 2.7], ['skyray', 14, 1.05, 8.6]],
-      [['queen', 1, 12, 0], ['aegis', 3, 1.65, 4], ['wraith', 3, 0.91, 6.4], ['skitter', 11, 0.47, 11.3]],
+      [['leviathan', 1, 12, 0], ['aegis', 3, 1.65, 4], ['wraith', 3, 0.91, 6.4], ['skitter', 11, 0.47, 11.3]],
       [['mender', 12, 1.84, 0], ['drone', 27, 1.12, 2.5], ['splitter', 9, 1.69, 5.9]],
       [['queen', 1, 12, 0], ['skyray', 14, 1.09, 4], ['drone', 25, 1.04, 10.2], ['aegis', 9, 2.31, 12.4]]
     ]
@@ -515,7 +515,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Expect more than one queen.', daily: '2026-12-15',
+    id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Guard the road and sky together.', daily: '2026-12-15',
     cols: 9, rows: 12, cash: 340, lives: 20, hp: 1.5,
     towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon'],
     theme: {crystal: '#5fe1ff', ground: ['#14202a', '#1a2c36'], road: ['#5f7c8a', '#7896a4', '#4a6370']},
@@ -532,7 +532,7 @@ const LEVELS = [
       [['skyray', 14, 1.09, 0], ['brute', 6, 1.72, 3.5], ['wraith', 13, 0.92, 7.5]],
       [['queen', 1, 12, 0], ['skitter', 11, 0.37, 4], ['drone', 6, 0.91, 9.5], ['brute', 1, 2.07, 11.6]],
       [['splitter', 9, 1.52, 0], ['brute', 7, 2.08, 6.1], ['drone', 27, 0.91, 9.3]],
-      [['queen', 2, 12, 0], ['brute', 4, 1.95, 4], ['skitter', 32, 0.45, 8.3], ['mender', 8, 2, 14.4]]
+      [['queen', 1, 12, 0], ['leviathan', 1, 12, 0], ['brute', 4, 1.95, 4], ['skitter', 32, 0.45, 8.3], ['mender', 8, 2, 14.4]]
     ]
   }
 ];
@@ -545,7 +545,23 @@ let LEVEL = 0, LV, COLS, ROWS, PATHS, ROUTES, ROAD, BASE, WAVES, SKY, HAS_FLY;
    a copy of the level's waves and always holds one wave more than the one being played. */
 function endlessWave(n) {
   const base = LV.waves, L = base.length, k = n - L, src = base[L - 4 + (k - 1) % 4] || base[L - 1];
-  return src.map(([t, c, g, d, p]) => { const w = [t, t === 'queen' ? c + Math.floor(k / 8) : Math.round(c * (1 + .1 * k)), +(g * Math.max(.6, 1 - .02 * k)).toFixed(2), d]; if (p != null) w.push(p); return w; });
+  // Reuse boss slots, keeping just one flying boss every other cycle, even as queen counts grow.
+  const wave = src.map(([t, c, g, d, p]) => {
+    const boss = FOES[t].boss;
+    // A queen and a Leviathan sharing one entrance used to be a single scaling group.
+    const shared = t === 'leviathan' && src.some(g => g[0] === 'queen' && g[4] === p);
+    const count = boss ? c + (shared ? 0 : Math.floor(k / 8)) : Math.round(c * (1 + .1 * k));
+    return [boss ? 'queen' : t, count, +(g * Math.max(.6, 1 - .02 * k)).toFixed(2), d, p];
+  });
+  if (k % 8 === 4 && HAS_FLY) {
+    const slot = wave.find(g => g[0] === 'queen');
+    if (slot && slot[1] === 1) slot[0] = 'leviathan';
+    else if (slot) {
+      slot[1]--;
+      wave.push(['leviathan', 1, 1, slot[3] + slot[1] * slot[2], slot[4]]);
+    }
+  }
+  return wave;
 }
 function topUpEndless() { if (WAVES === LV.waves) WAVES = LV.waves.slice(); while (WAVES.length <= S.wave) WAVES.push(endlessWave(WAVES.length + 1)); }
 function startEndless() {
@@ -586,7 +602,7 @@ function loadLevel(i) {
   });
   HAS_FLY = WAVES.some(w => w.some(g => FOES_FLY.has(g[0])));
 }
-const FOES_FLY = new Set(['skyray']);
+const FOES_FLY = new Set(['skyray', 'leviathan']);
 loadLevel(0);
 
 /* ---------- Content ---------- */
@@ -634,7 +650,8 @@ const FOES = {
   splitter: { name: 'Splitter', hp: 130, spd: 1.0, bounty: 8, armor: 0, leak: 2, r: .36, color: '#ffb347', split: 3 },
   wraith:   { name: 'Wraith', hp: 85, spd: 1.55, bounty: 9, armor: 0, leak: 1, r: .3, color: '#dcd0ff', phase: true, tilt: .5 },
   skyray:   { name: 'Skyray', hp: 40, spd: .8, bounty: 6, armor: 0, leak: 1, r: .34, color: '#8f9bff', fly: true },
-  queen:    { name: 'Hive queen', hp: 1500, spd: .42, bounty: 150, armor: 4, leak: 10, r: .62, color: '#ff4d6d', spawn: 4 },
+  leviathan: { name: 'Sky Leviathan', hp: 380, spd: .36, bounty: 150, armor: 0, leak: 8, r: .75, color: '#b578ff', fly: true, boss: true, spawn: 5, child: 'skyray' },
+  queen:    { name: 'Hive queen', boss: true, child: 'skitter', hp: 1500, spd: .42, bounty: 150, armor: 4, leak: 10, r: .62, color: '#ff4d6d', spawn: 4 },
   // every 2.5s heals aliens within 1.2 tiles (itself too) by a share of their health; an alien takes at most one heal every 2s
   mender:   { name: 'Mender', hp: 110, spd: .9, bounty: 9, armor: 0, leak: 1, r: .32, color: '#ff8fd0', heal: .05 },
   // an energy shield soaks up hits before its health; an Arc coil zap pops the whole shield
@@ -659,14 +676,15 @@ function hpScale(w) {
   const ramp = Math.min(1, (w - 1) / 6);
   return (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (mapHp - 1) * ramp) * difficulty.hp;
 }
-const TIP_ORDER = ['shade', 'aegis', 'mender', 'skyray', 'queen', 'wraith', 'brute', 'splitter', 'skitter', 'drone'];
+const TIP_ORDER = ['leviathan', 'shade', 'aegis', 'mender', 'skyray', 'queen', 'wraith', 'brute', 'splitter', 'skitter', 'drone'];
 const TIPS = {
   drone: 'pulse turrets make short work of drones.',
   skitter: 'skitters come in fast swarms. Arc coils and mortars hit many at once.',
   brute: 'brutes are armored, so small hits barely hurt. Rail lances ignore armor, and frost slows them down.',
   splitter: 'splitters burst into skitters. Put an arc coil or mortar further down the road to catch the babies.',
   wraith: 'wraiths fade out of sight and can\'t be aimed at, but frost spires and mortar blasts still hit them.',
-  skyray: 'skyrays fly over the road on the dotted sky route. Only pulse turrets, arc coils and rail lances can hit them (the ✈ badge). Frost and mortars can\'t.',
+  leviathan: 'the Sky Leviathan releases Skyrays. Upgrade ✈ defenses along the dotted path.',
+  skyray: 'skyrays fly over the road. Place defenses marked ✈ along the dotted path.',
   queen: 'the hive queen is huge and armored and keeps spawning skitters. Upgraded rail lances bring her down.',
   mender: 'menders heal the aliens around them. Set a defense to Aim: strong, or burst them down before they reach the pack.',
   aegis: 'aegis aliens carry a shield that soaks up hits. One zap from an arc coil pops it, then everything hurts again.',
@@ -774,6 +792,7 @@ function newGame() {
   S.started = null; S.build = null;
   refreshUI(true);
 }
+const flyingBossNext = () => WAVES[S.wave]?.some(g => g[0] === 'leviathan');
 const spawning = () => S.spawners.length > 0;
 
 function launch() {
@@ -787,9 +806,15 @@ function launch() {
   if (S.wave > 0) { const inc = 15 + 3 * S.wave; S.cash += inc; addText(BASE[0], BASE[1] - 1.5, '+' + inc + ' supply drop', '#b6ff3b'); }
   S.wave++;
   for (const [type, count, gap, delay, path] of WAVES[S.wave - 1]) S.spawners.push({ type, left: count, gap, t: delay, w: S.wave, path, n: S.spawners.length });
-  S.timer = null; audioOn(); saveCurrent(); sfx(WAVES[S.wave - 1].some(g => g[0] === 'queen') ? 'queen' : 'wave');
+  const types = WAVES[S.wave - 1].map(g => g[0]);
+  S.timer = null; audioOn(); saveCurrent(); sfx(types.some(t => FOES[t].boss) ? 'queen' : 'wave');
   if (S.endless) topUpEndless();
-  banner(S.endless ? 'Endless wave ' + S.wave : S.wave === WAVES.length ? 'Final wave!' : 'Wave ' + S.wave + ' of ' + WAVES.length, WAVES[S.wave - 1].some(g => g[0] === 'queen') ? 'A hive queen approaches' : WAVES[S.wave - 1].some(g => g[0] === 'shade') ? 'Cloaked shades: beacons reveal them' : WAVES[S.wave - 1].some(g => FOES_FLY.has(g[0])) ? 'Flyers incoming: they skip the road' : '');
+  const notice = flyingBossNext() ? 'Flying boss approaching next wave!' :
+    types.includes('leviathan') ? (types.includes('queen') ? 'Hive Queen + Sky Leviathan' : 'Sky Leviathan incoming!') :
+    types.includes('queen') ? 'A hive queen approaches' :
+    types.includes('shade') ? 'Cloaked shades: beacons reveal them' :
+    types.some(t => FOES_FLY.has(t)) ? 'Flyers incoming: they skip the road' : '';
+  banner(S.endless ? 'Endless wave ' + S.wave : S.wave === WAVES.length ? 'Final wave!' : 'Wave ' + S.wave + ' of ' + WAVES.length, notice);
   refreshUI();
 }
 
@@ -820,7 +845,7 @@ function kill(e) {
   if (e.D.split) for (let i = 0; i < e.D.split; i++) S.foes.push(makeFoe('skitter', e.w, Math.max(0, e.d - i * .28), e.pi));
   S.decals.push({ x: e.x, y: e.y, r: e.D.r * (1.1 + Math.random() * .4), c: e.D.color, t: 0, seed: Math.random() * 6 }); if (S.decals.length > 40) S.decals.shift();
   ring(e.x, e.y, e.D.r * 1.6, e.D.color, .3);
-  if (e.type === 'queen') { S.shake = .6; burst(e.x, e.y, '#ffffff', 30); burst(e.x, e.y, '#ffd166', 24); for (let i = 0; i < 3; i++) S.fx.push({ k: 'r', x: e.x, y: e.y, r: 1.6 + i * .8, c: i % 2 ? '#ffd166' : '#ff4d6d', t: -i * .12, life: .7 }); S.fx.push({ k: 'flash', t: 0, life: .35 }); }
+  if (e.D.boss) { S.shake = .6; burst(e.x, e.y, '#ffffff', 30); burst(e.x, e.y, '#ffd166', 24); for (let i = 0; i < 3; i++) S.fx.push({ k: 'r', x: e.x, y: e.y, r: 1.6 + i * .8, c: i % 2 ? '#ffd166' : e.D.color, t: -i * .12, life: .7 }); S.fx.push({ k: 'flash', t: 0, life: .35 }); }
 }
 
 function canBuild(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS && !ROAD.has(x + ',' + y) && !S.grid.has(x + ',' + y); }
@@ -914,7 +939,7 @@ function step(dt) {
     if (e.D.phase) { e.pt += dt; e.phased = (e.pt % 3.4) > 2.4; }
     if (e.D.cloak) { let seen = false; for (const b of S.towers) if (b.T.kind === 'boost' && (b.x - e.x) ** 2 + (b.y - e.y) ** 2 <= b.T.range[b.lv] ** 2) { seen = true; break; } if (seen && e.phased && e.d > 0) ring(e.x, e.y, .5, '#b98cff', .3); e.phased = !seen; }
     if (e.D.heal) { e.ht -= dt; if (e.ht <= 0 && e.d > 0) { e.ht = 2.5; let any = false; for (const o of S.foes) if (!o.dead && o.hp < o.max && !(o.healT > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 <= 1.44) { o.hp = Math.min(o.max, o.hp + o.max * e.D.heal); o.healT = S.t + 2; any = true; } if (any) ring(e.x, e.y, 1.2, e.D.color, .5); } }
-    if (e.D.spawn) { e.st -= dt; if (e.st <= 0 && e.d > .5) { e.st = e.D.spawn; S.foes.push(makeFoe('skitter', e.w, e.d - .3, e.pi)); } }
+    if (e.D.spawn) { e.st -= dt; if (e.st <= 0 && e.d > .5) { e.st = e.D.spawn; S.foes.push(makeFoe(e.D.child, e.w, e.d - .3, e.pi)); } }
     const [x, y, a] = posAt(e.d, e.pi, e.fly);
     const na = a + Math.PI / 2; e.x = x + Math.cos(na) * e.off; e.y = y + Math.sin(na) * e.off; e.a = a;
     // face left or right, then tilt the body toward the actual direction of travel (turns down/up on vertical stretches)
@@ -1452,6 +1477,37 @@ function paintAlien(g, type, phase) {
     cut('#fff', [-21,-12, 19,-3, 8,4, -8,0]);
     g.restore();
   }
+  if (type === 'leviathan') {
+    // Swept manta wings fold around the bright heart. Twin streamers trail the wing roots.
+    for (const side of [-1,1]) {
+      g.save(); g.scale(1, side);
+      const tail = 32 + 13*beat;
+      cut(mid, [-31,15, -90,35, -151,tail, -97,46, -36,36], ink, 5);
+      cut(light, [-41,24, -98,40, -146,tail, -93,44]);
+      g.scale(1, .92 + .08*beat);
+      shell(8,60, [81,17, 61,70, 18,117, -65,150, -34,105, -91,101, -54,58, -99,48, -12,5]);
+      cut('#ebafff', [73,28, 54,68, 11,112, -53,142, 1,104]);
+      cut(ink, [38,62, -6,99, -61,94, -15,80]);
+      cut('#dc66ff', [19,75, -9,93, -45,92]);
+      core(-30,60,8,'#ff74fc');
+      g.restore();
+    }
+    shell(26,0, [-102,0, -49,-42, 42,-55, 96,-32, 113,0, 96,32, 42,55, -49,42]);
+    for (const side of [-1,1]) {
+      g.save(); g.scale(1,side);
+      cut(c,[52,46, 83,50, 124,31, 83,28],ink,5);
+      cut(light,[73,40, 116,32, 85,44]);
+      for (let i=0; i<3; i++) {
+        const x=44+i*20, y=32-i*9;
+        blob(g,x,y,13,11,ink);
+        core(x,y,7,'#ffb742');
+      }
+      g.restore();
+    }
+    cut(ink, [-76,0, -17,-40, 35,0, -17,40],light,4);
+    core(-17,0,24+6*beat,'#ff48ed');
+    return;
+  }
   if (type === 'skyray') {
     // Hinged delta wings and a flexible tail.
     cut(c, [-45,-9, -105,beat*14, -147,beat*29, -93,beat*14+6, -45,8]);
@@ -1615,7 +1671,7 @@ function paintAlien(g, type, phase) {
 // Each enemy then costs one image draw regardless of armour detail or zoom.
 const alienSheets = new Map();
 function alienArt(g, type, r, time, hit) {
-  const n = type === 'queen' ? 288 : type === 'brute' || type === 'aegis' ? 208 : 160;
+  const n = FOES[type].boss ? 288 : type === 'brute' || type === 'aegis' ? 208 : 160;
   if (!alienSheets.has(type)) {
     const sheet = document.createElement('canvas');
     sheet.width = n*8; sheet.height = n*2;
@@ -1630,7 +1686,7 @@ function alienArt(g, type, r, time, hit) {
     a.fillStyle = '#ffffffac'; a.fillRect(0,n,n*8,n);
     alienSheets.set(type,sheet);
   }
-  const rate = type === 'skitter' ? 26 : type === 'brute' || type === 'queen' || type === 'aegis' ? 10 : 16;
+  const rate = type === 'skitter' ? 26 : type === 'brute' || FOES[type].boss || type === 'aegis' ? 10 : 16;
   const frame = Math.floor(time*rate) % 8, size = 3.2*r;
   const bob = Math.sin(time*rate*Math.PI/4) * r * (type === 'wraith' || type === 'shade' ? .14 : .045);
   g.drawImage(alienSheets.get(type),frame*n,hit ? n : 0,n,n,-size/2,bob-size/2,size,size);
@@ -1996,6 +2052,12 @@ function refreshUI(force) {
   else if (S.wave === 0) { wb.textContent = 'Launch wave 1'; wb.disabled = false; wb.className = ''; }
   else if (S.timer == null) { wb.textContent = `Send wave ${S.wave + 1} early · +${EARLY_BONUS}`; wb.disabled = false; wb.className = 'wait'; }
   else { const s = Math.ceil(S.timer); wb.textContent = `Wave ${S.wave + 1} in ${s}s · start now` + (Math.floor(S.timer) > 0 ? ` +${Math.min(EARLY_BONUS, Math.floor(S.timer))}` : ''); wb.disabled = false; wb.className = ''; }
+  if (!S.over && flyingBossNext()) {
+    const bonus = S.timer == null ? EARLY_BONUS : Math.floor(S.timer);
+    const action = spawning() ? 'next wave' : S.timer == null ? 'send early +' + bonus :
+      Math.ceil(S.timer) + 's · start' + (bonus ? ' +' + bonus : '');
+    wb.textContent = '✈ Flying boss · ' + action;
+  }
   $('prog').style.width = S.endless ? '100%' : (S.wave - (spawning() || S.foes.length ? .5 : 0)) / WAVES.length * 100 + '%';
   const info = $('info'), t = S.sel;
   info.classList.toggle('on', !!t); if (t) info.classList.toggle('top', t.y * TS - OY > VH * .55);
@@ -2148,7 +2210,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b7', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b8', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
@@ -2375,7 +2437,7 @@ function retryTip() {
   const type = worstLeak();
   if (!type) return '';
   const lost = Number(S.leaks[type]);
-  const subject = type === 'queen' ? 'The hive queen' : type === 'aegis' ? 'Aegis aliens' : FOES[type].name + 's';
+  const subject = type === 'leviathan' ? 'The Sky Leviathan' : type === 'queen' ? 'The hive queen' : type === 'aegis' ? 'Aegis aliens' : FOES[type].name + 's';
   let advice = '';
   if (tipsOn) {
     const available = roster();
@@ -2383,6 +2445,7 @@ function retryTip() {
       drone: ['pulse', 'Upgrade Pulse near a bend to hit drones on both sides.'],
       skitter: ['arc', 'Put Arc at a bend to zap the swarm.'],
       splitter: ['arc', 'Place Arc farther down the road to catch the skitters.'],
+      leviathan: ['pulse', 'Upgrade Pulse along the dotted path to hit the boss and its Skyrays.'],
       skyray: ['pulse', 'Place Pulse under the dotted flight path.'],
       wraith: ['frost', 'Place Frost at a bend to hit invisible wraiths.'],
       brute: ['rail', 'Use Rail to punch through armor.'],
@@ -2462,7 +2525,7 @@ function drawLineup(tm) {
     g.fillStyle = '#00000055'; g.beginPath(); g.ellipse(0, D.r * .75, D.r * 1.05, D.r * .3, 0, 0, 6.283); g.fill();
     alienArt(g, k, D.r, tm + i, false);
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#b99aa6'; g.font = `600 ${Math.min(24, Math.floor(w / 5.2))}px 'Chakra Petch',system-ui,sans-serif`; g.textAlign = 'center';
-    g.fillText(D.name, w * i + w / 2, 172 + row);
+    g.fillText(D.name, w * i + w / 2, 172 + row, w - 6);
   });
 }
 
