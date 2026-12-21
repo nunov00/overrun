@@ -25,6 +25,8 @@ None.
 
 ## Done
 
+- **Endless records by difficulty** — Each map shows the best for the selected difficulty. Previous scores stay under Legacy scores. Checked 39 distinct bests alongside 13 legacy scores, transfer codes, resume, Campaign continuation, replays and phone layouts at 320 and 390 pixels wide.
+
 - **Campaign and Endless selector** — Start Endless at wave 1 on any unlocked map or continue after a Campaign win. Records count waves cleared, survive restarts and merge through transfer codes. Checked all 39 map and difficulty combinations, overlapping waves, resume and both modes at phone widths.
 
 - **Frostfang (b12)** — Added a two-phase ground mini-boss on levels 5, 7, 9, 11 and 13. Checked the ice break, sprint, wave warnings, saved games, Endless and portrait rendering. Across the five maps, scripted wins went from 202 to 200 in 365 matched trials per version. All five retained a Hard win.
