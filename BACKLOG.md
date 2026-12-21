@@ -37,3 +37,4 @@ None.
 - **Flying boss and early calls** — PRs #36 and #37 added Sky Leviathan and a clearer early-wave action. The button warns about the flying boss.
 - **Star Spinner** — PR #38 added the pink rainbow tower across all 13 maps. The comparison matched all 234 baseline outcomes and tested the tower in 156 further trials. A physical phone check remains useful.
 - **Map progress and Endless** — The current map list includes two-entrance layouts. The game already saves map stars and personal bests and provides Endless play.
+
