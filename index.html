@@ -101,7 +101,7 @@ button:disabled{opacity:.45;cursor:default}
 #specs button:disabled{background:#173a4a;border-color:#2b7fa0;color:#9fb3c8}
 #acts button{white-space:nowrap;padding:0 6px}
 #x{width:44px;padding:0;flex:none}
-#ov{position:fixed;inset:0;display:grid;place-items:center;background:#120810d9;z-index:5;padding:20px}
+#ov{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:#120810d9;z-index:21;padding:20px}
 #ov[hidden]{display:none}
 #ov .box{max-width:400px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 20px 60px #000a}
 #ov .box{position:relative}
@@ -116,7 +116,7 @@ button:disabled{opacity:.45;cursor:default}
 #ov .sgrid span{padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--dim)}#ov .sgrid b{display:block;font-size:18px;color:var(--ink)}
 #ov .achnew{display:grid;gap:6px;margin:4px 0 10px}#ov .achnew b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
 #ov .achnew{font-weight:700}#ov .achnew small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
-#ov h1{font-size:44px;line-height:1.05;margin:0 0 6px;letter-spacing:.02em;color:var(--acid);text-shadow:0 0 24px #b6ff3b55}
+#ov h1{font-size:min(10vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:.02em;color:var(--acid);text-shadow:0 0 24px #b6ff3b55}
 #ov h2{font-size:30px;line-height:1.05;margin:0 0 8px}
 #ov p{margin:0 0 10px;color:var(--dim)}
 #ov ul{text-align:left;padding-left:20px;margin:6px 0 16px;color:var(--ink)}
@@ -126,7 +126,7 @@ button:disabled{opacity:.45;cursor:default}
 #ov button.alt{background:var(--panel2);border-color:var(--line);font-size:16px;min-height:44px;margin-top:8px}
 #ov .row{display:flex;gap:8px}#ov .row button{margin-top:0;font-size:16px;min-height:44px}
 #ov .row #bk{background:var(--panel2);border-color:var(--line)}
-#ov .box{max-height:calc(100dvh - 40px);overflow:auto;-webkit-overflow-scrolling:touch}
+#ov .box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;-webkit-overflow-scrolling:touch}
 #ov{padding:14px}
 #ov .note{font-size:13px}
 .runs{max-height:46vh;overflow:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:10px}
@@ -187,8 +187,15 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #ov button.alt,#ov .row #bk{background:var(--panel2);border-color:var(--line);box-shadow:none;text-shadow:none;color:var(--ink)}
 #ov .lv{box-shadow:none;text-shadow:none;color:var(--ink)}
 #ov .lv.next{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset,0 0 14px #3dffb533}
-#ov .diff{display:flex;gap:6px;margin:10px 0 2px}#ov .diff button{flex:1;margin:0;min-height:44px;font-size:15px;background:var(--panel2);border-color:var(--line);box-shadow:none;text-shadow:none;color:var(--dim)}
+#ov .diff{display:flex;margin:10px 0 2px}#ov .diff button{flex:1;margin:0;padding:0 4px;min-height:44px;font-size:15px;background:var(--panel2);border-color:var(--line);box-shadow:none;text-shadow:none;color:var(--dim)}
+#ov .diff button+button{margin-left:6px}
 #ov .diff button.on{color:var(--ink);border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset}
+#wvbox:not(.endless) .infinity{display:none}
+#wvbox .infinity{color:var(--cyan);margin-left:2px}
+#ov .infinity{width:1.35em;height:1em;vertical-align:-.15em}
+#ov .mode button{padding:0 6px;font-size:16px}
+#ov .mode button.on{color:var(--cyan);background:#27d8ff14;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+#ov .lv i.record{font-size:14px;letter-spacing:0;text-align:right;font-weight:700}
 #ov .diffnote{font-size:13px;color:var(--dim);margin:2px 0 8px;min-height:1.3em}
 #ov .lv i u{display:block;text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:right;color:var(--dim)}#ov .lv i u.hard{color:var(--gold)}
 #ov .lv b{color:var(--cyan);text-shadow:0 0 8px #27d8ff88}
@@ -549,7 +556,7 @@ const LEVELS = [
 
 /* ---------- Board (set by loadLevel) ---------- */
 let LEVEL = 0, LV, COLS, ROWS, PATHS, ROUTES, ROAD, BASE, WAVES, SKY, HAS_FLY;
-/* Endless mode: after a level is won the player can keep going. Extra waves reuse the level's last
+/* Endless mode: start fresh or continue after a campaign win. Extra waves reuse the level's last
    four waves in turn, with more aliens each time (health keeps rising through hpScale). WAVES becomes
    a copy of the level's waves and always holds one wave more than the one being played. */
 function endlessWave(n) {
@@ -574,12 +581,31 @@ function endlessWave(n) {
   return wave;
 }
 function topUpEndless() { if (WAVES === LV.waves) WAVES = LV.waves.slice(); while (WAVES.length <= S.wave) WAVES.push(endlessWave(WAVES.length + 1)); }
+// A fresh run starts at zero. Continued and resumed games have already cleared S.wave.
+function enterEndless() {
+  S.endless = true;
+  setMode(true);
+  S.cleared = 0;
+  S.bestAtStart = endlessBest(LV.id);
+  topUpEndless();
+  recordEndless(S.wave);
+}
 function startEndless() {
   if (!S.won) return;
-  S.over = false; S.won = false; S.endless = true; topUpEndless(); S.timer = WAVE_GAP;
+  S.over = false; S.won = false; enterEndless(); S.timer = WAVE_GAP;
   $('ov').hidden = true; banner('Endless mode', 'How long can you hold?'); saveGame(); refreshUI(true);
 }
-function saveEndless() { if (!S.endless) return 0; try { const p = loadProg(); p.endless = p.endless || {}; const best = Math.max(p.endless[LV.id] || 0, S.wave - 1); p.endless[LV.id] = best; localStorage.setItem(PROG_KEY, JSON.stringify(p)); return best; } catch (e) { return 0; } }
+function recordEndless(cleared) {
+  if (cleared <= S.cleared) return;
+  S.cleared = cleared;
+  if (cleared <= S.bestAtStart) return;
+  try {
+    const p = loadProg();
+    p.endless = p.endless || {};
+    p.endless[LV.id] = Math.max(p.endless[LV.id] || 0, cleared);
+    localStorage.setItem(PROG_KEY, JSON.stringify(p));
+  } catch (e) {}
+}
 const endlessBest = id => (loadProg().endless || {})[id] || 0;
 function buildRoute(pts) {
   const segs = []; let total = 0;
@@ -686,6 +712,7 @@ const DIFFS = {
   normal: { name: 'Normal', lives: 10, hp: 1, cash: 1, rank: 2, note: 'Keep at least 9 for three stars.' },
   hard: { name: 'Hard', lives: 1, hp: 1.06, cash: 1, rank: 3, note: 'One alien through and the colony falls.' }
 };
+const waveText = n => n + (n === 1 ? ' wave' : ' waves');
 const lifeText = n => n + (n === 1 ? ' life' : ' lives');
 let DIFF = 'normal'; try { const d = localStorage.getItem('dustline-diff'); if (DIFFS[d]) DIFF = d; } catch (e) {}
 const diffOf = () => DIFFS[(S && S.diff) || DIFF] || DIFFS.normal;
@@ -807,10 +834,11 @@ document.addEventListener('visibilitychange', () => { if (!ac) return; if (docum
 
 /* ---------- State ---------- */
 let S;
-function newGame() {
+function newGame(endless = false) {
   const difficulty = DIFFS[DIFF];
   S = { level: LEVEL, diff: DIFF, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
   S.started = null; S.build = null;
+  if (endless) enterEndless();
   refreshUI(true);
 }
 const nextWaveHas = type => WAVES[S.wave]?.some(g => g[0] === type);
@@ -973,7 +1001,7 @@ function step(dt) {
   if (was && !spawning()) refreshUI();
   // the next wave only starts counting down once the road is clear, so waves never pile up
   if (!spawning() && S.foes.length === 0 && S.wave > 0 && S.wave < WAVES.length && S.timer == null && !S.over) {
-    S.timer = WAVE_GAP; saveCurrent(); saveGame(); banner('Wave ' + S.wave + ' cleared', S.endless ? 'Endless: best ' + Math.max(endlessBest(LV.id), S.wave) : (WAVES.length - S.wave) + ' to go'); if (S.endless) saveEndless(); refreshUI();
+    S.timer = WAVE_GAP; saveCurrent(); saveGame(); banner('Wave ' + S.wave + ' cleared', S.endless ? 'Endless: best ' + Math.max(endlessBest(LV.id), S.wave) : (WAVES.length - S.wave) + ' to go'); refreshUI();
   }
   if (S.timer != null) { S.timer -= dt; if (S.timer <= 0) launch(); }
 
@@ -1126,6 +1154,15 @@ function step(dt) {
   }
   S.shots = S.shots.filter(s => !s.done);
   S.foes = S.foes.filter(e => !e.dead);
+  // An early call can leave aliens (including offspring) from older waves on the road.
+  if (S.endless && !S.over && S.cleared < S.wave) {
+    let cleared = spawning() ? S.wave - 1 : S.wave;
+    for (const e of S.foes) {
+      cleared = Math.min(cleared, e.w - 1);
+      if (cleared === S.cleared) break;
+    }
+    recordEndless(cleared);
+  }
   for (const f of S.fx) { f.t += dt; if (f.k === 'p') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .92; f.vy *= .92; } }
   S.fx = S.fx.filter(f => f.t < f.life);
   for (const x of S.texts) { x.t += dt; x.y -= dt * .6; }
@@ -2350,8 +2387,12 @@ function buildShop() {
 
 let lastKey = '', prevCash = -1;
 function refreshUI(force) {
-  if (force) buildShop();
-  $('lives').textContent = S.lives; $('cash').textContent = S.cash; $('wv').textContent = S.endless ? S.wave + ' ∞' : S.wave + '/' + WAVES.length;
+  if (force) {
+    buildShop();
+    $('wvbox').classList.toggle('endless', !!S.endless);
+    $('wvbox').title = S.endless ? 'Endless wave' : 'Wave progress';
+  }
+  $('lives').textContent = S.lives; $('cash').textContent = S.cash; $('wv').textContent = S.endless ? S.wave : S.wave + '/' + WAVES.length;
   if (S.cash > prevCash && prevCash >= 0) { const cb = $('cashbox'); cb.classList.remove('gain'); void cb.offsetWidth; cb.classList.add('gain'); }
   for (const b of shop.children) {
     const k = b.dataset.k, c = TOWERS[k].cost[0], ok = S.cash >= c;
@@ -2515,7 +2556,14 @@ $('wave').onclick = () => launch();
 $('spd').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; if (!spedUp) { spedUp = true; try { localStorage.setItem('dustline-sped', '1'); } catch (e) {} } refreshUI(); };
 $('pz').onclick = () => { audioOn(); showOverlay('pause'); };
 addEventListener('keydown', ev => {
-  if (!$('ov').hidden) { if (ev.key === 'Enter' || ev.key === ' ' || ((ev.key === 'p' || ev.key === 'P' || ev.key === 'Escape') && ovKind === 'pause')) { ev.preventDefault(); $('ovgo') && $('ovgo').click(); } return; }
+  if (!$('ov').hidden) {
+    const activate = ev.key === 'Enter' || ev.key === ' ';
+    if (activate && ev.target.closest?.('button, summary')) return;
+    if (activate || (ovKind === 'pause' && ['p', 'P', 'Escape'].includes(ev.key))) {
+      ev.preventDefault(); $('ovgo')?.click();
+    }
+    return;
+  }
   const n = parseInt(ev.key, 10);
   if (n >= 1 && n <= roster().length) { const k = roster()[n - 1]; S.sel = null; S.build = S.build === k ? null : k; }
   else if (ev.key === ' ') { ev.preventDefault(); launch(); }
@@ -2536,7 +2584,7 @@ function worstLeak() {
 function snapshot(result) {
   const alive = {}; for (const t of S.towers) { const k = t.type + ' L' + (t.lv + 1) + (t.spec != null && SPECS[t.type] ? ' ' + SPECS[t.type][t.spec].name : ''); alive[k] = (alive[k] || 0) + 1; }
   const worst = worstLeak();
-  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, result, wave: S.wave, lives: S.lives, maxLives: S.maxLives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst].name : null };
+  return { when: S.started, balance: BALANCE, level: LV.name, difficulty: diffOf().name, endless: !!S.endless, cleared: S.cleared, result, wave: S.wave, lives: S.lives, maxLives: S.maxLives, kills: S.kills, minutes: +(S.t / 60).toFixed(1), cashLeft: S.cash, built: S.built, upgrades: S.ups, sold: S.sold, finalDefenses: alive, livesLostTo: S.leaks, lostMostTo: worst ? FOES[worst].name : null };
 }
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY)) || []; } catch (e) { return []; } }
 function pushRun(r) { countRun(r); try { const a = loadRuns(); a.push(r); localStorage.setItem(RUNS_KEY, JSON.stringify(a.slice(-200))); localStorage.removeItem(CUR_KEY); } catch (e) {} }
@@ -2548,7 +2596,7 @@ function loadStats() { try { const v = JSON.parse(localStorage.getItem(STATS_KEY
 // a run that was quit and later resumed is logged twice; `seen` remembers what each run (by start time) already added
 function addRun(st, r) {
   if (!r) return;
-  const built = Object.values(r.built || {}).reduce((a, b) => a + b, 0), waves = Math.max(0, r.result === 'win' ? r.wave : r.wave - 1);
+  const built = Object.values(r.built || {}).reduce((a, b) => a + b, 0), waves = r.cleared ?? Math.max(0, r.result === 'win' ? r.wave : r.wave - 1);
   const key = r.when || ('x' + st.runs), was = st.seen[key] || { kills: 0, built: 0, upgrades: 0, minutes: 0, waves: 0 };
   const now = { kills: r.kills || 0, built, upgrades: r.upgrades || 0, minutes: r.minutes || 0, waves };
   for (const k of Object.keys(now)) st[k] += Math.max(0, now[k] - was[k]);
@@ -2624,10 +2672,11 @@ function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function resumeGame() {
   const g = loadSave(); if (!g) return;
   if (DIFFS[g.diff]) setDiff(g.diff);
+  setMode(!!g.endless);
   loadLevel(LEVELS.findIndex(L => L.id === g.id)); newGame(); resize();
   // Earlier checkpoints and history entries always started with 20 lives.
   S.maxLives = g.maxLives ?? 20;
-  if (g.endless) { S.endless = true; S.wave = g.wave; topUpEndless(); }
+  if (g.endless) { S.wave = g.wave; enterEndless(); }
   Object.assign(S, { wave: g.wave, cash: g.cash, lives: g.lives, kills: g.kills, t: g.t, started: g.started, built: g.built || {}, ups: g.ups || 0, leaks: g.leaks || {}, sold: g.sold || 0, timer: WAVE_GAP });
   for (const [type, x, y, lv, aim, spent, spec, charge] of g.towers) {
     const T = TOWERS[type]; if (!T || !roster().includes(type) || !canBuild(x, y)) continue;
@@ -2646,7 +2695,7 @@ function showRuns(back) {
   const runs = loadRuns(), box = $('ovbox');
   const wins = runs.filter(r => r.result === 'win').length;
   const avg = runs.length ? (runs.reduce((a, r) => a + r.wave, 0) / runs.length).toFixed(1) : 0;
-  const lab = { win: 'Won', lose: 'Lost', quit: 'Left' };
+  const lab = { win: 'Won', lose: 'Lost', quit: 'Left', endless: 'Endless' };
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const rows = runs.slice().reverse().slice(0, 30).map(r => `<tr><td>${esc((r.when || '').slice(5))}</td><td>${esc(r.level || 'Rust Flats')}</td><td>${lab[r.result] || ''}</td><td>${r.wave}</td><td>${r.lives}/${r.maxLives ?? 20}</td><td>${esc(r.lostMostTo || '-')}</td></tr>`).join('');
   box.innerHTML = `<h2>Your runs</h2>
@@ -2678,11 +2727,11 @@ function openLevel(id) { try { const p = loadProg(); p.open = p.open || {}; p.op
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {}
 /* Transfer code: progress lives in each browser separately (Safari, the home-screen app and other
    devices each have their own), and deleting the home-screen app deletes its copy. The code carries
-   stars, skipped-ahead levels and the "already learned" flags, and loading it merges (best stars win). */
+   stars, Endless records, skipped-ahead levels and learned flags. Higher stars and records win. */
 const XFER_FLAGS = ['dustline-upgraded', 'dustline-sped', 'dustline-tips', 'dustline-muted', 'dustline-music', 'dustline-diff', 'dustline-stats', 'dustline-ach'];
 function exportCode() {
   const p = loadProg(), f = {}; try { for (const k of XFER_FLAGS) { const v = localStorage.getItem(k); if (v != null) f[k] = v; } } catch (e) {}
-  const json = JSON.stringify({ v: 1, s: p.stars, o: p.open || {}, d: p.diff || {}, f });
+  const json = JSON.stringify({ v: 1, s: p.stars, o: p.open || {}, d: p.diff || {}, e: p.endless || {}, f });
   return 'OVERRUN-' + btoa(unescape(encodeURIComponent(json))).replace(/=+$/, '');
 }
 function importCode(code) {
@@ -2693,6 +2742,11 @@ function importCode(code) {
     for (const [id, n] of Object.entries(d.s)) if (+n > (p.stars[id] || 0)) p.stars[id] = Math.min(3, +n);
     for (const id of Object.keys(d.o || {})) p.open[id] = 1;
     p.diff = p.diff || {}; for (const [id, r] of Object.entries(d.d || {})) if (+r > (p.diff[id] || 0)) p.diff[id] = Math.min(3, +r);
+    p.endless = p.endless || {};
+    for (const { id } of LEVELS) {
+      const best = d.e?.[id];
+      if (Number.isSafeInteger(best) && best > (p.endless[id] || 0)) p.endless[id] = best;
+    }
     localStorage.setItem(PROG_KEY, JSON.stringify(p));
     for (const [k, v] of Object.entries(d.f || {})) if (XFER_FLAGS.includes(k)) localStorage.setItem(k, v);
     if (d.f && d.f['dustline-upgraded'] === '1') learned = true;
@@ -2711,7 +2765,7 @@ function showTransfer(back) {
     <button id="xload" class="alt">Load code</button><p id="xmsg" style="min-height:1.4em"></p><button id="xback" class="alt">Back</button>`;
   $('xcode').onclick = () => $('xcode').select();
   $('xcopy').onclick = () => { $('xcode').select(); const ok = () => { $('xcopy').textContent = 'Copied'; }; try { navigator.clipboard.writeText(code).then(ok, () => { document.execCommand('copy'); ok(); }); } catch (e) { document.execCommand('copy'); ok(); } };
-  $('xload').onclick = () => { const ok = importCode($('xin').value); $('xmsg').textContent = ok ? 'Progress loaded. Your levels and stars are back.' : 'That code did not work. Check that you copied all of it.'; $('xmsg').style.color = ok ? '#3dffb5' : '#ff8a8a'; };
+  $('xload').onclick = () => { const ok = importCode($('xin').value); $('xmsg').textContent = ok ? 'Progress loaded. Your levels, stars and records are back.' : 'That code did not work. Check that you copied all of it.'; $('xmsg').style.color = ok ? '#3dffb5' : '#ff8a8a'; };
   $('xback').onclick = back;
 }
 // settings: sound, music, tips and progress transfer, behind the gear on the level screen
@@ -2731,8 +2785,23 @@ function askUnlock(i, back) {
   $('xback').onclick = back;
 }
 const starTxt = n => '★'.repeat(n) + '<s>' + '★'.repeat(3 - n) + '</s>';
+let menuEndless = false;
+try { menuEndless = localStorage.getItem('overrun-mode') === 'endless'; } catch (e) {}
+function setMode(endless) {
+  if (menuEndless === endless) return;
+  menuEndless = endless;
+  try { localStorage.setItem('overrun-mode', endless ? 'endless' : 'campaign'); } catch (e) {}
+}
+const infinityIcon = '<svg class="infinity" viewBox="0 0 28 18" aria-hidden="true"><path d="M14 9C10 3 8 2 6 3C0 4 0 14 6 15C12 16 16 2 22 3C28 4 28 14 22 15C20 16 18 15 14 9Z" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+$('wvbox').insertAdjacentHTML('beforeend', infinityIcon);
+function modePicker() {
+  return `<div class="diff mode" role="group" aria-label="Game mode">
+    <button data-mode="campaign" class="${menuEndless ? '' : 'on'}" aria-pressed="${!menuEndless}">Campaign</button>
+    <button data-mode="endless" class="${menuEndless ? 'on' : ''}" aria-pressed="${menuEndless}">${infinityIcon} Endless</button>
+  </div><div class="diffnote">${menuEndless ? 'Start at wave 1. Each map has one record across all difficulties.' : 'Clear all waves to earn stars and unlock maps.'}</div>`;
+}
 function diffPicker() {
-  return '<div class="diff" role="group" aria-label="Difficulty">' + Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" class="${k === DIFF ? 'on' : ''}" aria-pressed="${k === DIFF}">${d.name}</button>`).join('') + `</div><div class="diffnote">${lifeText(DIFFS[DIFF].lives)} · ${DIFFS[DIFF].note}</div>`;
+  return '<div class="diff" role="group" aria-label="Difficulty">' + Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" class="${k === DIFF ? 'on' : ''}" aria-pressed="${k === DIFF}">${d.name}</button>`).join('') + `</div><div class="diffnote">${lifeText(DIFFS[DIFF].lives)} · ${menuEndless && DIFF === 'normal' ? 'Hold out as long as you can.' : DIFFS[DIFF].note}</div>`;
 }
 // the defenses and aliens a level brings that no earlier level had
 function newOn(i) {
@@ -2743,15 +2812,23 @@ function newOn(i) {
 // the defenses a level leaves out, so players know before they start
 function missingOn(i) { const R = LEVELS[i].towers; return R ? ORDER.filter(k => !R.includes(k) && (CLASSIC.includes(k) || LEVELS.slice(0, i).some(L => (L.towers || []).includes(k)))).map(k => TOWERS[k].short) : []; }
 function levelList() {
-  const p = loadProg(); let next = LEVELS.findIndex(L => !p.stars[L.id]);
-  return diffPicker() + '<div class="lvls">' + LEVELS.map((L, i) => {
+  const p = loadProg(), next = LEVELS.findIndex(L => !p.stars[L.id]);
+  return '<div class="lvls">' + LEVELS.map((L, i) => {
     const st = p.stars[L.id] || 0, open = unlocked(i), r = (p.diff || {})[L.id] || 0;
     const eb = (p.endless || {})[L.id] || 0;
-    const tag = (r === 3 ? '<u class="hard">Hard</u>' : r === 1 ? '<u>Easy</u>' : '') + (eb ? `<u>∞ ${eb}</u>` : '');
+    if (menuEndless && open) {
+      return `<button class="lv" data-lv="${i}"><b>${i+1}</b><span>${L.name}<em>${L.blurb}</em></span><i class="record"><u>Best</u>${eb ? waveText(eb) : '—'}</i></button>`;
+    }
+    const tag = (r === 3 ? '<u class="hard">Hard</u>' : r === 1 ? '<u>Easy</u>' : '') + (eb ? `<u>${infinityIcon} ${eb}</u>` : '');
     return `<button class="lv${i === next && open ? ' next' : ''}" data-lv="${i}"${open ? '' : ' data-locked="1"'}><b>${i + 1}</b><span>${L.name}<em>${open ? L.blurb + (i && newOn(i).length ? ` <u class="new">New: ${newOn(i).join(', ')}.</u>` : '') + (missingOn(i).length ? ` No ${missingOn(i).join(' or ')} here.` : '') : 'Beat ' + LEVELS[i - 1].name + ' to unlock, or tap to skip ahead'}</em></span><i${open ? '' : ' class="lk"'}>${st ? starTxt(st) + tag : open ? '' : 'Locked'}</i></button>`;
   }).join('') + '</div>';
 }
-function startLevel(i) { if (pendingQuit) { pushRun(pendingQuit); pendingQuit = null; } clearSave(); if (S && S.wave > 0 && !S.over) pushRun(snapshot('quit')); loadLevel(i); newGame(); resize(); $('ov').hidden = true; audioOn(); }
+function startLevel(i, endless = false) {
+  if (pendingQuit) { pushRun(pendingQuit); pendingQuit = null; }
+  clearSave();
+  if (S && S.wave > 0 && !S.over) pushRun(snapshot('quit'));
+  loadLevel(i); newGame(endless); resize(); $('ov').hidden = true; audioOn();
+}
 let ovKind = '';
 function retryTip() {
   const type = worstLeak();
@@ -2788,10 +2865,11 @@ function showOverlay(kind) {
   if (kind === 'start') {
     const fresh = !Object.keys(loadProg().stars).length, sv = loadSave();
     const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${lifeText(sv.lives)} · ${sv.endless ? 'endless ' : ''}wave ${sv.wave + 1}</button>` : '';
-    box.innerHTML = `<h1>Overrun</h1><p>Aliens are marching on the last colonies of this moon. Pick a battlefield and hold the line.</p>
+    box.innerHTML = `<h1>Overrun</h1>
       <canvas id="lineup" width="720" height="380"></canvas>
-      <details${fresh ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 stars.</li></ul></details>
-      ${resumeBtn}${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
+      ${resumeBtn}${modePicker()}${diffPicker()}
+      <details${fresh && !menuEndless ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 campaign stars.</li></ul></details>
+      ${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
     box.insertAdjacentHTML('afterbegin', '<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>');
   } else if (kind === 'pause') {
     S.paused = true;
@@ -2799,8 +2877,8 @@ function showOverlay(kind) {
       <button id="restart" class="alt">Restart this level</button><button id="menu" class="alt">All levels</button><div class="row" style="margin-top:8px"><button id="snd" class="alt" style="margin:0">Sound effects: ${muted ? 'off' : 'on'}</button><button id="mus" class="alt" style="margin:0">Music: ${musicOn ? 'on' : 'off'}</button></div><button id="tipsb" class="alt" style="margin-top:8px;width:100%">Show tips: ${tipsOn ? 'on' : 'off'}</button>`;
   } else if (kind === 'lose' && S.endless) {
     pushRun(snapshot('endless')); clearSave();
-    const prev = endlessBest(LV.id), best = saveEndless(), reached = S.wave - 1; newAch.push(...checkAch());
-    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held ${reached} waves and destroyed ${S.kills} aliens.${reached > prev ? ' That is a new best!' : ' Your best is ' + best + ' waves.'}</p>${retryTip()}<button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
+    const reached = S.cleared, best = Math.max(reached, endlessBest(LV.id)); newAch.push(...checkAch());
+    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you cleared ${waveText(reached)} and destroyed ${S.kills} aliens.${reached > S.bestAtStart && reached === best ? ' New personal best!' : ' Your best is ' + waveText(best) + '.'}</p>${retryTip()}<button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
   } else if (kind === 'lose') {
     pushRun(snapshot('lose')); clearSave();
     box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.</p>${retryTip()}<button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
@@ -2811,8 +2889,15 @@ function showOverlay(kind) {
       ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}<button id="endless" class="alt">Keep going: endless mode${endlessBest(LV.id) ? ' · best ' + endlessBest(LV.id) : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
   }
   $('ov').hidden = false; $('ov').scrollTop = 0; box.scrollTop = 0;
-  for (const b of box.querySelectorAll('[data-diff]')) b.onclick = () => { setDiff(b.dataset.diff); const y = $('ov').scrollTop; showOverlay(kind); $('ov').scrollTop = y; };
-  for (const b of box.querySelectorAll('[data-lv]')) b.onclick = () => b.dataset.locked ? askUnlock(+b.dataset.lv, () => showOverlay('start')) : startLevel(+b.dataset.lv);
+  for (const b of box.querySelectorAll('[data-mode], [data-diff]')) b.onclick = ev => {
+    if (b.dataset.mode) setMode(b.dataset.mode === 'endless');
+    else setDiff(b.dataset.diff);
+    const y = box.scrollTop;
+    showOverlay('start');
+    box.scrollTop = y;
+    if (ev.detail === 0) box.querySelector(b.dataset.mode ? '[data-mode].on' : '[data-diff].on')?.focus({ preventScroll: true });
+  };
+  for (const b of box.querySelectorAll('[data-lv]')) b.onclick = () => b.dataset.locked ? askUnlock(+b.dataset.lv, () => showOverlay('start')) : startLevel(+b.dataset.lv, menuEndless);
   if ($('xfer')) $('xfer').onclick = () => showTransfer(() => showOverlay(kind));
   if ($('gear')) $('gear').onclick = () => showSettings(() => showOverlay(kind));
   if ($('runs')) $('runs').onclick = () => showRuns(() => showOverlay(kind === 'pause' ? 'pause' : 'start'));
@@ -2820,10 +2905,10 @@ function showOverlay(kind) {
   if ($('menu')) $('menu').onclick = () => { if (kind === 'pause' && S.wave > 0) saveCurrent(); showOverlay('start'); };
   if ($('resume')) $('resume').classList.add('res');
   if ($('resume')) $('resume').onclick = resumeGame;
-  if ($('restart')) $('restart').onclick = () => startLevel(LEVEL);
+  if ($('restart')) $('restart').onclick = () => startLevel(LEVEL, S.endless);
   if ($('endless')) $('endless').onclick = startEndless;
   // another endless run: a fresh board from wave 1 that never stops at the level's last wave
-  if ($('endl')) $('endl').onclick = () => { startLevel(LEVEL); S.endless = true; topUpEndless(); refreshUI(true); };
+  if ($('endl')) $('endl').onclick = () => startLevel(LEVEL, true);
   if ($('snd')) $('snd').onclick = () => { setSfx(muted); $('snd').textContent = 'Sound effects: ' + (muted ? 'off' : 'on'); };
   if ($('tipsb')) $('tipsb').onclick = () => { setTips(!tipsOn); $('tipsb').textContent = 'Show tips: ' + (tipsOn ? 'on' : 'off'); };
   if ($('mus')) $('mus').onclick = () => { setMusic(!musicOn); $('mus').textContent = 'Music: ' + (musicOn ? 'on' : 'off'); };

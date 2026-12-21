@@ -15,13 +15,17 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 
 ## Levels
 
-The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. Every new Hard win is flawless. Endless carries over the lives left at victory. Older saves and run records keep their original 20-life maximum.
+The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. Every new Hard win is flawless. Older saves and run records keep their original 20-life maximum.
 
 | Difficulty | Lives | Three stars | Alien health | Starting credits |
 |---|---:|---:|---:|---:|
 | Easy | 20 | 18+ | 70% | 125% |
 | Normal | 10 | 9+ | 100% | 100% |
 | Hard | 1 | 1 | 106% | 100% |
+
+The main menu remembers Campaign or Endless independently of difficulty. Campaign awards stars and opens the next map. Endless starts any unlocked map at wave 1 with a fresh board, then repeats the final four waves with increasing pressure. Choosing **Keep going** after a campaign victory continues the same board with all defenses, credits and remaining lives.
+
+Each map keeps one Endless record across difficulties and both starting options. The score counts consecutive waves cleared from wave 1, including campaign waves when continuing. An early call only counts after all aliens from the earlier wave are gone. A dash means no wave has been cleared yet. Restarting an Endless run resets the board and keeps the record.
 
 Map health scales from 1× on wave 1 to the listed factor on wave 7, on top of wave growth and difficulty. Tight turns give towers more chances to fire, so a higher multiplier can still be manageable. Base credits are shown before the Easy bonus.
 
@@ -131,7 +135,7 @@ The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), T
 - Zoom and move: pinch with two fingers to zoom in (up to about 64 px per tile) and drag with one or two fingers to move the map. A drag only starts after the finger moves 10 px, so taps still build and upgrade (taps act when the finger lifts). Double-tap empty ground or press "Zoom out" to go back to the whole board. A mouse wheel zooms on desktop. While zoomed in, glowing arrows on the edge of the view point at aliens that are off screen. Each new map starts zoomed out.
 - The speed button (fast-forward icon plus 1x, 2x or 3x) cycles between normal, double and triple speed and glows when the game is sped up. Until a player has used it once, it pulses during a wave with a "Tap to speed up" bubble. Pause anytime.
 - Hints and tips sit at the bottom of the board, close with a tap (or their ✕), and hide on their own after 6 seconds. A tip that has been seen once is not shown again. The pause menu has a "Show tips" switch; turning it back on brings the tips back. Build-mode hints (cost, "Need N more credits") still show with tips off.
-- Progress (stars) is kept per browser: Safari, the home-screen app and each device have their own copy, and deleting the home-screen app deletes its copy. "Transfer progress" (in Settings, the gear at the top of the level screen) shows a OVERRUN- code (stars, skipped-ahead levels, learned flags) that can be copied and loaded elsewhere; loading merges and keeps the best stars. Locked levels can be tapped to skip ahead.
+- Progress (stars) is kept per browser: Safari, the home-screen app and each device have their own copy, and deleting the home-screen app deletes its copy. "Transfer progress" (in Settings, the gear at the top of the level screen) shows an OVERRUN- code that carries stars, Endless records, skipped levels and learned flags. Loading a code keeps the higher star count and Endless record for each map. Locked levels can be tapped to skip ahead.
 - Desktop shortcuts: keys 1 to 9 pick a defense (in dock order), Space launches the next wave, U upgrades, Esc cancels, P pauses.
 
 ## Sound and music
