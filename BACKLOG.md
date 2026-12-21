@@ -10,7 +10,6 @@ None.
 
 ## Ready
 
-- **Readable battles at double speed** — Watch Rust Flats waves 8 and 9 on a portrait phone with sound off at 2×. Check that Rail sparks, Mortar rings and Star Spinner effects leave flyers, health bars, shields, healing and leaks easy to follow.
 - **Useful advice after a loss** — On Hard, check that the defeat tip names the biggest source of lost lives and suggests an available counter. Try a different placement or upgrade to see whether it changes the outcome. Keep the advice on one screen.
 - **First-minute controls** — Check coverage before spending, slide to compare positions and lift on the road to cancel. Verify the early-wave action looks tappable and the flying boss warning stays legible.
 
@@ -26,6 +25,7 @@ None.
 
 ## Done
 
+- **Readable battles at double speed** — At 390 × 844 with sound off and 2× selected, current-main fixtures for Rust Flats waves 8 and 9 kept flyers, health bars, shield bubbles and healing labels readable through overlapping Rail, Mortar and Star Spinner effects. Source-order checks confirmed those heavy effects stay below enemy silhouettes and health bars. Leaks retain a separate pink dome ring, screen flash, shake and lives-counter change. No gameplay change was needed.
 - **Campaign balance (b11)** — All 13 maps now start with 20, 10 or 1 life on Easy, Normal or Hard. Across 182 matched games per difficulty, wins changed from 171 to 178, 141 to 131 and 69 to 60 respectively. A separate mixed build cleared Shale Crossing on Hard in all four trials and ten further seeds. Checked saves, stars, flawless wins and Endless. Phone playtesting remains useful for judging the difficulty.
 
 - **Eclipse** — The midnight-blue tower offers Ninja Stars and Moon Blades at level 3 on all 13 maps. All 234 original scripted results matched. Another 312 runs compared builds using Eclipse. Both upgrades passed save and resume checks. The nine-tower dock still needs a physical phone check.
@@ -35,3 +35,4 @@ None.
 - **Flying boss and early calls** — PRs #36 and #37 added Sky Leviathan and a clearer early-wave action. The button warns about the flying boss.
 - **Star Spinner** — PR #38 added the pink rainbow tower across all 13 maps. The comparison matched all 234 baseline outcomes and tested the tower in 156 further trials. A physical phone check remains useful.
 - **Map progress and Endless** — The current map list includes two-entrance layouts. The game already saves map stars and personal bests and provides Endless play.
+
