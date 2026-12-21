@@ -25,6 +25,8 @@ None.
 
 ## Done
 
+- **Campaign and Endless selector** — Start Endless at wave 1 on any unlocked map or continue after a Campaign win. Records count waves cleared, survive restarts and merge through transfer codes. Checked all 39 map and difficulty combinations, overlapping waves, resume and both modes at phone widths.
+
 - **Frostfang (b12)** — Added a two-phase ground mini-boss on levels 5, 7, 9, 11 and 13. Checked the ice break, sprint, wave warnings, saved games, Endless and portrait rendering. Across the five maps, scripted wins went from 202 to 200 in 365 matched trials per version. All five retained a Hard win.
 
 - **Readable battles at double speed** — At 390 × 844 with sound off and 2× selected, current-main fixtures for Rust Flats waves 8 and 9 kept flyers, health bars, shield bubbles and healing labels readable through overlapping Rail, Mortar and Star Spinner effects. Source-order checks confirmed those heavy effects stay below enemy silhouettes and health bars. Leaks retain a separate pink dome ring, screen flash, shake and lives-counter change. No gameplay change was needed.
