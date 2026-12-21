@@ -16,6 +16,10 @@ See [DESIGN.md](DESIGN.md) for the full game design.
 
 ## Balance tests
 
-`node tools/sim.js [level] [runs]` runs the [scripted players](DESIGN.md#balance-testing) on Normal by default. It requires Playwright and Chromium. Rust Flats is level index `0`.
+`node tools/sim.js [level] [runs] [difficulty] [endlessWaveLimit]` runs the [scripted players](DESIGN.md#balance-testing) with Playwright and Chromium. Defaults are all maps, three runs per player, Normal and Campaign. Map indices start at zero.
 
-For Hard, load `tools/bots.js` in the test page and call `window.overrun.setDifficulty('hard')` before `window.playLevel(level, botName, seed)`. Verify that `window.overrun.S.diff` is `'hard'` for each run.
+- `node tools/sim.js 10 3 hard` tests Ashen Pass on Hard.
+- `node tools/sim.js 10 3 hard 50` tests Endless on the same map. A result of `50+` means the player survived the test limit. The game has no wave limit.
+- `node tools/sim.js all 3 normal` checks the whole Normal campaign.
+
+Compare matching seeds before and after gameplay changes. Recheck the edited map for wave or path changes, every map using a changed tower or alien, and all maps for shared rule changes. Include Endless when the change affects repeated waves. Review unexpected results before tuning. Cosmetic changes can skip these checks.
