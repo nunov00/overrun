@@ -1377,21 +1377,6 @@ function starPath(g, r) {
   }
   g.closePath();
 }
-function starOrbit(g, tm, front) {
-  g.save();
-  g.rotate(-.43 + .12 * Math.sin(tm * 2));
-  g.lineWidth = .055;
-  const start = front ? 0 : Math.PI;
-  for (let i = 0; i < 6; i++) {
-    const a = start + i * Math.PI / 6;
-    g.beginPath(); g.ellipse(0,0,.53,.16,0,a,a + Math.PI/6 + .02);
-    g.strokeStyle = spectrum[front ? i : 5-i]; g.stroke();
-  }
-  const a = tm * 3 % (2 * Math.PI);
-  if ((a < Math.PI) === front) orb(g,.53*Math.cos(a),.16*Math.sin(a),.052,'#ffbaff',true);
-  g.restore();
-}
-// The large crescent and the returning blade share the same swept outline.
 function crescent(g) {
   g.beginPath();
   g.moveTo(36,-27);
@@ -1420,7 +1405,7 @@ function eclipseBlade(g, moon) {
 }
 const towerArt = new Map();
 function makeTowerArt(type, lv) {
-  const c = TOWERS[type].color, rim = lv === 2 ? NEON.gold : c;
+  const c = TOWERS[type].color, rim = lv === 2 ? NEON.gold : type === 'eclipse' ? '#358dff' : c;
   const ice = mixHex(c, '#ffffff', .72), dark = '#060c20';
   function layer() {
     const canvas = document.createElement('canvas');
@@ -1451,55 +1436,6 @@ function makeTowerArt(type, lv) {
   }
   function strip(x, y, w, h, fill) { g.fillStyle = fill; g.fillRect(x, y, w, h); }
   const metal = ramp(-20, 40, ice, mixHex(c, dark, .48), dark, '#233253', dark);
-  if (type === 'eclipse') {
-    // Midnight-blue projector, faceted outer shell and a luminous inner crescent.
-    const blue = '#183fef', edge = '#78bcff';
-    facet([-42,31,-31,15,31,15,42,31,36,40,-36,40],ramp(15,25,edge,blue,'#03114a',blue),dark,4);
-    for (const d of [-1,1]) {
-      g.save(); g.scale(d,1);
-      facet([11,23,34,19,40,33,12,39],ramp(19,20,blue,'#020a31'),edge,1);
-      facet([17,27,31,24,33,29,16,32],c,ice,1);
-      g.restore();
-    }
-    facet([-14,29,-7,15,7,15,14,29,7,42,-7,42], '#03114a', lv === 2 ? rim : edge, 2);
-    facet([0,19,6,29,0,39,-6,29],ice,c,2);
-    g = layer();
-    g.translate(0,-16); g.scale(.78 + .055*lv,.78 + .055*lv);
-    g.shadowColor = blue; g.shadowBlur = 10;
-    crescent(g); finish(ramp(-44,88,'#5295ff',blue,'#010939','#172abc','#02093d'),edge,2);
-    g.shadowBlur = 0;
-    facet([-35,-14,-23,-32,-27,-10,-39,3], '#476bff');
-    facet([-39,3,-27,-10,-28,17,-37,12], '#112678');
-    facet([-37,12,-28,17,-12,37,-25,30],blue);
-    g.beginPath(); g.moveTo(36,-27);
-    g.bezierCurveTo(-36,-78,-36,78,36,27);
-    g.bezierCurveTo(-26,61,-26,-61,36,-27);
-    finish(ramp(-40,80,'#f1ffff','#00cfff','#58ffff','#0d74fb'),ice,1.3);
-    return { plate, head: g.canvas };
-  }
-  if (type === 'star') {
-    // Suspended gem and a low, bevelled pink projector.
-    if (lv === 2) {
-      for (const d of [-1,1]) facet([d*25,22,d*47,4,d*42,29,d*24,35],rim,ice,1.5);
-    }
-    facet([-39,15,-26,5,26,5,39,15,34,32,14,39,-14,39,-34,32],metal,rim,2);
-    facet([-37,19,-18,25,18,25,37,19,30,30,16,34,-16,34,-30,30],dark,ice,1.4);
-    for (const x of [-23,23]) strip(x-6,24,12,5,c);
-    facet([0,17,11,26,0,38,-11,26],c,ice,2);
-    g = layer();
-    const r = 39 + 3*lv;
-    g.shadowColor = c; g.shadowBlur = 12;
-    starPath(g,r); finish('#ad116f',dark,7);
-    g.shadowBlur = 0;
-    for (let i=0; i<5; i++) {
-      facet([0,0, -r*.288,-r*.396, 0,-r],ramp(-r,r,'#fff6ff','#ff7adf','#a90965'));
-      facet([0,0, r*.288,-r*.396, 0,-r],ramp(-r,r,'#ff70ce','#f613a0','#730448'));
-      g.rotate(2*Math.PI/5);
-    }
-    starPath(g,r); finish(null,lv === 2 ? rim : ice,2.4);
-    starPath(g,r*.51); finish('#fff257','#fff',2.4);
-    return { plate, head: g.canvas };
-  }
   // Projector well, bevel, inset light tracks and charge indicators.
   const oct = [-16,-38, 16,-38, 38,-16, 38,16, 16,38, -16,38, -38,16, -38,-16];
   g.shadowColor = rim; g.shadowBlur = 13;
@@ -1520,7 +1456,49 @@ function makeTowerArt(type, lv) {
   }
   for (let i = 0; i <= lv; i++) strip((i - lv / 2) * 8 - 2.5, 28, 5, 3, rim);
 
+  if (type === 'star') {
+    // Prism tracks under the five curved blades. Bake the gradients once.
+    for (let i = 0; i < spectrum.length; i++) {
+      const grad = g.createLinearGradient(30,0,15,26);
+      grad.addColorStop(0, spectrum[i]); grad.addColorStop(1, spectrum[(i+1) % spectrum.length]);
+      g.beginPath(); g.arc(0,0,30,0,lv ? .99 : .8); finish(null,grad,lv ? 3.8 : 3);
+      g.rotate(Math.PI / 3);
+    }
+    g = layer();
+    for (let i = 0; i < 5; i++) {
+      g.beginPath(); g.moveTo(-9,-5);
+      g.quadraticCurveTo(-18,-22,9,-32);
+      g.quadraticCurveTo(3,-23,6,-12); g.lineTo(1,-6); g.closePath();
+      finish(ramp(-32,26,'#ffbdf3','#ff42ae','#9f0058','#ff359a'),dark,1.8);
+      facet([-11,-16,9,-32,5,-19,-4,-12],ramp(-32,20,'#fff9ff','#ff7ace','#fa1384'));
+      facet([-11,-16,-4,-12,1,-6,-9,-5], '#ce086e');
+      facet([-11,-16,9,-32,-4,-18], '#ffcafa');
+      facet([-4,-12,5,-19,0,-13], '#fff0fa');
+      g.rotate(2*Math.PI/5);
+    }
+    disc(0,0,12,ramp(-12,24,'#fff592','#7f3911','#ffc21b'),dark,2);
+    disc(0,0,10,'#482338');
+    starPath(g,10); finish('#ffe82c','#fff',1.8);
+    return { plate, head: g.canvas };
+  }
   g = layer();
+  if (type === 'eclipse') {
+    // Two opposing moon blades leave an open centre for the loaded projectile.
+    for (let i = 0; i < 2; i++) {
+      g.beginPath(); g.moveTo(-29,9);
+      g.bezierCurveTo(-36,-26,0,-46,27,-13);
+      g.bezierCurveTo(4,-24,-21,-19,-29,9);
+      finish(ramp(-29,45,'#528aff','#114fe5','#06196c','#167bff'), '#78bfff',1.5);
+      facet([-28,6,-27,-10,-17,-17], '#0d3199');
+      facet([-27,-10,-14,-24,-17,-17], '#347eff');
+      g.beginPath(); g.moveTo(-29,9);
+      g.bezierCurveTo(-26,-22,-1,-34,27,-13);
+      g.bezierCurveTo(4,-24,-21,-19,-29,9);
+      finish(ramp(-22,31,'#f1ffff','#05bfff','#5bffff'), '#7affff',1);
+      g.rotate(Math.PI);
+    }
+    return { plate, head: g.canvas };
+  }
   if (type === 'frost') {
     // Three translucent cut crystals, lit from the centre.
     for (const d of [-1, 1, 0]) {
@@ -1634,23 +1612,17 @@ function drawTower(g, type, lv, ang, tm, flash, spec) {
   const { plate, head } = towerArt.get(key);
   g.drawImage(plate, -.75, -.75, 1.5, 1.5);
   g.save();
-  if (type === 'eclipse') {
-    g.translate(0,.018*Math.sin(tm*3));
+  if (type === 'eclipse' || type === 'star') {
+    const spin = tm * (.65 + lv * .25) - (type === 'eclipse' ? .3 : 0);
+    g.rotate(spin);
     g.drawImage(head, -.75, -.75, 1.5, 1.5);
-    g.translate(.105,-.16);
-    if (flash > 0) orb(g,0,0,.12,c,true);
-    g.rotate(tm*(lv+1)); g.scale(.004,.004);
-    eclipseBlade(g,spec === 1);
+    if (type === 'eclipse') {
+      g.rotate(-spin - tm * (lv + 1));
+      g.scale(.0033,.0033);
+      eclipseBlade(g,spec === 1);
+    }
     g.restore();
-    return;
-  }
-  if (type === 'star') {
-    g.translate(0,-.1 + .025*Math.sin(tm*3));
-    if (lv) starOrbit(g,tm,false);
-    g.drawImage(head, -.75, -.75, 1.5, 1.5);
-    if (lv) starOrbit(g,tm,true);
-    if (flash > 0) orb(g,0,0,.1,c,true);
-    g.restore();
+    if (flash > 0) orb(g,0,0,.085,c,true);
     return;
   }
   if (type !== 'frost' && type !== 'arc' && type !== 'beacon') {
@@ -1735,61 +1707,77 @@ function paintAlien(g, type, phase, sprint) {
     g.restore();
   }
   if (type === 'frostfang') {
-    // The tiny legs windmill once the ice is gone.
-    const fur = '#252440', rim = '#7985bb';
-    for (const side of [-1, 1]) {
-      const stride = side * beat, x = side * 30 + stride * (sprint ? 48 : 13);
-      const y = 107 - Math.max(0, side * Math.cos(phase)) * (sprint ? 31 : 12);
-      cut(fur, [side*24-14,43, side*24+16,43, x+6,y-9, x+26,y, x-7,y], ink, 7);
-      cut(rim, [side*24-8,56, x-3,y-9, x-7,y, side*24-12,53]);
-      cut(light, [x-7,y-7, x+24,y, x-3,y]);
+    // A low, three-quarter stance. The near fist swings across the shaggy coat.
+    const fur = '#262641', rim = '#878ec8', stride = sprint ? 44 : 15;
+    for (const side of [-1,1]) {
+      const hip = side*27, x = hip + side*beat*stride;
+      const y = 103 - Math.max(0,side*Math.cos(phase)) * (sprint ? 29 : 13);
+      cut(fur,[hip-18,40, hip+20,45, x+9,y-12, x+27,y, x-10,y],ink,7);
+      cut(rim,[hip-14,57, x-4,y-15, x-9,y, hip-19,61]);
+      cut(light,[x-9,y-4, x+9,y-9, x+24,y]);
     }
     g.save();
-    g.translate(0, -4 * Math.abs(beat));
+    g.translate(0,-5*Math.abs(beat));
     if (sprint) {
       g.rotate(.16);
-      for (const y of [-42, -7, 28]) cut(light, [-147,y, -69,y-6, -62,y+2]);
+      for (const y of [-42,-7,28]) cut(light,[-147,y, -69,y-6, -62,y+2]);
     }
-    // Shaggy coat with an icy rim and five breakaway crystals.
-    cut(shade(g,0,-12,104,'#666386',fur), [-99,-4, -111,-41, -80,-35, -89,-66, -49,-60, -57,-86, -25,-72, -9,-96, 7,-74, 42,-87, 38,-66, 75,-77, 70,-52, 94,-51, 83,-20, 105,17, 81,14, 86,47, 60,41, 52,72, 33,57, 14,83, -1,62, -23,79, -34,55, -65,70, -64,41, -98,45], ink, 9);
-    for (const side of [-1,1]) {
-      g.save(); g.scale(side,1);
-      cut('#454568', [14,-68, 61,-61, 43,-53, 78,-44, 58,-11, 51,-34, 30,-21]);
-      cut(ink, [3,48, 34,35, 54,11, 42,56, 23,50, 11,73]);
-      if (!sprint) {
-        shell(60,-67,[36,-58, 48,-89, 73,-115, 82,-75, 70,-44]);
-        cut('#efffff',[45,-66, 73,-112, 59,-73]);
+    function fist(x,y,scale) {
+      g.save(); g.translate(x,y); g.scale(scale,scale);
+      for (const dx of [-22,0,22]) {
+        const tip = dx ? 48 : 58;
+        cut(c,[dx-10,15, dx+10,15, dx+8,35, dx+3,tip],ink,5);
+        cut(light,[dx-7,20, dx,24, dx+3,tip-4]);
       }
-      g.translate(sprint ? side*beat*17 : 0, side*beat*(sprint ? 14 : 6));
-      cut(fur, [57,-42, 91,-35, 120,1, 106,-3, 117,32, 90,24, 78,43, 61,24, 67,9, 52,14], ink, 7);
-      cut('#53537d', [62,-38, 89,-18, 83,-4, 101,12, 81,5, 76,17]);
-      cut(rim, [78,-32, 93,-30, 114,-6, 94,-18, 99,-3]);
-      if (!sprint) shell(95,-33,[73,-29, 86,-50, 123,-64, 112,-28, 93,-14]);
-      for (const x of [70,88,106]) {
-        const y = x === 88 ? 100 : 87;
-        cut(c, [x-10,46, x+9,44, x+10,68, x-7,y, x-6,67], ink, 4);
-      }
-      shell(89,43,[61,25, 82,33, 110,18, 114,49, 88,68, 65,54]);
-      cut(light,[66,29, 86,42, 105,25, 88,48]);
+      shell(1,-8,[-34,-16, 2,-40, 35,-21, 40,13, 14,30, -16,26, -40,12]);
+      cut('#00beef',[-33,-15, 2,-38, 1,-9]);
+      cut('#e4ffff',[1,-9, 2,-38, 31,-21]);
+      cut('#65faff',[-33,-15, 1,-9, 35,-21, 3,-2]);
+      cut('#146caf',[-37,9, -34,-12, -14,23]);
       g.restore();
     }
-    if (!sprint) shell(0,-89,[-19,-75, -16,-95, 4,-121, 21,-85, 10,-63]);
-    // White eye patches, little pupils and twin upturned tusks.
-    g.translate(sprint ? 22 : 13, -3);
-    for (const side of [-1,1]) {
-      const x = side*27;
-      blob(g,x,-24,28,sprint ? 41 : 35,'#f3f5ff',ink,6);
-      blob(g,x+4,-17,sprint ? 7 : 16,sprint ? 8 : 17,sprint ? ink : '#fff',ink,5);
+    const swing = beat * (sprint ? 17 : 6);
+    cut(fur,[37,-34, 86,-20, 114,44, 71,60],ink,8);
+    fist(92-swing,51+swing,.81);
+    cut(fur,[-100,-21, -120,-40, -85,-42, -97,-66, -53,-60, -55,-84, -20,-70,
+      5,-91, 24,-64, 60,-71, 74,-26, 64,26, 80,53, 49,49, 40,77, 20,62,
+      7,88, -15,66, -37,79, -58,55, -78,60, -100,21, -119,25],ink,8);
+    cut('#52537e',[-110,-37, -71,-37, -88,-60, -40,-49, -10,-73, -27,-34, -73,-10, -76,-22, -107,2]);
+    cut('#121328',[-50,6, -3,-12, 57,21, 60,49, 35,41, 38,68, 11,47, 6,79, -19,49, -29,59]);
+    cut('#45476d',[-40,24, -4,39, -18,36, -4,63, -32,44]);
+    if (!sprint) {
+      // Swept shards disappear together when the armour breaks.
+      shell(-76,-52,[-124,-71, -70,-76, -40,-39, -84,-31]);
+      shell(-18,-79,[-58,-119, -4,-102, 27,-70, -9,-41, -42,-61]);
+      shell(-51,-65,[-106,-106, -49,-90, -15,-48, -55,-38, -75,-53]);
+      cut('#eaffff',[-102,-103, -50,-88, -44,-79]);
+      cut('#aafaff',[-54,-116, -6,-100, 19,-73, -16,-92]);
     }
-    cut(ink, [-29,21, -6,14, 27,19, 37,47, 9,39, -28,51], ink, 6);
-    cut(sprint ? '#ff7099' : '#4595f7', [-23,31, 12,22, 31,41, 7,35, -22,44]);
-    for (const side of [-1,1]) {
-      g.save(); g.scale(side,1);
-      cut('#fff', [3,15, 15,16, 10,25]);
-      cut(c,[34,8, 48,6, 53,24, 74,14, 62,40, 43,43, 31,31],ink,5);
-      cut(light,[37,14, 51,32, 69,21, 58,36, 44,37]);
-      g.restore();
-    }
+    // A dark face mask, bright expressive eyes and a swept, faceted brow.
+    g.translate(sprint ? 12 : 0,0);
+    cut('#101127',[-24,-35, 25,-77, 78,-56, 90,-12, 57,27, 21,31, -8,12],ink,6);
+    blob(g,68,-23,18,26,'#eef5ff',ink,5);
+    blob(g,29,-24,24,29,'#fff',ink,5);
+    blob(g,38,-21,6,10,ink);
+    blob(g,75,-22,5,9,ink);
+    cut('#484a72',[-44,-18, -14,-67, 24,-64, 15,-86, 63,-60, 89,-70, 56,-25, 4,-52],ink,6);
+    cut(rim,[-39,-26, -13,-65, 24,-62, 54,-33, -5,-55]);
+    cut('#b7c4f2',[19,-81, 62,-58, 84,-65, 58,-49]);
+    cut('#1a1b37',[5,-54, 46,-34, 3,-42, -35,-26]);
+    cut(c,[-22,-1, 0,7, 16,0, 9,23, -10,26, -29,13],ink,4);
+    cut(light,[-24,4, -2,12, 12,5, -1,20]);
+    cut(c,[69,8, 84,-3, 83,13, 95,19, 70,23],ink,4);
+    cut(light,[74,9, 82,2, 78,16, 91,19]);
+    cut(sprint ? '#ff729d' : '#62699f',[28,18, 48,9, 68,16, 56,19, 42,18]);
+    cut('#fff',[32,14, 43,12, 39,24]);
+    cut('#fff',[55,12, 63,14, 60,21]);
+    g.restore();
+    g.save();
+    g.translate(swing, -swing);
+    cut(fur,[-112,25, -93,-18, -53,-37, -26,-6, -36,37, -61,56],ink,7);
+    cut('#696ca0',[-108,19, -93,-15, -56,-34, -75,-8, -66,-12, -87,17]);
+    cut(rim,[-95,-9, -90,-19, -57,-32, -79,-16]);
+    fist(-78,49,1.08);
     g.restore();
     return;
   }

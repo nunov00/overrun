@@ -69,8 +69,8 @@ Each defense has three levels. Upgrades raise damage and range. Selling refunds 
 | Nova mortar | 130 / 110 / 170 | Area damage | Slow arcing shells that blast groups; fast aliens can dodge them |
 | Rail lance | 150 / 120 / 190 | Heavy hitter | Very long range, huge hits that ignore armor |
 | Laser prism | 140 / 110 / 170 | Tank melter | A steady beam that locks on to one alien. Its damage climbs from 1x to 3x / 3.5x / 4x over 2.5 seconds while it holds the same target, then resets when it switches. Ignores armor, hits flyers |
-| Eclipse | 105 / 90 / 150 | Ground and air | Throws homing shuriken. At level 3, Ninja Stars focuses rapid fire on one enemy. Moon Blades launches a slower crescent through groups, hitting each enemy up to once on each pass. |
-| Star Spinner | 110 / 95 / 160 | Ground and air | Homing stars with rainbow trails. Level 2 adds an orbiting ring. At level 3, Double Rainbow fires at up to two distinct enemies. Supernova adds a burst every fourth shot that deals half a shot of damage to each visible enemy in range, including the primary target. |
+| Eclipse | 105 / 90 / 150 | Ground and air | Two blue crescents rotate around the loaded weapon. Throws homing shuriken. At level 3, Ninja Stars focuses rapid fire on one enemy. Moon Blades launches a slower crescent through groups, hitting each enemy up to once on each pass. |
+| Star Spinner | 110 / 95 / 160 | Ground and air | Homing stars with rainbow trails. Five pink blades spin over a rainbow track that brightens at level 2. At level 3, Double Rainbow fires at up to two distinct enemies. Supernova adds a burst every fourth shot that deals half a shot of damage to each visible enemy in range, including the primary target. |
 | Beacon | 100 / 90 / 140 | Support | No attack. Defenses in its range deal +25% / +35% / +50% damage (boosts don't stack: a defense takes the strongest beacon near it) and cloaked Shades in its range become visible |
 
 The default roster for Rust Flats and Crater Spiral includes Pulse, Frost, Arc, Mortar, Rail, Star Spinner and Eclipse. Each other map lists its available defenses in `towers`. Star Spinner and Eclipse are always available. Laser arrives in Twin Canyons and Beacon in Dust Sea. The level list shows which defenses a map adds or leaves out.
@@ -98,7 +98,7 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 
 New aliens come in gradually: menders from Twin Canyons, aegis from Ember Narrows, shades from Dust Sea (where the beacon arrives). Rust Flats and Crater Spiral have none of them.
 
-Frostfang is a ground mini-boss. He appears once on Hive Gate (wave 7), Shattered Basin (10), Tidal Lock (7), Ashen Pass (8) and Shale Crossing (11). The wave button warns players even with tips off. Laser and Rail bypass his ice. After the crystals shatter, even a Mender cannot restore the armor. Frost can still slow his sprint. Cover the last bend with fast towers. In Endless, the repeated Shale Crossing wave keeps a single Frostfang.
+Frostfang is a ground mini-boss with swept-back ice crystals and oversized claws. He appears once on Hive Gate (wave 7), Shattered Basin (10), Tidal Lock (7), Ashen Pass (8) and Shale Crossing (11). The wave button warns players even with tips off. Laser and Rail bypass his ice. After the crystals shatter, even a Mender cannot restore the armor. Frost can still slow his sprint. Cover the last bend with fast towers. In Endless, the repeated Shale Crossing wave keeps a single Frostfang.
 
 Health grows slowly in the first waves and faster later on: a wave 4 alien has about 1.3x its base health, wave 8 about 1.8x and wave 12 about 2.5x. The opening is meant to be forgiving and the finale tough.
 
