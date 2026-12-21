@@ -1,5 +1,5 @@
 // Test players for Overrun. Runs inside the game page (needs window.overrun).
-// playLevel(level, botName, seed) plays one full game headless and returns a summary.
+// Pass a positive fourth argument to test Endless up to that many cleared waves.
 (function () {
   const D = window.overrun;
   function rand(seed) { let s = seed || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
@@ -68,18 +68,22 @@
     return false;
   }
 
-  window.playLevel = function (level, botName, seed) {
-    const bot = BOTS[botName]; D.load(level); const rnd = rand(seed || 7);
+  window.playLevel = function (level, botName, seed, limit = 0) {
+    const bot = BOTS[botName], rnd = rand(seed || 7);
+    D.load(level);
+    if (limit) D.newGame(true);
     // the game uses Math.random for small offsets; make runs repeatable
     const mr = Math.random; Math.random = rand((seed || 7) * 31 + 1);
     const S = D.S, state = { i: 0 }, waveLives = [];
     D.launch(); let t = 0, next = 0, w = 1;
-    while (!S.over && t < 4000) {
+    while (!S.over && t < 4000 && (!limit || S.cleared < limit)) {
       if (t >= next) { while (act(bot, rnd, state)) {} next = t + bot.every; }
       D.step(.02); t += .02;
       if (S.wave !== w) { waveLives.push(S.lives); w = S.wave; }
     }
     Math.random = mr;
+    if (!S.over && !(limit && S.cleared >= limit)) throw Error('Simulation timed out');
+    if (limit) return { level: D.LEVELS[level].name, bot: botName, cleared: S.cleared, survived: !S.over };
     return { level: D.LEVELS[level].name, bot: botName, won: S.won, wave: S.wave, waves: D.WAVES.length, lives: S.lives, towers: S.towers.length, upgrades: S.ups, livesByWave: waveLives };
   };
   window.BOT_NAMES = Object.keys(BOTS);
