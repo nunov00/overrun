@@ -76,6 +76,7 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 | Skitter | very low | very fast | Comes in swarms | 3 | 1 |
 | Drone | low | medium | The basic walker | 5 | 1 |
 | Brute | high | slow | Armor: every hit loses 6 damage (never less than a quarter of the hit) | 14 | 2 |
+| Frostfang | 660 base | 0.55 → 1.65 tiles/s | Ice absorbs 8 damage per hit like Brute armor. Below half health it shatters and he sprints. | 42 | 4 |
 | Splitter | medium | medium-slow | Bursts into 3 skitters when it dies | 8 | 2 |
 | Wraith | low-medium | fast | Phases out for a moment every few seconds and cannot be targeted, though splash and frost still touch it | 9 | 1 |
 | Skyray | low (40 base) | slow | Flies: skips the road and glides along its own dotted sky route from the rift straight to the dome. Only towers marked ✈ can hit it | 6 | 1 |
@@ -86,6 +87,8 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 | Shade | low (75) | fast | Cloaked: defenses can't aim at it unless a beacon is in range. Frost auras and mortar blasts still hit it, like a phased wraith | 8 | 1 |
 
 New aliens come in gradually: menders from Twin Canyons, aegis from Ember Narrows, shades from Dust Sea (where the beacon arrives). Rust Flats and Crater Spiral have none of them.
+
+Frostfang is a ground mini-boss. He appears once on Hive Gate (wave 7), Shattered Basin (10), Tidal Lock (7), Ashen Pass (8) and Shale Crossing (11). The wave button warns players even with tips off. Laser and Rail bypass his ice. After the crystals shatter, even a Mender cannot restore the armor. Frost can still slow his sprint. Cover the last bend with fast towers. In Endless, the repeated Shale Crossing wave keeps a single Frostfang.
 
 Health grows slowly in the first waves and faster later on: a wave 4 alien has about 1.3x its base health, wave 8 about 1.8x and wave 12 about 2.5x. The opening is meant to be forgiving and the finale tough.
 

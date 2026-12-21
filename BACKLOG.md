@@ -25,6 +25,8 @@ None.
 
 ## Done
 
+- **Frostfang (b12)** — Added a two-phase ground mini-boss on levels 5, 7, 9, 11 and 13. Checked the ice break, sprint, wave warnings, saved games, Endless and portrait rendering. Across the five maps, scripted wins went from 202 to 200 in 365 matched trials per version. All five retained a Hard win.
+
 - **Readable battles at double speed** — At 390 × 844 with sound off and 2× selected, current-main fixtures for Rust Flats waves 8 and 9 kept flyers, health bars, shield bubbles and healing labels readable through overlapping Rail, Mortar and Star Spinner effects. Source-order checks confirmed those heavy effects stay below enemy silhouettes and health bars. Leaks retain a separate pink dome ring, screen flash, shake and lives-counter change. No gameplay change was needed.
 - **Campaign balance (b11)** — All 13 maps now start with 20, 10 or 1 life on Easy, Normal or Hard. Across 182 matched games per difficulty, wins changed from 171 to 178, 141 to 131 and 69 to 60 respectively. A separate mixed build cleared Shale Crossing on Hard in all four trials and ten further seeds. Checked saves, stars, flawless wins and Endless. Phone playtesting remains useful for judging the difficulty.
 
