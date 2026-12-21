@@ -25,6 +25,8 @@ None.
 
 ## Done
 
+- **Star Spinner, Eclipse and Frostfang artwork** — Gave the two towers the shared octagonal base and redrew both Frostfang poses. Checked the designs at 320 and 390 pixels wide, both specialisations for each tower and the ice break. All 16 Sky Leviathan frames including hit flashes remained pixel-identical.
+
 - **Hard and Endless balance (b13)** — Hard starts with three lives and ramps up by map after wave 3. In 234 matched Hard trials per version, wins went from 67 to 106 with lives alone and 51 with tuning. Every map had a win. In 39 matched Endless runs, 31 previously cleared wave 36 and one did after tuning. A reconstruction of the full Ashen Pass board fell on wave 46. Added difficulty and Endless options to the simulator.
 
 - **Endless records by difficulty** — Each map shows the best for the selected difficulty. Previous scores stay under Legacy scores. Checked 39 distinct bests alongside 13 legacy scores, transfer codes, resume, Campaign continuation, replays and phone layouts at 320 and 390 pixels wide.
