@@ -15,21 +15,25 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 
 ## Levels
 
-The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. Every new Hard win is flawless. Older saves and run records keep their original 20-life maximum.
+The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. On Hard, each remaining life earns one star. Existing saves and run records keep their original life maximum.
 
 | Difficulty | Lives | Three stars | Alien health | Starting credits |
 |---|---:|---:|---:|---:|
 | Easy | 20 | 18+ | 70% | 125% |
 | Normal | 10 | 9+ | 100% | 100% |
-| Hard | 1 | 1 | 106% | 100% |
+| Hard | 3 | 3 | 106% plus a map adjustment | 100% |
 
 The main menu remembers Campaign or Endless independently of difficulty. Campaign awards stars and opens the next map. Endless starts any unlocked map at wave 1 with a fresh board, then repeats the final four waves with increasing pressure. Choosing **Keep going** after a campaign victory continues the same board with all defenses, credits and remaining lives.
+
+After the last campaign wave, each extra wave adds a compounding 9% health increase on top of normal wave growth. Ordinary groups grow to at most twice their original size, and supply drops stay at the campaign finale amount. This limits extra income and long spawn queues. Boss numbers continue to rise. There is no final wave or forced defeat.
 
 Each map keeps separate Endless records for Easy, Normal and Hard. Selecting a difficulty shows its records on the map cards. Both starting options count toward the same best for that map and difficulty. The score counts consecutive waves cleared from wave 1, including campaign waves when continuing. An early call only counts after all aliens from the earlier wave are gone. A dash means no wave has been cleared yet. Restarting an Endless run resets the board and keeps the record.
 
 Older scores have no difficulty attached. They stay under **Legacy scores** in the Endless menu and still count toward Marathon. Resuming an older checkpoint only updates the record for its difficulty after another wave is cleared.
 
 Map health scales from 1× on wave 1 to the listed factor on wave 7, on top of wave growth and difficulty. Tight turns give towers more chances to fire, so a higher multiplier can still be manageable. Base credits are shown before the Easy bonus.
+
+On Hard, each map also has its own `hardHp` multiplier. It starts at 1× for the first three waves, rises linearly to the map’s setting by the final campaign wave and stays there in Endless. For example, Ashen Pass reaches 1.20× and Shale Crossing reaches 1.02×. This adjustment leaves Easy and Normal campaign waves unchanged.
 
 | # | Level | What to watch for | Waves | Credits | Map health |
 |---|---|---|---:|---:|---:|
@@ -122,7 +126,7 @@ The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), T
 ## Economy
 
 - Rust Flats starts with 300 credits on Normal and Hard, or 375 on Easy. Other maps use the table above.
-- A supply drop arrives with every wave after the first: 15 credits plus 3 per wave reached.
+- A supply drop arrives with every wave after the first: 15 credits plus 3 per preceding wave, capped at the campaign finale amount.
 - Bounties for every kill.
 - Waves never pile up: the next wave only starts counting down (15 seconds) once every alien from the last one is gone. Starting it early pays a bonus of up to 15 credits, and confident players can send the next wave while aliens are still on the road for the full 15.
 - The map ends after wave 12 with a victory screen. A banner announces each wave ("Wave 3 of 12") and each clear, and the header shows wave progress.
