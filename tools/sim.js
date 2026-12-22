@@ -1,5 +1,8 @@
 // node tools/sim.js [levelIndex|all] [runsPerBot] [difficulty|all] [endlessWaveLimit]
 const game = require('./game');
+function difficulties(D, level) {
+  return Object.keys(D.DIFFS).filter(d => d !== 'nightmare' || level.nightmare);
+}
 function simulate(w, lv, difficulty, runs, limit = 0, log = console.log) {
   const D = w.overrun, out = [];
   D.setDifficulty(difficulty);
@@ -31,15 +34,19 @@ function simulate(w, lv, difficulty, runs, limit = 0, log = console.log) {
 }
 
 module.exports = simulate;
+module.exports.difficulties = difficulties;
 if (require.main === module) {
   const [map = 'all', count = '3', mode = 'normal', stop = '0'] = process.argv.slice(2);
   const runs = Number(count), limit = Number(stop);
   const w = game(process.env.GAME), D = w.overrun;
   const levels = D.LEVELS.map((_, i) => i).filter(i => map === 'all' || map === String(i));
-  const difficulties = Object.keys(D.DIFFS).filter(d => mode === 'all' || d === mode);
-  if (!levels.length || !difficulties.length || !Number.isSafeInteger(runs) || runs < 1 || !Number.isSafeInteger(limit) || limit < 0)
+  const modes = Object.keys(D.DIFFS).filter(d => mode === 'all' || d === mode);
+  if (!levels.length || !modes.length || !Number.isSafeInteger(runs) || runs < 1 || !Number.isSafeInteger(limit) || limit < 0)
     throw Error('Expected level index or all, positive run count, easy/normal/hard/all, and optional nonnegative wave limit');
   const out = [];
-  for (const difficulty of difficulties) for (const lv of levels) out.push(...simulate(w, lv, difficulty, runs, limit));
+  for (const difficulty of modes) for (const lv of levels) {
+    if (difficulties(D, D.LEVELS[lv]).includes(difficulty)) out.push(...simulate(w, lv, difficulty, runs, limit));
+  }
+  if (!out.length) throw Error('This difficulty is unavailable on the selected map');
   if (process.env.JSON) console.log(JSON.stringify(out));
 }

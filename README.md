@@ -6,6 +6,8 @@ An original tower defense game, inspired by the mobile tower defense games I use
 
 [Play Overrun](https://nunov00.github.io/overrun/) or open `index.html` in any browser. It is one self-contained file, built for an iPhone held upright and also playable with a mouse on desktop.
 
+Win Twin Canyons on Hard in Campaign to unlock **Nightmare**. Survive all 13 waves with one life to earn the purple shield. Previous Hard wins count.
+
 ## Status
 
 See the [backlog](BACKLOG.md) for priorities, playtests and results, and [AGENTS.md](AGENTS.md) for development and release rules.
@@ -25,11 +27,12 @@ git show origin/main:index.html > /tmp/overrun-base.html
 node tools/compare.js /tmp/overrun-base.html
 ```
 
-The comparison selects edited levels by ID. Changes to shared game code trigger all maps. It runs both versions with the same [players](DESIGN.md#balance-testing) on Easy, Normal and Hard, using campaign seeds 1–10 and one Endless run per player to wave 36. A changed save ID, invalid fixed build, timeout or absence of any winning build requires investigation. Read the results before merging.
+The comparison selects edited levels by ID. Changes to shared game code trigger all maps. It runs both versions with the same [players](DESIGN.md#balance-testing) on each available difficulty, using campaign seeds 1–10 and one Endless run per player to wave 36. New difficulties run on the candidate alone until a baseline exists. A changed save ID, removed difficulty, invalid fixed build, timeout or absence of any winning build requires investigation. Read the results before merging.
 
 For focused checks, use `node tools/sim.js [level|all] [runs] [difficulty|all] [endlessWaveLimit]`. Defaults are all maps, three seeds, Normal and Campaign. Map indices start at zero.
 
 - `node tools/sim.js 2 10 hard` includes the Twin Canyons build.
+- `node tools/sim.js all 50 nightmare` runs only maps with Nightmare enabled, regardless of local progress.
 - `node tools/sim.js 10 3 hard 50` tests Endless on Ashen Pass. A result of `50+` means the player survived the test limit.
 - `JSON=1 node tools/sim.js all 10 all` appends the individual campaign runs as JSON.
 - `node tools/value.js 5` measures [tower value](DESIGN.md#tower-value) and proposes prices for testing. Set `GAME=/tmp/overrun-base.html` before this command to measure the base.
