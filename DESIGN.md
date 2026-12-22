@@ -33,7 +33,7 @@ Older scores have no difficulty attached. They stay under **Legacy scores** in t
 
 Map health scales from 1× on wave 1 to the listed factor on wave 7, on top of wave growth and difficulty. Tight turns give towers more chances to fire, so a higher multiplier can still be manageable. Base credits are shown before the Easy bonus.
 
-On Hard, each map also has its own `hardHp` multiplier. It starts at 1× for the first three waves, rises linearly to the map’s setting by the final campaign wave and stays there in Endless. For example, Ashen Pass reaches 1.20× and Shale Crossing reaches 1.02×. This adjustment leaves Easy and Normal campaign waves unchanged.
+On Hard, each map scales enemy health and shields in two stages. The `hardHp` multiplier starts at 1× for the first three waves and rises linearly to its full value by the finale. During the final five waves, `hardFinish` adds a second multiplier in five equal steps. For example, Twin Canyons adds 34% on wave 9 and reaches 2.70× on wave 13, on top of its 1.42× `hardHp`. Both multipliers stay at their final values in Endless, where the usual extra 9% per wave still compounds. Easy and Normal skip both multipliers.
 
 | # | Level | What to watch for | Waves | Credits | Map health |
 |---|---|---|---:|---:|---:|
