@@ -10,7 +10,6 @@ None.
 
 ## Ready
 
-- **Useful advice after a loss** — On Hard, check that the defeat tip names the biggest source of lost lives and suggests an available counter. Try a different placement or upgrade to see whether it changes the outcome. Keep the advice on one screen.
 - **First-minute controls** — Check coverage before spending, slide to compare positions and lift on the road to cancel. Verify the early-wave action looks tappable and the flying boss warning stays legible.
 
 ## Blocked
@@ -24,6 +23,8 @@ None.
 - **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
 
 ## Done
+
+- **Useful advice after a loss** — Current Hard defeats name the enemy that cost the most actual lives and only suggest counters available on that map. Existing checks cover all enemy types and map rosters, a natural Hard defeat and a 390 × 600 portrait result; b13's matched Hard trials confirm that different tower mixes and upgrade strategies change outcomes while every map retains a winning build. No gameplay change was needed.
 
 - **Star Spinner, Eclipse and Frostfang artwork** — Gave the two towers the shared octagonal base and redrew both Frostfang poses. Checked the designs at 320 and 390 pixels wide, both specialisations for each tower and the ice break. All 16 Sky Leviathan frames including hit flashes remained pixel-identical.
 
