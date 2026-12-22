@@ -101,12 +101,18 @@ button:disabled{opacity:.45;cursor:default}
 #specs button:disabled{background:#173a4a;border-color:#2b7fa0;color:#9fb3c8}
 #acts button{white-space:nowrap;padding:0 6px}
 #x{width:44px;padding:0;flex:none}
-#ov{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:#120810d9;z-index:21;padding:20px}
+#ov{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:21;background:#120810d9;
+  display:grid;grid-template-rows:minmax(0,1fr);place-items:center;
+  padding:20px 14px;
+  padding:calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+          calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+}
 #ov[hidden]{display:none}
 #ov .box{max-width:400px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 20px 60px #000a}
-#ov .box{position:relative}
-#ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:var(--line);box-shadow:none;color:var(--cyan)}
-#ov #gear svg{width:22px;height:22px}
+#ov .box{position:relative;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+#ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:#27d8ff99;box-shadow:none;color:var(--cyan)}
+#ov #gear svg{width:24px;height:24px}
 #ov .achs{display:grid;gap:6px;text-align:left}
 #ov .ach{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.6}
 #ov .ach.on{opacity:1;border-color:#ffd23a88}
@@ -126,8 +132,6 @@ button:disabled{opacity:.45;cursor:default}
 #ov button.alt{background:var(--panel2);border-color:var(--line);font-size:16px;min-height:44px;margin-top:8px}
 #ov .row{display:flex;gap:8px}#ov .row button{margin-top:0;font-size:16px;min-height:44px}
 #ov .row #bk{background:var(--panel2);border-color:var(--line)}
-#ov .box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;-webkit-overflow-scrolling:touch}
-#ov{padding:14px}
 #ov .note{font-size:13px}
 .runs{max-height:46vh;overflow:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:10px}
 .runs table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
