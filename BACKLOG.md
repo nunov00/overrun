@@ -11,13 +11,13 @@ None.
 ## Ready
 
 - **First-minute controls** — Check coverage before spending, slide to compare positions and lift on the road to cancel. Verify the early-wave action looks tappable and the flying boss warning stays legible.
-- **Install on iOS and Android** — Add a short “Install Overrun” guide in Settings with Home Screen steps for Safari on iOS and Chrome on Android. Show it only when opened. Keep menus and gameplay free of install banners, pop-ups and reminders. Explain the first online launch and how to check offline play. On both platforms, verify that players can reopen the game in airplane mode and resume a saved run.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all 13 shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
 
 ## Blocked
 
+- **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
 - **New levels and daily maps** — On hold by owner decision. Keep work on the existing maps until the owner lifts this restriction. When level work resumes, follow the [progression plan](DESIGN.md#future-progression) from level 10 onward. Aim for one new tower and alien every 5–10 levels and rotate the lineups. Test distinct roles, available counters and value per credit.
 
 ## Proposed
@@ -27,6 +27,8 @@ None.
 - **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
 
 ## Done
+
+- **Install on iOS and Android** — Added Install Overrun to the level picker’s Settings. A tap opens the native prompt when available or shows Safari and Chrome instructions with an offline check. Hidden in installed mode. Checked portrait, landscape, dismissal and uninterrupted play in WebKit, Chromium and Firefox. WebKit and Chromium also resumed a previous build’s saved wave offline. Physical device checks remain listed above.
 
 - **Nightmare on all 13 maps (b17)** — Added 12 map-specific lineups and kept Twin Canyons unchanged. Existing Hard campaign wins unlock each map separately. The Campaign menu counts purple shields, and Endless keeps a separate record per map. Verified unlocks, retries, transfers and the next-map button at 320 and 390 pixels. Checked 160 earlier saves and 641 Nightmare checkpoints. See the release PR for per-map balance results.
 
