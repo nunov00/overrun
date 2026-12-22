@@ -1,0 +1,22 @@
+name: Check game balance
+on:
+  pull_request:
+    paths: ['index.html']
+permissions:
+  contents: read
+concurrency:
+  group: balance-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compare campaign and Endless with the base of this pull request
+        run: |
+          git show HEAD^1:index.html > "$RUNNER_TEMP/base.html"
+          node tools/compare.js "$RUNNER_TEMP/base.html"

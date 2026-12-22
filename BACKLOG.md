@@ -24,6 +24,8 @@ None.
 
 ## Done
 
+- **Repeatable balance checks** — Retained the three baseline players and added two experienced strategies and a separate Twin Canyons reconstruction. On b13 the original outcomes matched across 1,170 campaign games. Experienced builds won 218/260 Hard games and 195 were flawless. Added map comparisons and a fixed-board test for the marginal value of every tower and upgrade.
+
 - **Useful advice after a loss** — Current Hard defeats name the enemy that cost the most actual lives and only suggest counters available on that map. Existing checks cover all enemy types and map rosters, a natural Hard defeat and a 390 × 600 portrait result; b13's matched Hard trials confirm that different tower mixes and upgrade strategies change outcomes while every map retains a winning build. No gameplay change was needed.
 
 - **Star Spinner, Eclipse and Frostfang artwork** — Gave the two towers the shared octagonal base and redrew both Frostfang poses. Checked the designs at 320 and 390 pixels wide, both specialisations for each tower and the ice break. All 16 Sky Leviathan frames including hit flashes remained pixel-identical.
