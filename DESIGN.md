@@ -172,6 +172,29 @@ Between waves the hint line names what is coming and gives one tip for the tough
 
 ## Balance testing
 
-`tools/sim.js` plays every level with three test players and prints the results (`node tools/sim.js [level] [runs]`, needs Playwright). The players live in `tools/bots.js`: a planner that mixes every defense the level allows and upgrades, a spammer that only builds level 1 pulse turrets and rail lances, and a slow, sloppy casual player. On levels that leave a defense out, the bots swap it for the closest one allowed (rail → laser, mortar → arc and so on). The planner and casual player add lasers after their classic mix, the planner also adds a beacon, and both put up a beacon just before the first wave with shades.
+Run the [matched comparison](README.md#balance-tests) whenever a level changes. Each strategy represents a particular way to play. Its results describe that build across different seeds. Keep the groups separate.
 
-Compare the same builds and seeds on each difficulty using the [difficulty selection instructions](README.md#balance-tests). All three players should be able to clear Rust Flats on Normal. Later maps reward upgrades and covering both routes. If the usual builds all fail on Hard, check alternatives with air coverage and earlier upgrades before changing the waves.
+- **Casual** makes a decision every six seconds and picks a random promising tile.
+- **Planner and spammer** are historical controls. Planner mixes towers and buys plain upgrades. Spammer never upgrades. These baseline players preserve the earlier comparisons.
+- **Control and assault** represent experienced play. Both upgrade earlier, account for air routes, substitute available towers and choose level-three specialisations. Control uses slow effects and group attacks. Assault focuses on armour and flyers. Report both, then give their equally weighted mean.
+- **Twin Canyons** separately reconstructs a ten-tower campaign defence with four Frost spires and two Moon Blades. It buys towers with earned credits. Purchase order and other specialisations are estimates. Update the fixture if the layout or roster changes.
+
+Use these ranges as review prompts across the campaign. Individual maps can deliberately vary. Compare win rates with flawless wins and the mean spare credits and deepest route progress on wins. A leak counts as 100%. The JSON includes each defeat wave, lives, seed and final boss progress. Endless reports waves cleared separately.
+
+| Difficulty | Casual | Experienced |
+|---|---:|---:|
+| Easy | 90–100% | 100% |
+| Normal | 50–70% | 85–95% |
+| Hard | 5–15% | 30–50% |
+
+## Tower value
+
+Measure the change in damage to the colony when a tower is added to an otherwise identical board. `tools/value.js` uses five Hard waves on each of Tidal Lock and Ashen Pass, two positions per map and five seeds by default. These maps cover split and winding paths, flyers, swarms, cloaking, shields and bosses. Keep the fixtures legal when rosters change.
+
+Leave one slot empty, then fill it at level one, level two and with each specialisation. Four neighbouring towers stay at level two. In these isolated experiments only, a large life reserve lets every leak count and a setup budget pays for the fixture. No shopping during combat. Each wave starts with the same seed across builds. Combat can change later random draws.
+
+- **Total value** = 100 × mean lives saved against the empty slot / total credits spent. This includes slow, boost, reveal and other team effects.
+- **Upgrade value** uses the gain over the previous tier divided by the upgrade cost, per 100 credits.
+- **Trial price** uses the median benefit per credit across towers at that purchase tier. Divide the tower's marginal benefit by the median, averaging both final choices. Test a quarter of the distance from the current price to that estimate, rounded to five credits.
+
+Placement and enemy mix favour different roles. Verify outliers on full maps, especially specialist counters. The test never changes the shop.

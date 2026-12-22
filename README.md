@@ -16,10 +16,20 @@ See [DESIGN.md](DESIGN.md) for the full game design.
 
 ## Balance tests
 
-`node tools/sim.js [level] [runs] [difficulty] [endlessWaveLimit]` runs the [scripted players](DESIGN.md#balance-testing) with Playwright and Chromium. Defaults are all maps, three runs per player, Normal and Campaign. Map indices start at zero.
+Use Node.js 20+ from the repository root. No package install is needed. The simulator runs the game's own combat code at 20 ms per step, with rendering disabled and isolated saves. Only run trusted local game files.
 
-- `node tools/sim.js 10 3 hard` tests Ashen Pass on Hard.
-- `node tools/sim.js 10 3 hard 50` tests Endless on the same map. A result of `50+` means the player survived the test limit. The game has no wave limit.
-- `node tools/sim.js all 3 normal` checks the whole Normal campaign.
+For each gameplay PR, compare with the current base. The pull request check does this automatically for edits to `index.html`. Run the same check locally with an up-to-date base.
 
-Compare matching seeds before and after gameplay changes. Recheck the edited map for wave or path changes, every map using a changed tower or alien, and all maps for shared rule changes. Include Endless when the change affects repeated waves. Review unexpected results before tuning. Cosmetic changes can skip these checks.
+```sh
+git show origin/main:index.html > /tmp/overrun-base.html
+node tools/compare.js /tmp/overrun-base.html
+```
+
+The comparison selects edited levels by ID. Changes to shared game code trigger all maps. It runs both versions with the same [players](DESIGN.md#balance-testing) on Easy, Normal and Hard, using campaign seeds 1–10 and one Endless run per player to wave 36. A changed save ID, invalid fixed build, timeout or absence of any winning build requires investigation. Read the results before merging.
+
+For focused checks, use `node tools/sim.js [level|all] [runs] [difficulty|all] [endlessWaveLimit]`. Defaults are all maps, three seeds, Normal and Campaign. Map indices start at zero.
+
+- `node tools/sim.js 2 10 hard` includes the Twin Canyons build.
+- `node tools/sim.js 10 3 hard 50` tests Endless on Ashen Pass. A result of `50+` means the player survived the test limit.
+- `JSON=1 node tools/sim.js all 10 all` appends the individual campaign runs as JSON.
+- `node tools/value.js 5` measures [tower value](DESIGN.md#tower-value) and proposes prices for testing. Set `GAME=/tmp/overrun-base.html` before this command to measure the base.
