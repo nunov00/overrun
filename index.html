@@ -113,9 +113,6 @@ button:disabled{opacity:.45;cursor:default}
 #ov .box{position:relative;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
 #ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:#27d8ff99;box-shadow:none;color:var(--cyan)}
 #ov #gear svg{width:24px;height:24px}
-#shareAction [role=status]:not(:empty){margin-top:6px;color:var(--dim);font-size:14px}
-#shareAction textarea{display:block;width:100%;margin-top:6px;padding:6px;border:1px solid var(--line);border-radius:8px;
-  background:var(--panel2);color:var(--cyan);font:16px/1.35 system-ui,sans-serif;resize:none;-webkit-user-select:text;user-select:text}
 #ov .achs{display:grid;gap:6px;text-align:left}
 #ov .ach{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.6}
 #ov .ach.on{opacity:1;border-color:#ffd23a88}
@@ -3179,19 +3176,38 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 // Install Helper · Codex, project lead
 // Mount once at startup on a dedicated, initially hidden <button type="button">.
 // The host owns the action's position and styling. Call the returned function on unmount.
-export function installHelper(button, { name = document.title || 'this app', offlineVerified = false, nonce } = {}) {
+export function installHelper(button, { share, name = share ? 'app' : document.title || 'this app', offlineVerified = false, nonce } = {}) {
   const events = new AbortController();
   const { signal } = events;
   const modes = ['standalone', 'minimal-ui', 'window-controls-overlay', 'fullscreen']
     .map(mode => matchMedia(`(display-mode: ${mode})`));
   let offer, dialog, lastGuide;
-  let installed = false, busy = false;
+  const data = shareData(share, name);
+  const original = [...button.childNodes];
+  const label = button.getAttribute('aria-label');
+  let installed = false, busy = false, sharing = false;
+
+  function setSharing(value) {
+    if (sharing === value) return;
+    sharing = value;
+    dialog?.close();
+    if (sharing) {
+      button.textContent = 'Share ' + name;
+      if (label !== null) button.setAttribute('aria-label', button.textContent);
+    } else {
+      button.replaceChildren(...original);
+      if (label !== null) button.setAttribute('aria-label', label);
+    }
+  }
 
   function sync() {
-    button.hidden = installed || navigator.standalone === true || modes.some(mode => mode.matches);
-    if (button.hidden) {
+    const app = installed || navigator.standalone === true || modes.some(mode => mode.matches);
+    // A tab temporarily using the Fullscreen API is not an installed app.
+    setSharing(!!data && app && !document.fullscreenElement && !document.webkitFullscreenElement);
+    button.hidden = app && !sharing;
+    if (app) {
       offer = undefined;
-      dialog?.close();
+      if (!sharing) dialog?.close();
     }
   }
 
@@ -3202,21 +3218,29 @@ export function installHelper(button, { name = document.title || 'this app', off
   }
 
   function help() {
-    if (signal.aborted || button.hidden || !button.isConnected || dialog?.open) return;
+    if (sharing || !canOpen()) return;
     // Use device hints only to choose the first guide, never to infer installability.
     const android = /Android/i.test(navigator.userAgent);
     const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     lastGuide ??= android ? 'android' : 'ios';
-    dialog = makeGuide(name, offlineVerified === true, nonce, !android && !apple,
-      lastGuide, guide => { lastGuide = guide; });
-    if (!dialog) return;
-    const current = dialog;
+    openDialog(makeGuide(name, offlineVerified === true, nonce, !android && !apple,
+      lastGuide, guide => { lastGuide = guide; }));
+  }
+
+  function canOpen() {
+    return !signal.aborted && !button.hidden && !document.hidden && !dialog?.open &&
+      button.isConnected && button.getClientRects().length > 0;
+  }
+
+  function openDialog(current) {
+    if (!current) return;
+    dialog = current;
     current.addEventListener('close', () => {
       current.remove();
       if (current !== dialog) return;
       dialog = undefined;
-      if (!button.hidden && !signal.aborted && document.activeElement === document.body) {
+      if (canOpen() && document.activeElement === document.body) {
         button.focus({ preventScroll: true });
       }
     }, { once: true });
@@ -3226,13 +3250,27 @@ export function installHelper(button, { name = document.title || 'this app', off
     current.showModal();
   }
 
+  async function shareLink() {
+    try {
+      if (typeof navigator.share === 'function' &&
+          (!navigator.canShare || navigator.canShare(data))) {
+        await navigator.share(data);
+        return;
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+    }
+    if (sharing && canOpen()) openDialog(makeCopyDialog(data, nonce));
+  }
+
   async function activate(event) {
     event.preventDefault();
-    if (!event.isTrusted || busy || button.hidden || dialog?.open) return;
+    if (!event.isTrusted || busy || !canOpen()) return;
     const pending = offer;
     offer = undefined; // A deferred prompt is single-use, even after dismissal.
     busy = true;
     try {
+      if (sharing) return await shareLink();
       if (pending) {
         const result = await pending.prompt();
         const choice = result?.outcome ? result : await pending.userChoice;
@@ -3245,7 +3283,7 @@ export function installHelper(button, { name = document.title || 'this app', off
       }
     } catch (error) {
       // Cancellation returns directly to the host. A failed API gets manual steps.
-      if (error?.name !== 'AbortError' && !document.hidden && button.getClientRects().length) help();
+      if (error?.name !== 'AbortError') help();
     } finally {
       busy = false;
     }
@@ -3254,10 +3292,11 @@ export function installHelper(button, { name = document.title || 'this app', off
   window.addEventListener('beforeinstallprompt', event => {
     if (typeof event.prompt !== 'function') return;
     event.preventDefault();
-    if (!button.hidden) offer = event;
+    if (!button.hidden && !sharing) offer = event;
   }, { signal });
   window.addEventListener('appinstalled', complete, { signal });
   window.addEventListener('pageshow', sync, { signal });
+  document.addEventListener('fullscreenchange', sync, { signal });
   for (const mode of modes) mode.addEventListener('change', sync, { signal });
   button.addEventListener('click', activate, { signal });
   sync();
@@ -3267,8 +3306,21 @@ export function installHelper(button, { name = document.title || 'this app', off
     offer = undefined;
     dialog?.close();
     dialog?.remove();
+    setSharing(false);
     button.hidden = true;
   };
+}
+
+// Never infer a share target from the current page, which may contain private state.
+function shareData(share, title) {
+  if (typeof share?.url !== 'string') return;
+  try {
+    const url = new URL(share.url);
+    if (url.protocol !== 'https:' || url.username || url.password) return;
+    const data = { title, url: url.href };
+    if (typeof share.text === 'string' && share.text.trim()) data.text = share.text;
+    return data;
+  } catch { return; }
 }
 
 const guides = {
@@ -3310,15 +3362,9 @@ function el(tag, text) {
   return node;
 }
 
-function makeGuide(name, offline, nonce, desktop, selected, remember) {
+function makeDialog(title, nonce) {
   const dialog = el('dialog');
-  const title = 'Install ' + name;
-  const fallback = 'No install option? Keep using this app in your browser.';
-  if (!dialog.showModal) {
-    const plain = key => guides[key].map(([, heading, body]) => heading + '. ' + body).join('\n');
-    window.alert([title, 'iPhone / iPad\n' + plain('ios'), 'Android\n' + plain('android'), fallback].join('\n\n'));
-    return;
-  }
+  if (!dialog.showModal) return;
   dialog.className = 'ih-guide';
   dialog.lang = 'en';
   dialog.dir = 'ltr';
@@ -3332,6 +3378,57 @@ function makeGuide(name, offline, nonce, desktop, selected, remember) {
   close.append(icon('close'));
   close.onclick = () => dialog.close();
   header.append(el('h2', title), close);
+  dialog.append(css, header);
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  return dialog;
+}
+
+function makeCopyDialog({ title, url }, nonce) {
+  const dialog = makeDialog('Share ' + title, nonce);
+  if (!dialog) {
+    window.prompt('Copy this link', url);
+    return;
+  }
+  const field = el('textarea');
+  field.rows = 2;
+  field.readOnly = true;
+  field.setAttribute('aria-label', 'Link to share');
+  field.value = url;
+  field.onclick = () => field.select();
+  const copy = el('button', 'Copy link');
+  copy.type = 'button';
+  copy.className = 'ih-copy';
+  const status = el('p');
+  status.setAttribute('role', 'status');
+  copy.onclick = async event => {
+    if (!event.isTrusted || !dialog.open) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied.';
+    } catch {
+      if (!dialog.open) return;
+      field.focus();
+      field.select();
+      status.textContent = 'Select the link and choose Copy.';
+    }
+  };
+  dialog.append(field, copy, status);
+  return dialog;
+}
+
+function makeGuide(name, offline, nonce, desktop, selected, remember) {
+  const title = 'Install ' + name;
+  const dialog = makeDialog(title, nonce);
+  const fallback = 'No install option? Keep using this app in your browser.';
+  if (!dialog) {
+    const plain = key => guides[key].map(([, heading, body]) => heading + '. ' + body).join('\n');
+    window.alert([title, 'iPhone / iPad\n' + plain('ios'), 'Android\n' + plain('android'), fallback].join('\n\n'));
+    return;
+  }
   const picker = el('div');
   picker.setAttribute('role', 'group');
   picker.setAttribute('aria-label', 'Installation guide');
@@ -3361,16 +3458,10 @@ function makeGuide(name, offline, nonce, desktop, selected, remember) {
     picker.append(tab);
   }
   choose(selected);
-  dialog.append(css, header);
   if (desktop) dialog.append(el('p', 'To install on a phone, open this page there and follow the steps below.'));
   dialog.append(picker, steps, el('p', fallback));
   if (offline) dialog.append(el('p', 'Open the new icon online once. Close the game, then try reopening it in airplane mode.'));
   dialog.append(el('p', 'Saves may be separate. Use Transfer progress for stars and records. Finish a current run where you started it.'));
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  });
   return dialog;
 }
 
@@ -3406,7 +3497,11 @@ dialog.ih-guide, .ih-guide * { box-sizing:border-box }
 .ih-guide button:focus-visible { outline:3px solid var(--_ink); outline-offset:2px }
 .ih-guide button:hover { background:var(--_soft) }
 .ih-guide [role=group] { display:grid; grid-template-columns:1fr 1fr; gap:5px; background:var(--_soft); padding:4px; border-radius:16px }
-.ih-guide button[aria-pressed=true] { background:var(--_accent); color:var(--ih-on-accent,#fff); box-shadow:0 1px 5px #0001 }
+.ih-guide button[aria-pressed=true], .ih-guide button.ih-copy { background:var(--_accent); color:var(--ih-on-accent,#fff); box-shadow:0 1px 5px #0001 }
+.ih-guide textarea { display:block; width:100%; min-height:44px; padding:10px; font:1rem/1.35 system-ui,sans-serif; resize:none; field-sizing:content; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text; background:var(--_soft); color:var(--_ink); border:1px solid var(--_muted); border-radius:12px }
+.ih-guide .ih-copy { width:100%; margin-top:12px }
+.ih-guide [role=status] { padding:10px 0 0; text-align:center }
+.ih-guide [role=status]:empty { padding:0 }
 .ih-guide ol { list-style:none; margin:0; padding:4px 0 }
 .ih-guide li { display:flex; gap:14px; align-items:flex-start; margin:0; padding:14px 0 }
 .ih-guide li+li, .ih-guide ol+p { border-top:1px solid var(--_soft) }
@@ -3450,63 +3545,15 @@ install.className = 'alt';
 install.hidden = true;
 installHelper(install, {
   name: 'Overrun',
+  share: { url: 'https://nunov00.github.io/overrun/' },
   offlineVerified: 'serviceWorker' in navigator && window.top === window &&
     (location.protocol === 'https:' || location.hostname === 'localhost')
 });
-
-function shareAction() {
-  // Always share the public game, even from a saved copy or a URL with parameters.
-  const url = 'https://nunov00.github.io/overrun/';
-  const row = el('div'), button = el('button', 'Share Overrun'), status = el('div');
-  row.id = 'shareAction';
-  button.id = 'shareOverrun';
-  button.type = 'button';
-  button.className = 'alt';
-  status.setAttribute('role', 'status');
-  row.append(button, status);
-  button.onclick = async event => {
-    if (!event.isTrusted || button.disabled) return;
-    button.disabled = true;
-    status.replaceChildren();
-    try {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Overrun', url });
-          return;
-        } catch (error) {
-          if (error?.name === 'AbortError' || !row.isConnected) return;
-        }
-      }
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'Link copied. Paste it into a message.';
-    } catch {
-      if (!row.isConnected) return;
-      const link = el('textarea');
-      link.readOnly = true;
-      link.rows = 2;
-      link.value = url;
-      link.setAttribute('aria-label', 'Overrun link');
-      link.onclick = () => link.select();
-      status.append('Copy this link to share Overrun.', link);
-      link.select();
-    } finally {
-      button.disabled = false;
-    }
-  };
-  return row;
-}
-
 function placeInSettings() {
   const transfer = box.querySelector('#xfer');
-  if (!transfer) return;
-  if (!install.isConnected) transfer.before(install);
-  const share = box.querySelector('#shareAction');
-  if (!install.hidden) share?.remove();
-  else if (!share) transfer.before(shareAction());
+  if (transfer && !install.isConnected) transfer.before(install);
 }
-const settings = new MutationObserver(placeInSettings);
-settings.observe(box, { childList: true });
-settings.observe(install, { attributeFilter: ['hidden'] });
+new MutationObserver(placeInSettings).observe(box, { childList: true });
 placeInSettings();
 </script>
 </body>
