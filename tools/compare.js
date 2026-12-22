@@ -20,10 +20,13 @@ for (const [i, level] of levels.entries()) {
   const j = old.findIndex(l => l.id === level.id);
   if (!all && i === j && JSON.stringify(old[j]) === JSON.stringify(level)) continue;
   tested++;
-  for (const difficulty of ['easy', 'normal', 'hard']) {
+  const before = j < 0 ? [] : simulate.difficulties(base.overrun, old[j]);
+  const after = simulate.difficulties(head.overrun, level);
+  if (before.some(d => !after.includes(d))) throw Error('Removed difficulty on ' + level.name);
+  for (const difficulty of after) {
     console.log('\n' + level.name, difficulty);
     for (const [label, w, index] of [['before', base, j], ['after', head, i]]) {
-      if (index < 0) continue;
+      if (w === base && !before.includes(difficulty)) continue;
       const log = (...args) => console.log(label, ...args);
       const rows = simulate(w, index, difficulty, runs, 0, log);
       const experienced = rows.filter(r => ['control', 'assault'].includes(r.bot)).flatMap(r => r.runs);

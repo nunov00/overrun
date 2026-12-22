@@ -190,6 +190,22 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #ov .diff{display:flex;margin:10px 0 2px}#ov .diff button{flex:1;margin:0;padding:0 4px;min-height:44px;font-size:15px;background:var(--panel2);border-color:var(--line);box-shadow:none;text-shadow:none;color:var(--dim)}
 #ov .diff button+button{margin-left:6px}
 #ov .diff button.on{color:var(--ink);border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset}
+#ov .diff button[data-diff]{flex:auto;width:auto;min-width:44px;font-size:clamp(13px,3.8vw,15px);padding:0 3px}
+#ov .diff button[data-diff="nightmare"]{color:#dab8ff;border-color:#8056ad}
+#ov .diff button[data-diff="nightmare"].on,#ov #playNightmare,#ov .lv.nightmare{
+  color:#f3e7ff;background:linear-gradient(115deg,#23113e,#16152f);border-color:#c083ff;box-shadow:0 0 12px #9f53ff33,inset 0 0 0 1px #b36aff}
+#ov #playNightmare{margin-top:8px;text-shadow:none}
+#ov #endless+#ovgo{margin-top:8px}
+@media(max-width:360px){#ov .lv{gap:6px;padding:8px}#ov .lv b{width:1em}#ov .diff button[data-diff]+button{margin-left:4px}}
+#ov .lv.nightmare:disabled{opacity:1;border-color:#624785;box-shadow:none}
+#ov .lv.nightmare b,#ov .lv.nightmare .lk{color:#dbb8ff}
+#ov .nightBadge,#ov .lv i .nightBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;border:1px solid #c286ff;
+  color:#e7ccff;background:#361757;box-shadow:0 0 10px #b562ff44;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none}
+#ov .nightBadge svg{width:1em;height:1.2em;flex:none}
+#ov .lv i .nightBadge{display:flex;font-size:11px;padding:2px 4px;margin-top:3px}
+#ov .stars+.nightBadge{margin-bottom:10px}
+#wvbox.nightmare{border-color:#c083ff;box-shadow:0 0 10px #b562ff44}
+#wvbox.nightmare #prog{background:#c083ff}
 #wvbox:not(.endless) .infinity{display:none}
 #wvbox .infinity{color:var(--cyan);margin-left:2px}
 #ov .infinity{width:1.35em;height:1em;vertical-align:-.15em}
@@ -298,6 +314,16 @@ const LEVELS = [
   {
     id: 'twin-canyons', name: 'Twin Canyons', blurb: 'Two rifts, two roads that meet halfway. Guard the junction.',
     cols: 9, rows: 12, cash: 380, hp: 1.38, hardHp: 1.42, hardFinish: 2.7,
+    // Extra groups by wave number. Only maps with a Nightmare lineup offer this difficulty.
+    nightmare: {
+      blurb: 'Break the shields. Watch the skies when the queens arrive.',
+      extra: {
+        4: [['aegis', 2, 3, 1]],
+        7: [['skyray', 6, 1.8, 2]],
+        10: [['mender', 5, 1.8, 2]],
+        13: [['skyray', 10, 1.5, 8]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'eclipse'],
     theme: { crystal: '#ffd166', ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f'] },
     paths: [
@@ -564,7 +590,7 @@ let LEVEL = 0, LV, COLS, ROWS, PATHS, ROUTES, ROAD, BASE, WAVES, SKY, HAS_FLY;
    four waves in turn, with larger groups up to double size. Bosses keep growing in number. WAVES becomes
    a copy of the level's waves and always holds one wave more than the one being played. */
 function endlessWave(n) {
-  const base = LV.waves, L = base.length, k = n - L, src = base[L - 4 + (k - 1) % 4] || base[L - 1];
+  const L = LV.waves.length, k = n - L, src = WAVES[L - 4 + (k - 1) % 4] || WAVES[L - 1];
   // Reuse boss slots, keeping just one flying boss every other cycle, even as queen counts grow.
   const wave = src.map(([t, c, g, d, p]) => {
     const boss = FOES[t].boss;
@@ -584,7 +610,7 @@ function endlessWave(n) {
   }
   return wave;
 }
-function topUpEndless() { if (WAVES === LV.waves) WAVES = LV.waves.slice(); while (WAVES.length <= S.wave) WAVES.push(endlessWave(WAVES.length + 1)); }
+function topUpEndless() { while (WAVES.length <= S.wave) WAVES.push(endlessWave(WAVES.length + 1)); }
 // Bare map IDs are legacy scores with no known difficulty. Keep them separate.
 const endlessKey = (id, diff) => id + ':' + diff;
 const endlessBest = (id, diff, p = loadProg()) => p.endless?.[endlessKey(id, diff)] || 0;
@@ -632,7 +658,7 @@ function posAt(d, pi, sky) {
 }
 function loadLevel(i) {
   LEVEL = Math.max(0, Math.min(LEVELS.length - 1, i)); LV = LEVELS[LEVEL];
-  COLS = LV.cols; ROWS = LV.rows; PATHS = LV.paths; WAVES = LV.waves;
+  COLS = LV.cols; ROWS = LV.rows; PATHS = LV.paths;
   ROUTES = PATHS.map(buildRoute); ROAD = new Set();
   for (const R of ROUTES) for (const s of R.segs) {
     const n = Math.ceil(s.len * 4);
@@ -646,7 +672,6 @@ function loadLevel(i) {
     const pts = []; for (let k = 0; k <= 16; k++) { const f = k / 16, u = 1 - f; pts.push([u * u * sx + 2 * u * f * cx + f * f * ex, u * u * sy + 2 * u * f * cy + f * f * ey]); }
     return buildRoute(pts);
   });
-  HAS_FLY = WAVES.some(w => w.some(g => FOES_FLY.has(g[0])));
 }
 const FOES_FLY = new Set(['skyray', 'leviathan']);
 loadLevel(0);
@@ -720,7 +745,8 @@ const WAVE_GAP = 15, EARLY_BONUS = 15;
 const DIFFS = {
   easy: { name: 'Easy', lives: 20, hp: .7, cash: 1.25, rank: 1, note: 'Weaker aliens and extra credits.' },
   normal: { name: 'Normal', lives: 10, hp: 1, cash: 1, rank: 2, note: 'Keep at least 9 for three stars.' },
-  hard: { name: 'Hard', lives: 3, hp: 1.06, cash: 1, rank: 3, note: 'Stronger late waves. Every life counts.' }
+  hard: { name: 'Hard', lives: 3, hp: 1.06, cash: 1, rank: 3, note: 'Stronger late waves. Every life counts.' },
+  nightmare: { name: 'Nightmare', lives: 1, hp: 1.18, cash: 1, rank: 4, note: 'Extra enemies. No escapes.' }
 };
 const waveText = n => n + (n === 1 ? ' wave' : ' waves');
 const lifeText = n => n + (n === 1 ? ' life' : ' lives');
@@ -732,7 +758,7 @@ function hpScale(w) {
   const late = Math.max(0, Math.min(1, (w - 3) / (LV.waves.length - 3)));
   // The final five waves add map-specific pressure, capped at the finale for Endless.
   const finish = Math.max(0, Math.min(1, (w - LV.waves.length + 5) / 5));
-  const hard = S.diff === 'hard' ? (1 + ((LV.hardHp ?? 1) - 1) * late) * (1 + ((LV.hardFinish ?? 1) - 1) * finish) : 1;
+  const hard = (S.diff === 'hard' || S.diff === 'nightmare') ? (1 + ((LV.hardHp ?? 1) - 1) * late) * (1 + ((LV.hardFinish ?? 1) - 1) * finish) : 1;
   // After the finale, health compounds even when every buildable tile is occupied.
   const extra = Math.max(0, w - LV.waves.length);
   return hard * 1.09 ** extra * (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (LV.hp - 1) * ramp) * diffOf().hp;
@@ -852,8 +878,14 @@ document.addEventListener('visibilitychange', () => { if (!ac) return; if (docum
 /* ---------- State ---------- */
 let S;
 function newGame(endless = false) {
-  const difficulty = DIFFS[DIFF];
-  S = { level: LEVEL, diff: DIFF, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
+  // The title screen can remember Nightmare while displaying a different map behind the menu.
+  const diff = DIFF === 'nightmare' && !LV.nightmare ? 'normal' : DIFF, difficulty = DIFFS[diff];
+  WAVES = LV.waves.slice();
+  if (diff === 'nightmare') {
+    for (const [wave, extra] of Object.entries(LV.nightmare.extra)) WAVES[wave - 1] = WAVES[wave - 1].concat(extra);
+  }
+  HAS_FLY = WAVES.some(w => w.some(g => FOES_FLY.has(g[0])));
+  S = { level: LEVEL, diff, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
   S.started = null; S.build = null;
   if (endless) enterEndless();
   refreshUI(true);
@@ -2395,6 +2427,7 @@ function refreshUI(force) {
   if (force) {
     buildShop();
     $('wvbox').classList.toggle('endless', !!S.endless);
+    $('wvbox').classList.toggle('nightmare', S.diff === 'nightmare');
     $('wvbox').title = S.endless ? 'Endless wave' : 'Wave progress';
   }
   $('lives').textContent = S.lives; $('cash').textContent = S.cash; $('wv').textContent = S.endless ? S.wave : S.wave + '/' + WAVES.length;
@@ -2580,7 +2613,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b15', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b16', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
@@ -2672,11 +2705,17 @@ function saveGame() {
       towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent, t.spec, t.charge]) }));
   } catch (e) {}
 }
-function loadSave() { try { const g = JSON.parse(localStorage.getItem(SAVE_KEY)); return g && LEVELS.findIndex(L => L.id === g.id) >= 0 ? g : null; } catch (e) { return null; } }
+function loadSave() {
+  try {
+    const g = JSON.parse(localStorage.getItem(SAVE_KEY)), level = g && LEVELS.find(L => L.id === g.id);
+    return level && (g.diff !== 'nightmare' || nightmareOpen(level)) ? g : null;
+  } catch (e) { return null; }
+}
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function resumeGame() {
   const g = loadSave(); if (!g) return;
   if (DIFFS[g.diff]) setDiff(g.diff);
+  else if (DIFF === 'nightmare') setDiff('normal');
   setMode(!!g.endless);
   loadLevel(LEVELS.findIndex(L => L.id === g.id)); newGame(); resize();
   // Earlier checkpoints and history entries always started with 20 lives.
@@ -2723,7 +2762,10 @@ const PROG_KEY = 'dustline-progress';
 function loadProg() { try { return JSON.parse(localStorage.getItem(PROG_KEY)) || { stars: {} }; } catch (e) { return { stars: {} }; } }
 function starsFor(lives, max) { return lives >= max * .9 ? 3 : lives >= max * .5 ? 2 : 1; }
 function saveStars(id, n) { try { const p = loadProg(); if ((p.stars[id] || 0) < n) p.stars[id] = n; localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
-// best difficulty each level was beaten on (1 easy, 2 normal, 3 hard)
+// The best campaign rank doubles as the unlock and the permanent Nightmare badge.
+function nightmareOpen(level, p = loadProg()) {
+  return !!level.nightmare && p.diff?.[level.id] >= DIFFS.hard.rank;
+}
 function saveBeat(id, rank) { try { const p = loadProg(); p.diff = p.diff || {}; if ((p.diff[id] || 0) < rank) p.diff[id] = rank; localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
 function setDiff(d) { if (!DIFFS[d]) return; DIFF = d; try { localStorage.setItem('dustline-diff', d); } catch (e) {} }
 // players who beat Rust Flats before levels existed keep that win
@@ -2748,9 +2790,11 @@ function importCode(code) {
     const p = loadProg(); p.open = p.open || {};
     for (const [id, n] of Object.entries(d.s)) if (+n > (p.stars[id] || 0)) p.stars[id] = Math.min(3, +n);
     for (const id of Object.keys(d.o || {})) p.open[id] = 1;
-    p.diff = p.diff || {}; for (const [id, r] of Object.entries(d.d || {})) if (+r > (p.diff[id] || 0)) p.diff[id] = Math.min(3, +r);
+    p.diff = p.diff || {};
     p.endless = p.endless || {};
-    for (const { id } of LEVELS) {
+    for (const { id, nightmare } of LEVELS) {
+      const rank = +d.d?.[id];
+      if (Number.isInteger(rank) && rank > (p.diff[id] || 0)) p.diff[id] = Math.min(nightmare ? 4 : 3, rank);
       for (const key of [id, ...Object.keys(DIFFS).map(diff => endlessKey(id, diff))]) {
         const best = d.e?.[key];
         if (Number.isSafeInteger(best) && best > (p.endless[key] || 0)) p.endless[key] = best;
@@ -2827,21 +2871,31 @@ function legacyScores(p) {
   return `<details class="legacy"><summary>Legacy scores</summary>
     <p>These scores were saved without a difficulty.</p>${rows.join('')}</details>`;
 }
+const nightBadge = '<u class="nightBadge"><svg viewBox="0 0 18 21" aria-hidden="true"><path d="M9 1 17 4V10L14 16 9 20 4 16 1 10V4Z" fill="#802dd0" stroke="#e4b7ff"/><path d="M9 4 10.5 9 15 10 10.5 11 9 16 7.5 11 3 10 7.5 9Z" fill="#fff"/></svg>Nightmare</u>';
 function levelList() {
   const p = loadProg(), next = LEVELS.findIndex(L => !p.stars[L.id]);
-  return (menuEndless ? legacyScores(p) : '') + '<div class="lvls">' + LEVELS.map((L, i) => {
-    const st = p.stars[L.id] || 0, open = unlocked(i), r = (p.diff || {})[L.id] || 0;
+  const night = DIFF === 'nightmare';
+  return (menuEndless && !night ? legacyScores(p) : '') + '<div class="lvls">' + LEVELS.map((L, i) => {
+    if (night && !L.nightmare) return '';
+    if (night && !nightmareOpen(L, p)) {
+      return `<button class="lv nightmare" data-lv="${i}" disabled><b>${i+1}</b><span>${L.name}<em>Beat this map on Hard in Campaign to unlock.</em></span><i class="lk">Locked</i></button>`;
+    }
+    const st = p.stars[L.id] || 0, open = night || unlocked(i), r = (p.diff || {})[L.id] || 0;
     const eb = endlessBest(L.id, DIFF, p);
+    const blurb = night ? L.nightmare.blurb : L.blurb;
+    const badge = r === 4 ? nightBadge : '';
     if (menuEndless && open) {
-      return `<button class="lv" data-lv="${i}"><b>${i+1}</b><span>${L.name}<em>${L.blurb}</em></span><i class="record"><u>${DIFFS[DIFF].name} best</u>${eb ? waveText(eb) : '—'}</i></button>`;
+      return `<button class="lv${night ? ' nightmare' : ''}" data-lv="${i}"><b>${i+1}</b><span>${L.name}<em>${blurb}</em></span><i class="record"><u>${night ? 'Best' : DIFFS[DIFF].name + ' best'}</u>${eb ? waveText(eb) : '—'}${badge}</i></button>`;
     }
     const omitted = missingOn(i);
     const missing = omitted.length > 1 ? omitted.slice(0, -1).join(', ') + ' or ' + omitted[omitted.length - 1] : omitted[0];
-    const tag = (r === 3 ? '<u class="hard">Hard</u>' : r === 1 ? '<u>Easy</u>' : '') + (eb ? `<u>${infinityIcon} ${eb}</u>` : '');
-    return `<button class="lv${i === next && open ? ' next' : ''}" data-lv="${i}"${open ? '' : ' data-locked="1"'}><b>${i + 1}</b><span>${L.name}<em>${open ? L.blurb + (i && newOn(i).length ? ` <u class="new">New: ${newOn(i).join(', ')}.</u>` : '') + (missing ? ` No ${missing} here.` : '') : 'Beat ' + LEVELS[i - 1].name + ' to unlock, or tap to skip ahead'}</em></span><i${open ? '' : ' class="lk"'}>${st ? starTxt(st) + tag : open ? '' : 'Locked'}</i></button>`;
+    const rank = badge || (r === 3 ? '<u class="hard">Hard</u>' : r === 1 ? '<u>Easy</u>' : '');
+    const tag = rank + (eb ? `<u>${infinityIcon} ${eb}</u>` : '');
+    return `<button class="lv${night ? ' nightmare' : i === next && open ? ' next' : ''}" data-lv="${i}"${open ? '' : ' data-locked="1"'}><b>${i + 1}</b><span>${L.name}<em>${open ? blurb + (!night && i && newOn(i).length ? ` <u class="new">New: ${newOn(i).join(', ')}.</u>` : '') + (missing ? ` No ${missing} here.` : '') : 'Beat ' + LEVELS[i - 1].name + ' to unlock, or tap to skip ahead'}</em></span><i${open ? '' : ' class="lk"'}>${night && !badge ? '<u>Play</u>' : st ? starTxt(st) + tag : open ? '' : 'Locked'}</i></button>`;
   }).join('') + '</div>';
 }
 function startLevel(i, endless = false) {
+  if (DIFF === 'nightmare' && !nightmareOpen(LEVELS[i])) return;
   if (pendingQuit) { pushRun(pendingQuit); pendingQuit = null; }
   clearSave();
   if (S && S.wave > 0 && !S.over) pushRun(snapshot('quit'));
@@ -2879,14 +2933,14 @@ function retryTip() {
 function showOverlay(kind) {
   const box = $('ovbox'); ovKind = kind;
   const runsBtn = loadRuns().length ? '<button id="runs" class="alt">Your runs</button>' : '';
-  const hasNext = LEVEL + 1 < LEVELS.length;
+  const night = S.diff === 'nightmare', hasNext = !night && LEVEL + 1 < LEVELS.length;
   if (kind === 'start') {
     const fresh = !Object.keys(loadProg().stars).length, sv = loadSave();
-    const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${lifeText(sv.lives)} · ${sv.endless ? (DIFFS[sv.diff]?.name || '') + ' Endless ' : ''}wave ${sv.wave + 1}</button>` : '';
+    const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${lifeText(sv.lives)} · ${sv.endless ? (DIFFS[sv.diff]?.name || '') + ' Endless ' : sv.diff === 'nightmare' ? 'Nightmare ' : ''}wave ${sv.wave + 1}</button>` : '';
     box.innerHTML = `<h1>Overrun</h1>
       <canvas id="lineup" width="720" height="380"></canvas>
       ${resumeBtn}${modePicker()}${diffPicker()}
-      <details${fresh && !menuEndless ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 campaign stars.</li></ul></details>
+      <details${fresh && !menuEndless && DIFF !== 'nightmare' ? ' open' : ''}><summary>How to play</summary><ul><li>Pick a defense in the dock, then tap a tile beside the road.</li><li>Hold and slide to preview coverage. Lift on an empty tile to build or on the road to cancel.</li><li><b>Tap a built defense to upgrade it</b> up to level 3, or double-tap it to upgrade straight away. Upgrading roughly doubles its power.</li><li>Pinch to zoom, drag to move the map, double-tap empty ground to zoom back out.</li><li>Every alien that reaches the dome costs lives. Keep 90% of your lives for 3 campaign stars.</li></ul></details>
       ${levelList()}<button id="achb" class="alt">Achievements &amp; stats · ${(checkAch(), ACHS.filter(a => loadAch()[a.id]).length)}/${ACHS.length}</button>${runsBtn}`;
     box.insertAdjacentHTML('afterbegin', '<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>');
   } else if (kind === 'pause') {
@@ -2906,8 +2960,9 @@ function showOverlay(kind) {
     pushRun(snapshot('win')); clearSave();
     const best = endlessBest(LV.id, S.diff);
     const n = starsFor(S.lives, S.maxLives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
-    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.maxLives === 1 ? 'a perfect defense' : S.lives + ' of ' + S.maxLives + ' lives left'}.${n < 3 ? ' Keep at least ' + lifeText(Math.ceil(S.maxLives * .9)) + ' for 3 stars.' : ''}${hasNext ? '' : ' That was the last level. You saved every colony!'}</p>
-      ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}<button id="endless" class="alt">Keep going: endless mode${best ? ' · best ' + best : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
+    const offer = S.diff === 'hard' && nightmareOpen(LV);
+    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${night ? nightBadge : ''}${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.maxLives === 1 ? 'a perfect defense' : S.lives + ' of ' + S.maxLives + ' lives left'}.${n < 3 ? ' Keep at least ' + lifeText(Math.ceil(S.maxLives * .9)) + ' for 3 stars.' : ''}${hasNext || night ? '' : ' That was the last level. You saved every colony!'}</p>
+      ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}${offer ? '<button id="playNightmare">Play Nightmare · 1 life</button>' : ''}<button id="endless" class="alt">Keep going: endless mode${best ? ' · best ' + best : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
   }
   $('ov').hidden = false; $('ov').scrollTop = 0; box.scrollTop = 0;
   for (const b of box.querySelectorAll('[data-mode], [data-diff]')) b.onclick = ev => {
@@ -2928,6 +2983,7 @@ function showOverlay(kind) {
   if ($('resume')) $('resume').onclick = resumeGame;
   if ($('restart')) $('restart').onclick = () => startLevel(LEVEL, S.endless);
   if ($('endless')) $('endless').onclick = startEndless;
+  if ($('playNightmare')) $('playNightmare').onclick = () => { setDiff('nightmare'); startLevel(LEVEL); };
   // another endless run: a fresh board from wave 1 that never stops at the level's last wave
   if ($('endl')) $('endl').onclick = () => startLevel(LEVEL, true);
   if ($('snd')) $('snd').onclick = () => { setSfx(muted); $('snd').textContent = 'Sound effects: ' + (muted ? 'off' : 'on'); };

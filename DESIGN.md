@@ -22,18 +22,23 @@ The 13 maps unlock in order. Each starts with the life allowance for the selecte
 | Easy | 20 | 18+ | 70% | 125% |
 | Normal | 10 | 9+ | 100% | 100% |
 | Hard | 3 | 3 | 106% plus a map adjustment | 100% |
+| Nightmare | 1 | 1 | 118% plus the Hard map adjustment | 100% |
+
+**Nightmare** is available on Twin Canyons only. A Hard campaign victory on that map unlocks both Nightmare modes. Previous Hard wins count. Beating all 13 campaign waves on one life earns a purple shield badge alongside three stars. The badge stays on the map after replaying easier difficulties. Endless has its own record and awards no badge.
+
+Nightmare keeps both routes, the seven defenses and the 380 starting credits. Two Aegis join wave 4, six Skyrays cross the ground attack on wave 7, five Menders support wave 10 and ten Skyrays escort the two queens on wave 13. The extra groups are defined by wave number in `nightmare.extra` on the map. Endless repeats the modified last four waves.
 
 The main menu remembers Campaign or Endless independently of difficulty. Campaign awards stars and opens the next map. Endless starts any unlocked map at wave 1 with a fresh board, then repeats the final four waves with increasing pressure. Choosing **Keep going** after a campaign victory continues the same board with all defenses, credits and remaining lives.
 
 After the last campaign wave, each extra wave adds a compounding 9% health increase on top of normal wave growth. Ordinary groups grow to at most twice their original size, and supply drops stay at the campaign finale amount. This limits extra income and long spawn queues. Boss numbers continue to rise. There is no final wave or forced defeat.
 
-Each map keeps separate Endless records for Easy, Normal and Hard. Selecting a difficulty shows its records on the map cards. Both starting options count toward the same best for that map and difficulty. The score counts consecutive waves cleared from wave 1, including campaign waves when continuing. An early call only counts after all aliens from the earlier wave are gone. A dash means no wave has been cleared yet. Restarting an Endless run resets the board and keeps the record.
+Each map keeps separate Endless records for its available difficulties. Selecting a difficulty shows its records on the map cards. Both starting options count toward the same best for that map and difficulty. The score counts consecutive waves cleared from wave 1, including campaign waves when continuing. An early call only counts after all aliens from the earlier wave are gone. A dash means no wave has been cleared yet. Restarting an Endless run resets the board and keeps the record.
 
 Older scores have no difficulty attached. They stay under **Legacy scores** in the Endless menu and still count toward Marathon. Resuming an older checkpoint only updates the record for its difficulty after another wave is cleared.
 
 Map health scales from 1× on wave 1 to the listed factor on wave 7, on top of wave growth and difficulty. Tight turns give towers more chances to fire, so a higher multiplier can still be manageable. Base credits are shown before the Easy bonus.
 
-On Hard, each map scales enemy health and shields in two stages. The `hardHp` multiplier starts at 1× for the first three waves and rises linearly to its full value by the finale. During the final five waves, `hardFinish` adds a second multiplier in five equal steps. For example, Twin Canyons adds 34% on wave 9 and reaches 2.70× on wave 13, on top of its 1.42× `hardHp`. Both multipliers stay at their final values in Endless, where the usual extra 9% per wave still compounds. Easy and Normal skip both multipliers.
+Hard and Nightmare scale enemy health and shields in two stages. The `hardHp` multiplier starts at 1× for the first three waves and rises linearly to its full value by the finale. During the final five waves, `hardFinish` adds a second multiplier in five equal steps. For example, Twin Canyons adds 34% on wave 9 and reaches 2.70× on wave 13, on top of its 1.42× `hardHp`. Both multipliers stay at their final values in Endless, where the usual extra 9% per wave still compounds. Easy and Normal skip both multipliers.
 
 | # | Level | What to watch for | Waves | Credits | Map health |
 |---|---|---|---:|---:|---:|
@@ -152,7 +157,7 @@ The Leviathan replaces one Hive Queen in Ember Narrows (wave 9), Dust Sea (9), T
 - Zoom and move: pinch with two fingers to zoom in (up to about 64 px per tile) and drag with one or two fingers to move the map. A drag only starts after the finger moves 10 px, so taps still build and upgrade (taps act when the finger lifts). Double-tap empty ground or press "Zoom out" to go back to the whole board. A mouse wheel zooms on desktop. While zoomed in, glowing arrows on the edge of the view point at aliens that are off screen. Each new map starts zoomed out.
 - The speed button (fast-forward icon plus 1x, 2x or 3x) cycles between normal, double and triple speed and glows when the game is sped up. Until a player has used it once, it pulses during a wave with a "Tap to speed up" bubble. Pause anytime.
 - Hints and tips sit at the bottom of the board, close with a tap (or their ✕), and hide on their own after 6 seconds. A tip that has been seen once is not shown again. The pause menu has a "Show tips" switch; turning it back on brings the tips back. Build-mode hints (cost, "Need N more credits") still show with tips off.
-- Progress (stars) is kept per browser: Safari, the home-screen app and each device have their own copy, and deleting the home-screen app deletes its copy. "Transfer progress" (in Settings, the gear at the top of the level screen) shows an OVERRUN- code that carries stars, Endless records, skipped levels and learned flags. Loading a code keeps the higher star count for each map, the higher Endless record for each map and difficulty, and the higher legacy score for each map. Locked levels can be tapped to skip ahead.
+- Progress (stars) is kept per browser: Safari, the home-screen app and each device have their own copy, and deleting the home-screen app deletes its copy. "Transfer progress" (in Settings, the gear at the top of the level screen) shows an OVERRUN- code that carries stars, the highest campaign difficulty beaten on each map, Endless records, skipped levels and learned flags. Loading a code keeps the higher star count for each map, the higher Endless record for each map and difficulty, and the higher legacy score for each map. Skipping ahead opens ordinary maps. Nightmare always requires that map’s Hard win.
 - Desktop shortcuts: keys 1 to 9 pick a defense (in dock order), Space launches the next wave, U upgrades, Esc cancels, P pauses.
 
 ## Sound and music
@@ -197,6 +202,9 @@ Use these ranges as review prompts across the campaign. Individual maps can deli
 | Easy | 90–100% | 100% |
 | Normal | 50–70% | 85–95% |
 | Hard | 5–15% | 30–50% |
+| Nightmare | — | 5–15% |
+
+For Nightmare, check the experienced mean against a larger sample and confirm multiple winning build orders. Inspect defeat waves for early bottlenecks. Every victory is flawless by definition.
 
 ## Tower value
 

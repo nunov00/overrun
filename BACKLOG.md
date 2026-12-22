@@ -24,6 +24,8 @@ None.
 
 ## Done
 
+- **Nightmare pilot (b16)** — Twin Canyons now offers a one-life challenge after a Hard campaign win. Previous wins count. Tested the purple completion badge, transfer, checkpoints, retries and separate Endless records at 320 and 390 pixels. The two experienced builds won 2/20 on the standard seeds and 45/400 on seeds 401–600, within the 5–15% target. Control won all 45. Assault fell on wave 7. Four alternative purchase orders also won. Keep the pilot on Twin Canyons while gathering player impressions.
+
 - **Late waves on Hard (b15)** — Tuned health and shields over the last five waves on each map. Kept three lives and the earlier waves unchanged. On the same seeds the experienced pair went from 211/260 wins to 107/260. In 2,600 additional games the pair won 42.3%, ranging from 31.5% to 50% by map. Control won 76.9% and assault 7.7%. The separate Twin Canyons defence won 41/100. Casual won 0/130 on the standard Hard seeds. Check the strategy gap before increasing difficulty further.
 
 - **Rotating shops and Frost pricing (b14)** — Star Spinner appears on six maps and Eclipse on five, with both on two. Retain purchased towers in older saves. In 100 matched wave cases per tier, the Frost final upgrade saved over three times the median damage per credit. A trial at 160 credits left neither experienced build winning on Rust Terrace Hard. At 130, they won 11/20 there. Across all maps the experienced players won 218/260 Hard games before rotation, 218/260 after rotation alone and 211/260 after pricing. Every map retained a winning strategy. The separate Twin Canyons defence still won 10/10 flawlessly. Checked the shops and save compatibility in portrait at 320 and 390 pixels.
