@@ -22,11 +22,13 @@ The 13 maps unlock in order. Each starts with the life allowance for the selecte
 | Easy | 20 | 18+ | 70% | 125% |
 | Normal | 10 | 9+ | 100% | 100% |
 | Hard | 3 | 3 | 106% plus a map adjustment | 100% |
-| Nightmare | 1 | 1 | 118% plus the Hard map adjustment | 100% |
+| Nightmare | 1 | 1 | 93–118% by map plus the Hard map adjustment | 100% |
 
-**Nightmare** is available on Twin Canyons only. A Hard campaign victory on that map unlocks both Nightmare modes. Previous Hard wins count. Beating all 13 campaign waves on one life earns a purple shield badge alongside three stars. The badge stays on the map after replaying easier difficulties. Endless has its own record and awards no badge.
+**Nightmare** unlocks separately on all 13 maps. A Hard campaign victory unlocks both Nightmare modes for that map. Previous Hard wins count. Clearing the campaign on one life earns a purple shield and three stars. The shield stays on the map after replaying easier difficulties. The Campaign menu counts collected shields. A Nightmare win offers the next map only if its Hard requirement is already met. Endless has its own record and awards no badge.
 
-Nightmare keeps both routes, the seven defenses and the 380 starting credits. Two Aegis join wave 4, six Skyrays cross the ground attack on wave 7, five Menders support wave 10 and ten Skyrays escort the two queens on wave 13. The extra groups are defined by wave number in `nightmare.extra` on the map. Endless repeats the modified last four waves.
+Nightmare keeps each map’s routes, shop, starting credits and wave count. Each map adds groups by wave number in `nightmare.extra`. Its optional `nightmare.hp` replaces the 118% base health and shield factor. Some maps use a lower factor than Hard to allow a flawless defense against the extra groups. Endless repeats the modified last four waves.
+
+On Twin Canyons, two Aegis join wave 4, six Skyrays cross the ground attack on wave 7, five Menders support wave 10 and ten Skyrays escort the two queens on wave 13. Hive Gate puts extra shields on the left and flyers on the right. Tidal Lock sends extra Skyrays from both entrances.
 
 The main menu remembers Campaign or Endless independently of difficulty. Campaign awards stars and opens the next map. Endless starts any unlocked map at wave 1 with a fresh board, then repeats the final four waves with increasing pressure. Choosing **Keep going** after a campaign victory continues the same board with all defenses, credits and remaining lives.
 
@@ -112,7 +114,7 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 | Aegis | medium (100) plus a 120 shield | slow | The blue shield bubble soaks up every hit before health. One arc coil zap pops the whole shield | 12 | 2 |
 | Shade | low (75) | fast | Cloaked: defenses can't aim at it unless a beacon is in range. Frost auras and mortar blasts still hit it, like a phased wraith | 8 | 1 |
 
-New aliens come in gradually: menders from Twin Canyons, aegis from Ember Narrows, shades from Dust Sea (where the beacon arrives). Rust Flats and Crater Spiral have none of them.
+On Easy, Normal and Hard, Menders arrive in Twin Canyons, Aegis in Ember Narrows and Shades in Dust Sea alongside the Beacon. Nightmare can bring these threats forward where the shop has the right counters.
 
 Frostfang is a ground mini-boss with swept-back ice crystals and oversized claws. He appears once on Hive Gate (wave 7), Shattered Basin (10), Tidal Lock (7), Ashen Pass (8) and Shale Crossing (11). The wave button warns players even with tips off. Laser and Rail bypass his ice. After the crystals shatter, even a Mender cannot restore the armor. Frost can still slow his sprint. Cover the last bend with fast towers. In Endless, the repeated Shale Crossing wave keeps a single Frostfang.
 

@@ -197,8 +197,9 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #ov #playNightmare{margin-top:8px;text-shadow:none}
 #ov #endless+#ovgo{margin-top:8px}
 @media(max-width:360px){#ov .lv{gap:6px;padding:8px}#ov .lv b{width:1em}#ov .diff button[data-diff]+button{margin-left:4px}}
-#ov .lv.nightmare:disabled{opacity:1;border-color:#624785;box-shadow:none}
+#ov .lv.nightmare:disabled{opacity:1;background:var(--panel2);border-color:#503b6d;box-shadow:none;color:var(--dim)}
 #ov .lv.nightmare b,#ov .lv.nightmare .lk{color:#dbb8ff}
+#ov .lv.nightmare:disabled b{color:var(--dim);text-shadow:none}
 #ov .nightBadge,#ov .lv i .nightBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;border:1px solid #c286ff;
   color:#e7ccff;background:#361757;box-shadow:0 0 10px #b562ff44;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none}
 #ov .nightBadge svg{width:1em;height:1.2em;flex:none}
@@ -269,10 +270,20 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
    Without a path index, groups on multi-path levels alternate aliens between the paths.
    Tools append new levels between the markers below. */
 /* LEVELS:BEGIN */
+// Nightmare adds groups by wave number. Its optional hp replaces the base difficulty factor.
 const LEVELS = [
   {
     id: 'rust-flats', name: 'Rust Flats', blurb: 'One long winding road. Learn the ropes.',
     cols: 9, rows: 14, cash: 300, hp: 1.25, hardHp: 1.3, hardFinish: 3.1,
+    nightmare: {
+      hp: 1.07, blurb: 'Break the shields before the queens reach the bends.',
+      extra: {
+        4: [['aegis', 2, 3, 1]],
+        7: [['skyray', 3, 2, 1]],
+        10: [['aegis', 4, 1.8, 2]],
+        12: [['aegis', 6, 4, 0]]
+      }
+    },
     theme: { crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39'] },
     paths: [[[1.5, -0.8], [1.5, 2.5], [7.5, 2.5], [7.5, 5.5], [1.5, 5.5], [1.5, 8.5], [7.5, 8.5], [7.5, 11.5], [4.5, 11.5], [4.5, 13.3]]],
     waves: [
@@ -293,6 +304,15 @@ const LEVELS = [
   {
     id: 'crater-spiral', name: 'Crater Spiral', blurb: 'The road coils into a crater. Towers in the middle cover several rings.',
     cols: 9, rows: 12, cash: 320, hp: 1.9, hardHp: 1.38, hardFinish: 3.05,
+    nightmare: {
+      hp: 1.04, blurb: 'Healers circle the rim. Catch the shields on the inner rings.',
+      extra: {
+        5: [['mender', 3, 2, 2]],
+        7: [['aegis', 4, 2, 1]],
+        10: [['splitter', 7, 1.2, 6]],
+        12: [['aegis', 6, 2, 18]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'star'],
     theme: { crystal: '#c69bff', ground: ['#1f1428', '#2e1a2a'], road: ['#7c5a6a', '#94707f', '#6a4656'] },
     paths: [[[-0.8, 0.5], [7.5, 0.5], [7.5, 10.5], [1.5, 10.5], [1.5, 2.5], [5.5, 2.5], [5.5, 8.5], [3.5, 8.5], [3.5, 4.9]]],
@@ -314,7 +334,6 @@ const LEVELS = [
   {
     id: 'twin-canyons', name: 'Twin Canyons', blurb: 'Two rifts, two roads that meet halfway. Guard the junction.',
     cols: 9, rows: 12, cash: 380, hp: 1.38, hardHp: 1.42, hardFinish: 2.7,
-    // Extra groups by wave number. Only maps with a Nightmare lineup offer this difficulty.
     nightmare: {
       blurb: 'Break the shields. Watch the skies when the queens arrive.',
       extra: {
@@ -349,6 +368,17 @@ const LEVELS = [
   {
     id: 'ember-narrows', name: 'Ember Narrows', blurb: 'A short road through hot rock. Aliens reach the dome fast.',
     cols: 9, rows: 12, cash: 420, hp: 1.52, hardHp: 1.14, hardFinish: 2.9,
+    nightmare: {
+      hp: 1.005, blurb: 'Watch for Frostfang on wave 8 and brutes on wave 12.',
+      extra: {
+        5: [['aegis', 3, 2, 0]],
+        7: [['mender', 4, 1.8, 1]],
+        8: [['frostfang', 1, 1, 1]],
+        11: [['aegis', 6, 2, 2]],
+        12: [['brute', 10, 1.5, 2]],
+        14: [['aegis', 5, 2, 8]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser'],
     theme: { crystal: '#ff9a4c', ground: ['#2e0f0c', '#40160e'], road: ['#9a4f2e', '#bf6a3c', '#7a3a20'] },
     paths: [[[4.5, -0.8], [4.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 8.5], [4.5, 8.5], [4.5, 11.4]]],
@@ -372,6 +402,15 @@ const LEVELS = [
   {
     id: 'hive-gate', name: 'Hive Gate', blurb: 'Aliens pour in from both sides at once. The final stand.',
     cols: 9, rows: 12, cash: 480, hp: 1.24, hardHp: 1.07, hardFinish: 3.5,
+    nightmare: {
+      hp: 0.93, blurb: 'Break shields on the left. Watch the skies on the right.',
+      extra: {
+        5: [['aegis', 3, 3, 3, 0]],
+        9: [['skyray', 5, 1.8, 3, 1]],
+        12: [['aegis', 5, 2, 4, 0]],
+        15: [['skyray', 8, 2, 5, 1]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star'],
     theme: { crystal: '#b6ff3b', ground: ['#1c0f26', '#2a1236'], road: ['#7d5a8a', '#9a74a8', '#634370'] },
     paths: [
@@ -399,6 +438,15 @@ const LEVELS = [
   {
     id: 'dust-sea', name: 'Dust Sea', blurb: 'A huge plain and one very long road. Pinch to zoom, drag to look around.',
     cols: 13, rows: 18, cash: 380, hp: 1.48, hardHp: 1.17, hardFinish: 3.55,
+    nightmare: {
+      hp: 1.1, blurb: 'Use Beacons to spot Shades among the queens.',
+      extra: {
+        5: [['aegis', 3, 2, 2]],
+        8: [['shade', 6, 1.2, 5]],
+        11: [['aegis', 6, 1.5, 4]],
+        14: [['shade', 6, 1, 7]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'eclipse'],
     theme: { crystal: '#5fe1ff', ground: ['#10182a', '#1a2236'], road: ['#5a6a8a', '#7484a6', '#46546e'] },
     paths: [[[1.5, -0.8], [1.5, 3.5], [11.5, 3.5], [11.5, 7.5], [3.5, 7.5], [3.5, 11.5], [9.5, 11.5], [9.5, 15.5], [6.5, 15.5], [6.5, 17.4]]],
@@ -422,6 +470,15 @@ const LEVELS = [
   {
     id: 'shattered-basin', name: 'Shattered Basin', blurb: 'A wide basin with two long roads that meet at the end. Zoom in to build, zoom out to watch.',
     cols: 14, rows: 18, cash: 440, hp: 1.4, hardHp: 1.14, hardFinish: 1.8,
+    nightmare: {
+      hp: 1.13, blurb: 'While the queen takes one road, guard the other.',
+      extra: {
+        6: [['aegis', 4, 2, 0]],
+        9: [['brute', 5, 2, 1, 1]],
+        12: [['skyray', 5, 1.5, 6, 0]],
+        15: [['aegis', 6, 2, 2]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon'],
     theme: { crystal: '#ff7ad9', ground: ['#200f22', '#2c1430'], road: ['#8a5a86', '#a674a2', '#6e4670'] },
     paths: [
@@ -449,6 +506,15 @@ const LEVELS = [
   {
     id: 'glass-run', name: 'Glass Run', blurb: 'Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-11',
     cols: 9, rows: 12, cash: 340, hp: 1.94, hardHp: 1.2, hardFinish: 2.4,
+    nightmare: {
+      hp: 1.105, blurb: 'Break shields early. Healers join the queens.',
+      extra: {
+        4: [['aegis', 2, 3, 1]],
+        7: [['mender', 3, 2, 3]],
+        10: [['aegis', 5, 2, 1]],
+        12: [['mender', 5, 3, 4]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star'],
     theme: {ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f']},
     paths: [[[6.5, -0.8], [6.5, 2.5], [1.5, 2.5], [1.5, 6.5], [5.5, 6.5], [5.5, 8.5], [1.5, 8.5], [1.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -470,6 +536,17 @@ const LEVELS = [
   {
     id: 'tidal-lock', name: 'Tidal Lock', blurb: 'Twin hooks curl towards the dome. Guard both bends and leave room for air cover.',
     cols: 11, rows: 15, cash: 570, hp: 1.34, hardHp: 1.15, hardFinish: 1.9,
+    nightmare: {
+      hp: 1.03, blurb: 'Skyrays strike from below, then above.',
+      extra: {
+        6: [['aegis', 4, 2, 2]],
+        8: [['skyray', 12, 0.6, 3, 1]],
+        9: [['mender', 4, 2, 3, 0]],
+        11: [['shade', 6, 1.3, 4]],
+        12: [['skyray', 6, 1.1, 14, 1]],
+        14: [['skyray', 8, 0.8, 1, 0]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: { crystal: '#45edff', ground: ['#082335', '#201641'], road: ['#28758a', '#4dabc2', '#214668'] },
     paths: [
@@ -496,6 +573,15 @@ const LEVELS = [
   {
     id: 'ochre-drift', name: 'Ochre Drift', blurb: 'Two roads curl in from opposite edges to a dome in the middle. A bit of everything. Keep a balanced defense.', daily: '2026-12-12',
     cols: 11, rows: 15, cash: 475, hp: 1.53, hardHp: 1.1, hardFinish: 2.3,
+    nightmare: {
+      hp: 1.12, blurb: 'Stop the swarm behind the second queen.',
+      extra: {
+        6: [['aegis', 2, 3, 6, 0]],
+        8: [['mender', 4, 2, 7]],
+        12: [['splitter', 3, 2, 7, 0]],
+        14: [['skitter', 22, 0.5, 8, 1]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[7.5, -0.8], [7.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 7.5], [5.5, 7.5]], [[3.5, 15.8], [3.5, 12.5], [9.5, 12.5], [9.5, 9.5], [3.5, 9.5], [3.5, 7.5], [5.5, 7.5]]],
@@ -519,6 +605,15 @@ const LEVELS = [
   {
     id: 'ashen-pass', name: 'Ashen Pass', blurb: 'A bit of everything. Keep a balanced defense.', daily: '2026-12-13',
     cols: 9, rows: 12, cash: 340, hp: 1.97, hardHp: 1.2, hardFinish: 3.9,
+    nightmare: {
+      hp: 1.13, blurb: 'Watch for healers with Frostfang and Shades with the queen.',
+      extra: {
+        5: [['skitter', 8, 0.65, 4]],
+        8: [['mender', 3, 2, 3]],
+        10: [['drone', 8, 1, 7]],
+        12: [['shade', 6, 1, 7]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
     theme: {crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39']},
     paths: [[[1.5, -0.8], [1.5, 1.5], [7.5, 1.5], [7.5, 3.5], [2.5, 3.5], [2.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -540,6 +635,15 @@ const LEVELS = [
   {
     id: 'rust-terrace', name: 'Rust Terrace', blurb: 'Two roads curl in from opposite edges to a dome in the middle. Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-14',
     cols: 11, rows: 15, cash: 495, hp: 1.54, hardHp: 1.1, hardFinish: 2.75,
+    nightmare: {
+      hp: 1.04, blurb: 'Guard both roads. Skyrays escort the two queens.',
+      extra: {
+        6: [['aegis', 3, 2, 4, 0]],
+        7: [['splitter', 3, 2, 7, 0]],
+        12: [['wraith', 7, 1.5, 9, 0]],
+        14: [['skyray', 6, 1.6, 6]]
+      }
+    },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[8.5, -0.8], [8.5, 1.5], [4.5, 1.5], [4.5, 3.5], [8.5, 3.5], [8.5, 5.5], [3.5, 5.5], [3.5, 7.5], [5.5, 7.5]], [[2.5, 15.8], [2.5, 13.5], [6.5, 13.5], [6.5, 11.5], [2.5, 11.5], [2.5, 9.5], [7.5, 9.5], [7.5, 7.5], [5.5, 7.5]]],
@@ -563,6 +667,15 @@ const LEVELS = [
   {
     id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Guard the road and sky together.', daily: '2026-12-15',
     cols: 9, rows: 12, cash: 360, hp: 1.6, hardHp: 1.02, hardFinish: 1.52,
+    nightmare: {
+      hp: 1.14, blurb: 'Skyrays follow the Leviathan. Watch the ground too.',
+      extra: {
+        7: [['skyray', 6, 1.4, 6]],
+        9: [['aegis', 3, 2, 6]],
+        10: [['mender', 4, 2, 4]],
+        12: [['skyray', 8, 1.5, 9]]
+      }
+    },
     towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star'],
     theme: {crystal: '#5fe1ff', ground: ['#14202a', '#1a2c36'], road: ['#5f7c8a', '#7896a4', '#4a6370']},
     paths: [[[3.5, -0.8], [3.5, 2.5], [7.5, 2.5], [7.5, 4.5], [3.5, 4.5], [3.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
@@ -746,7 +859,7 @@ const DIFFS = {
   easy: { name: 'Easy', lives: 20, hp: .7, cash: 1.25, rank: 1, note: 'Weaker aliens and extra credits.' },
   normal: { name: 'Normal', lives: 10, hp: 1, cash: 1, rank: 2, note: 'Keep at least 9 for three stars.' },
   hard: { name: 'Hard', lives: 3, hp: 1.06, cash: 1, rank: 3, note: 'Stronger late waves. Every life counts.' },
-  nightmare: { name: 'Nightmare', lives: 1, hp: 1.18, cash: 1, rank: 4, note: 'Extra enemies. No escapes.' }
+  nightmare: { name: 'Nightmare', lives: 1, hp: 1.18, cash: 1, rank: 4, note: 'Beat a map on Hard in Campaign to unlock it here.' }
 };
 const waveText = n => n + (n === 1 ? ' wave' : ' waves');
 const lifeText = n => n + (n === 1 ? ' life' : ' lives');
@@ -761,7 +874,8 @@ function hpScale(w) {
   const hard = (S.diff === 'hard' || S.diff === 'nightmare') ? (1 + ((LV.hardHp ?? 1) - 1) * late) * (1 + ((LV.hardFinish ?? 1) - 1) * finish) : 1;
   // After the finale, health compounds even when every buildable tile is occupied.
   const extra = Math.max(0, w - LV.waves.length);
-  return hard * 1.09 ** extra * (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (LV.hp - 1) * ramp) * diffOf().hp;
+  const hp = S.diff === 'nightmare' ? (LV.nightmare.hp ?? DIFFS.nightmare.hp) : diffOf().hp;
+  return hard * 1.09 ** extra * (1 + .08 * (w - 1) + .005 * (w - 1) ** 2) * (1 + (LV.hp - 1) * ramp) * hp;
 }
 const TIP_ORDER = ['leviathan', 'frostfang', 'shade', 'aegis', 'mender', 'skyray', 'queen', 'wraith', 'brute', 'splitter', 'skitter', 'drone'];
 const TIPS = {
@@ -2613,7 +2727,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b16', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b17', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
@@ -2848,10 +2962,17 @@ function setMode(endless) {
 const infinityIcon = '<svg class="infinity" viewBox="0 0 28 18" aria-hidden="true"><path d="M14 9C10 3 8 2 6 3C0 4 0 14 6 15C12 16 16 2 22 3C28 4 28 14 22 15C20 16 18 15 14 9Z" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
 $('wvbox').insertAdjacentHTML('beforeend', infinityIcon);
 function modePicker() {
+  let note = 'Clear all waves to earn stars and unlock maps.';
+  if (menuEndless) note = 'Start at wave 1. Beat your best on each difficulty.';
+  else if (DIFF === 'nightmare') {
+    const { diff } = loadProg();
+    const badges = LEVELS.filter(L => diff?.[L.id] === DIFFS.nightmare.rank).length;
+    note = `Purple shields earned · ${badges} of ${LEVELS.length}`;
+  }
   return `<div class="diff mode" role="group" aria-label="Game mode">
     <button data-mode="campaign" class="${menuEndless ? '' : 'on'}" aria-pressed="${!menuEndless}">Campaign</button>
     <button data-mode="endless" class="${menuEndless ? 'on' : ''}" aria-pressed="${menuEndless}">${infinityIcon} Endless</button>
-  </div><div class="diffnote">${menuEndless ? 'Start at wave 1. Beat your best on each difficulty.' : 'Clear all waves to earn stars and unlock maps.'}</div>`;
+  </div><div class="diffnote">${note}</div>`;
 }
 function diffPicker() {
   return '<div class="diff" role="group" aria-label="Difficulty">' + Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" class="${k === DIFF ? 'on' : ''}" aria-pressed="${k === DIFF}">${d.name}</button>`).join('') + `</div><div class="diffnote">${lifeText(DIFFS[DIFF].lives)} · ${menuEndless && DIFF === 'normal' ? 'Hold out as long as you can.' : DIFFS[DIFF].note}</div>`;
@@ -2878,7 +2999,7 @@ function levelList() {
   return (menuEndless && !night ? legacyScores(p) : '') + '<div class="lvls">' + LEVELS.map((L, i) => {
     if (night && !L.nightmare) return '';
     if (night && !nightmareOpen(L, p)) {
-      return `<button class="lv nightmare" data-lv="${i}" disabled><b>${i+1}</b><span>${L.name}<em>Beat this map on Hard in Campaign to unlock.</em></span><i class="lk">Locked</i></button>`;
+      return `<button class="lv nightmare" data-lv="${i}" disabled><b>${i+1}</b><span>${L.name}<em>${L.nightmare.blurb}</em></span><i class="lk">Locked</i></button>`;
     }
     const st = p.stars[L.id] || 0, open = night || unlocked(i), r = (p.diff || {})[L.id] || 0;
     const eb = endlessBest(L.id, DIFF, p);
@@ -2933,7 +3054,8 @@ function retryTip() {
 function showOverlay(kind) {
   const box = $('ovbox'); ovKind = kind;
   const runsBtn = loadRuns().length ? '<button id="runs" class="alt">Your runs</button>' : '';
-  const night = S.diff === 'nightmare', hasNext = !night && LEVEL + 1 < LEVELS.length;
+  const night = S.diff === 'nightmare';
+  const hasNext = LEVEL + 1 < LEVELS.length && (!night || nightmareOpen(LEVELS[LEVEL + 1]));
   if (kind === 'start') {
     const fresh = !Object.keys(loadProg().stars).length, sv = loadSave();
     const resumeBtn = sv ? `<button id="resume">Resume ${LEVELS.find(L => L.id === sv.id).name} · ${lifeText(sv.lives)} · ${sv.endless ? (DIFFS[sv.diff]?.name || '') + ' Endless ' : sv.diff === 'nightmare' ? 'Nightmare ' : ''}wave ${sv.wave + 1}</button>` : '';
