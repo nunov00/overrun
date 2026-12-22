@@ -113,6 +113,9 @@ button:disabled{opacity:.45;cursor:default}
 #ov .box{position:relative;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
 #ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:#27d8ff99;box-shadow:none;color:var(--cyan)}
 #ov #gear svg{width:24px;height:24px}
+#shareAction [role=status]:not(:empty){margin-top:6px;color:var(--dim);font-size:14px}
+#shareAction textarea{display:block;width:100%;margin-top:6px;padding:6px;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel2);color:var(--cyan);font:16px/1.35 system-ui,sans-serif;resize:none;-webkit-user-select:text;user-select:text}
 #ov .achs{display:grid;gap:6px;text-align:left}
 #ov .ach{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.6}
 #ov .ach.on{opacity:1;border-color:#ffd23a88}
@@ -3450,11 +3453,60 @@ installHelper(install, {
   offlineVerified: 'serviceWorker' in navigator && window.top === window &&
     (location.protocol === 'https:' || location.hostname === 'localhost')
 });
+
+function shareAction() {
+  // Always share the public game, even from a saved copy or a URL with parameters.
+  const url = 'https://nunov00.github.io/overrun/';
+  const row = el('div'), button = el('button', 'Share Overrun'), status = el('div');
+  row.id = 'shareAction';
+  button.id = 'shareOverrun';
+  button.type = 'button';
+  button.className = 'alt';
+  status.setAttribute('role', 'status');
+  row.append(button, status);
+  button.onclick = async event => {
+    if (!event.isTrusted || button.disabled) return;
+    button.disabled = true;
+    status.replaceChildren();
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Overrun', url });
+          return;
+        } catch (error) {
+          if (error?.name === 'AbortError' || !row.isConnected) return;
+        }
+      }
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied. Paste it into a message.';
+    } catch {
+      if (!row.isConnected) return;
+      const link = el('textarea');
+      link.readOnly = true;
+      link.rows = 2;
+      link.value = url;
+      link.setAttribute('aria-label', 'Overrun link');
+      link.onclick = () => link.select();
+      status.append('Copy this link to share Overrun.', link);
+      link.select();
+    } finally {
+      button.disabled = false;
+    }
+  };
+  return row;
+}
+
 function placeInSettings() {
   const transfer = box.querySelector('#xfer');
-  if (transfer && !install.isConnected) transfer.before(install);
+  if (!transfer) return;
+  if (!install.isConnected) transfer.before(install);
+  const share = box.querySelector('#shareAction');
+  if (!install.hidden) share?.remove();
+  else if (!share) transfer.before(shareAction());
 }
-new MutationObserver(placeInSettings).observe(box, { childList: true });
+const settings = new MutationObserver(placeInSettings);
+settings.observe(box, { childList: true });
+settings.observe(install, { attributeFilter: ['hidden'] });
 placeInSettings();
 </script>
 </body>
