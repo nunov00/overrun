@@ -107,11 +107,12 @@
     let furthest = 0, finalBoss = null;
     try {
       if (bot.fixed) while (playTwin(state)) {}
-      D.launch(); let t = 0, next = 0, w = 1;
-      while (!S.over && t < 4000 && (!limit || S.cleared < limit)) {
+      // Guard stalled waves without cutting off a long but progressing Endless run.
+      D.launch(); let t = 0, next = 0, w = 1, waveStart = 0;
+      while (!S.over && t - waveStart < 4000 && (!limit || S.cleared < limit)) {
         if (t >= next) { while (act(bot, rnd, state)) {} next = t + bot.every; }
         D.step(.02); t += .02;
-        if (S.wave !== w) { waveLives.push(S.lives); w = S.wave; }
+        if (S.wave !== w) { waveLives.push(S.lives); w = S.wave; waveStart = t; }
         if (!limit) for (const e of S.foes) {
           const progress = e.d / (e.fly ? D.SKY : D.ROUTES)[e.pi].total;
           furthest = Math.max(furthest, progress);
@@ -119,7 +120,7 @@
         }
       }
     } finally { Math.random = mr; }
-    if (!S.over && !(limit && S.cleared >= limit)) throw Error('Simulation timed out');
+    if (!S.over && !(limit && S.cleared >= limit)) throw Error('Simulation timed out on ' + D.LEVELS[level].name + ' wave ' + S.wave);
     const result = { level: D.LEVELS[level].name, bot: botName, seed, cash: S.cash };
     if (limit) return { ...result, cleared: S.cleared, survived: !S.over };
     return { ...result, won: S.won, wave: S.wave, waves: D.WAVES.length, lives: S.lives, flawless: S.won && S.lives === S.maxLives,
