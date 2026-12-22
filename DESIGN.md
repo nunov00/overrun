@@ -11,7 +11,7 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 3. Defenses fire automatically. Every alien destroyed pays a bounty.
 4. Any alien that reaches the dome costs lives. Hit zero and the colony falls.
 5. Spend bounties on more defenses or upgrades. Call the next wave early for bonus credits.
-6. Clear all 12 waves to win.
+6. Clear the final wave to win.
 
 ## Levels
 
@@ -53,6 +53,10 @@ On Hard, each map also has its own `hardHp` multiplier. It starts at 1× for the
 
 Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN */` and `/* LEVELS:END */`, so new levels can be appended without touching other code.
 
+### Future progression
+
+From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Level 15 is the first opportunity once map work resumes. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
+
 ## The first map: Rust Flats
 
 A 9 by 14 tile board in portrait. The road enters at the top left, zig-zags across the board four times, and ends at the dome at the bottom. The long switchbacks leave two-tile strips between lanes, so a well placed defense can cover two lanes at once. Every tile that is not road can hold one defense.
@@ -64,7 +68,7 @@ Each defense has three levels. Upgrades raise damage and range. Selling refunds 
 | Defense | Cost (L1 / up to L2 / up to L3) | Role | Special |
 |---|---|---|---|
 | Pulse turret | 50 / 45 / 85 | Cheap all-rounder | Fast single shots |
-| Frost spire | 70 / 60 / 100 | Support | Pulses a chill that hits and slows everything around it (35% / 45% / 55%) |
+| Frost spire | 70 / 60 / 130 | Support | Pulses a chill that hits and slows everything around it (35% / 45% / 55%) |
 | Arc coil | 120 / 100 / 150 | Crowd control | Lightning that jumps between 3 / 4 / 6 aliens, weaker on each hop |
 | Nova mortar | 130 / 110 / 170 | Area damage | Slow arcing shells that blast groups; fast aliens can dodge them |
 | Rail lance | 150 / 120 / 190 | Heavy hitter | Very long range, huge hits that ignore armor |
@@ -73,7 +77,14 @@ Each defense has three levels. Upgrades raise damage and range. Selling refunds 
 | Star Spinner | 110 / 95 / 160 | Ground and air | Homing stars with rainbow trails. Five pink blades spin over a rainbow track that brightens at level 2. At level 3, Double Rainbow fires at up to two distinct enemies. Supernova adds a burst every fourth shot that deals half a shot of damage to each visible enemy in range, including the primary target. |
 | Beacon | 100 / 90 / 140 | Support | No attack. Defenses in its range deal +25% / +35% / +50% damage (boosts don't stack: a defense takes the strongest beacon near it) and cloaked Shades in its range become visible |
 
-The default roster for Rust Flats and Crater Spiral includes Pulse, Frost, Arc, Mortar, Rail, Star Spinner and Eclipse. Each other map lists its available defenses in `towers`. Star Spinner and Eclipse are always available. Laser arrives in Twin Canyons and Beacon in Dust Sea. The level list shows which defenses a map adds or leaves out.
+Rust Flats opens with Pulse, Frost, Arc, Mortar and Rail. Star Spinner first appears in Crater Spiral. Twin Canyons introduces Eclipse and Laser. Beacon first appears in Dust Sea. Keep the existing towers in older saved games when the shop changes. Each map can select a different combination.
+
+| Special towers offered | Campaign levels |
+|---|---|
+| Star Spinner only | 2, 5, 8, 13 |
+| Eclipse only | 3, 6, 10 |
+| Both | 9, 11 |
+| Neither | 1, 4, 7, 12 |
 
 Pulse, Arc, Rail, Laser, Star Spinner and Eclipse can hit flyers. Look for ✈ on the dock card or “Flyers: Yes” in the stats. Frost and Mortar only hit ground targets.
 
@@ -150,7 +161,7 @@ All audio is synthesised in the browser, with no sound files. There are original
 
 ## Layout on phones
 
-The board takes the full width of the phone. The defense info panel and the hint line float over the board instead of pushing it smaller, and the dock is just the wave button and the seven to nine available defenses. The pause button opens a menu with resume, restart, all levels and sound.
+The board takes the full width of the phone. The defense info panel and the hint line float over the board instead of pushing it smaller, and the dock is just the wave button and the five to nine available defenses. The pause button opens a menu with resume, restart, all levels and sound.
 
 ## Look and feel
 
@@ -168,7 +179,7 @@ Every attempt is saved in the player's browser: when it started, whether it was 
 
 ## Counter tips
 
-Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, aim: strong for menders, arc coils for aegis shields and beacons for shades. If a player has six or more defenses and has never upgraded, the tip points out that an upgrade roughly doubles a defense's power for less than a new one.
+Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, aim: strong for menders, arc coils for aegis shields and beacons for shades. If a player has six or more defenses and has never upgraded, the tip explains the green arrow and the level-three choice.
 
 ## Balance testing
 

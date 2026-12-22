@@ -277,6 +277,7 @@ const LEVELS = [
   {
     id: 'crater-spiral', name: 'Crater Spiral', blurb: 'The road coils into a crater. Towers in the middle cover several rings.',
     cols: 9, rows: 12, cash: 320, hp: 1.9, hardHp: 1.38,
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'star'],
     theme: { crystal: '#c69bff', ground: ['#1f1428', '#2e1a2a'], road: ['#7c5a6a', '#94707f', '#6a4656'] },
     paths: [[[-0.8, 0.5], [7.5, 0.5], [7.5, 10.5], [1.5, 10.5], [1.5, 2.5], [5.5, 2.5], [5.5, 8.5], [3.5, 8.5], [3.5, 4.9]]],
     waves: [
@@ -297,7 +298,7 @@ const LEVELS = [
   {
     id: 'twin-canyons', name: 'Twin Canyons', blurb: 'Two rifts, two roads that meet halfway. Guard the junction.',
     cols: 9, rows: 12, cash: 380, hp: 1.38, hardHp: 1.42,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'eclipse'],
     theme: { crystal: '#ffd166', ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f'] },
     paths: [
       [[1.5, -0.8], [1.5, 3.5], [4.5, 3.5], [4.5, 5.5], [1.5, 5.5], [1.5, 8.5], [7.5, 8.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]],
@@ -322,7 +323,7 @@ const LEVELS = [
   {
     id: 'ember-narrows', name: 'Ember Narrows', blurb: 'A short road through hot rock. Aliens reach the dome fast.',
     cols: 9, rows: 12, cash: 420, hp: 1.52, hardHp: 1.14,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser'],
     theme: { crystal: '#ff9a4c', ground: ['#2e0f0c', '#40160e'], road: ['#9a4f2e', '#bf6a3c', '#7a3a20'] },
     paths: [[[4.5, -0.8], [4.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 8.5], [4.5, 8.5], [4.5, 11.4]]],
     waves: [
@@ -345,7 +346,7 @@ const LEVELS = [
   {
     id: 'hive-gate', name: 'Hive Gate', blurb: 'Aliens pour in from both sides at once. The final stand.',
     cols: 9, rows: 12, cash: 480, hp: 1.24, hardHp: 1.07,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'star'],
     theme: { crystal: '#b6ff3b', ground: ['#1c0f26', '#2a1236'], road: ['#7d5a8a', '#9a74a8', '#634370'] },
     paths: [
       [[-0.8, 1.5], [3.5, 1.5], [3.5, 4.5], [1.5, 4.5], [1.5, 8.5], [4.5, 8.5], [4.5, 11.4]],
@@ -372,7 +373,7 @@ const LEVELS = [
   {
     id: 'dust-sea', name: 'Dust Sea', blurb: 'A huge plain and one very long road. Pinch to zoom, drag to look around.',
     cols: 13, rows: 18, cash: 380, hp: 1.48, hardHp: 1.17,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'eclipse'],
     theme: { crystal: '#5fe1ff', ground: ['#10182a', '#1a2236'], road: ['#5a6a8a', '#7484a6', '#46546e'] },
     paths: [[[1.5, -0.8], [1.5, 3.5], [11.5, 3.5], [11.5, 7.5], [3.5, 7.5], [3.5, 11.5], [9.5, 11.5], [9.5, 15.5], [6.5, 15.5], [6.5, 17.4]]],
     waves: [
@@ -395,7 +396,7 @@ const LEVELS = [
   {
     id: 'shattered-basin', name: 'Shattered Basin', blurb: 'A wide basin with two long roads that meet at the end. Zoom in to build, zoom out to watch.',
     cols: 14, rows: 18, cash: 440, hp: 1.4, hardHp: 1.14,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon'],
     theme: { crystal: '#ff7ad9', ground: ['#200f22', '#2c1430'], road: ['#8a5a86', '#a674a2', '#6e4670'] },
     paths: [
       [[2.5, -0.8], [2.5, 5.5], [5.5, 5.5], [5.5, 9.5], [2.5, 9.5], [2.5, 13.5], [7.5, 13.5], [7.5, 17.4]],
@@ -422,7 +423,7 @@ const LEVELS = [
   {
     id: 'glass-run', name: 'Glass Run', blurb: 'Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-11',
     cols: 9, rows: 12, cash: 340, hp: 1.94, hardHp: 1.2,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'star'],
     theme: {ground: ['#2a1a10', '#3a2414'], road: ['#9a6a3e', '#b4824f', '#80562f']},
     paths: [[[6.5, -0.8], [6.5, 2.5], [1.5, 2.5], [1.5, 6.5], [5.5, 6.5], [5.5, 8.5], [1.5, 8.5], [1.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
@@ -469,7 +470,7 @@ const LEVELS = [
   {
     id: 'ochre-drift', name: 'Ochre Drift', blurb: 'Two roads curl in from opposite edges to a dome in the middle. A bit of everything. Keep a balanced defense.', daily: '2026-12-12',
     cols: 11, rows: 15, cash: 475, hp: 1.53, hardHp: 1.1,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'beacon', 'eclipse'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[7.5, -0.8], [7.5, 2.5], [1.5, 2.5], [1.5, 5.5], [7.5, 5.5], [7.5, 7.5], [5.5, 7.5]], [[3.5, 15.8], [3.5, 12.5], [9.5, 12.5], [9.5, 9.5], [3.5, 9.5], [3.5, 7.5], [5.5, 7.5]]],
     waves: [
@@ -513,7 +514,7 @@ const LEVELS = [
   {
     id: 'rust-terrace', name: 'Rust Terrace', blurb: 'Two roads curl in from opposite edges to a dome in the middle. Swarms of skitters and splitters. Arc coils and mortars shine here.', daily: '2026-12-14',
     cols: 11, rows: 15, cash: 495, hp: 1.54, hardHp: 1.1,
-    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
+    towers: ['pulse', 'frost', 'arc', 'mortar', 'laser', 'beacon'],
     theme: {crystal: '#ff7ad9', ground: ['#26101a', '#361624'], road: ['#9a4f6a', '#b46a84', '#7a3a52']},
     paths: [[[8.5, -0.8], [8.5, 1.5], [4.5, 1.5], [4.5, 3.5], [8.5, 3.5], [8.5, 5.5], [3.5, 5.5], [3.5, 7.5], [5.5, 7.5]], [[2.5, 15.8], [2.5, 13.5], [6.5, 13.5], [6.5, 11.5], [2.5, 11.5], [2.5, 9.5], [7.5, 9.5], [7.5, 7.5], [5.5, 7.5]]],
     waves: [
@@ -536,7 +537,7 @@ const LEVELS = [
   {
     id: 'shale-crossing', name: 'Shale Crossing', blurb: 'The hive stirs. Guard the road and sky together.', daily: '2026-12-15',
     cols: 9, rows: 12, cash: 360, hp: 1.6, hardHp: 1.02,
-    towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star', 'eclipse'],
+    towers: ['pulse', 'arc', 'mortar', 'laser', 'beacon', 'star'],
     theme: {crystal: '#5fe1ff', ground: ['#14202a', '#1a2c36'], road: ['#5f7c8a', '#7896a4', '#4a6370']},
     paths: [[[3.5, -0.8], [3.5, 2.5], [7.5, 2.5], [7.5, 4.5], [3.5, 4.5], [3.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
@@ -655,7 +656,7 @@ const TOWERS = {
   eclipse: { name: 'Eclipse', short: 'Eclipse', desc: 'Spinning throwing stars. Choose rapid fire or returning blades at level 3.', color: '#42daff', cost: [105, 90, 150], dmg: [18, 27, 40], range: [2.55, 2.85, 3.2], rate: [.44, .38, .32], kind: 'eclipse', air: true },
   star:   { name: 'Star Spinner', short: 'Star', desc: 'Fires homing stars with rainbow trails.', color: '#ff49c6', cost: [110, 95, 160], dmg: [30, 49, 68], range: [2.45, 2.75, 3.05], rate: [.8, .72, .64], kind: 'star', air: true },
   pulse:  { name: 'Pulse turret', short: 'Pulse', desc: 'Fast single shots. Cheap and reliable.', color: '#5fe1ff', cost: [50, 45, 85], dmg: [10, 17, 28], range: [2.3, 2.5, 2.8], rate: [.42, .36, .3], kind: 'bullet', air: true },
-  frost:  { name: 'Frost spire', short: 'Frost', desc: 'Pulses a chill that hits and slows everything nearby.', color: '#9fd0ff', cost: [70, 60, 100], dmg: [4, 7, 11], range: [1.7, 1.9, 2.1], rate: [.6, .55, .5], slow: [.35, .45, .55], kind: 'aura', air: false },
+  frost:  { name: 'Frost spire', short: 'Frost', desc: 'Pulses a chill that hits and slows everything nearby.', color: '#9fd0ff', cost: [70, 60, 130], dmg: [4, 7, 11], range: [1.7, 1.9, 2.1], rate: [.6, .55, .5], slow: [.35, .45, .55], kind: 'aura', air: false },
   arc:    { name: 'Arc coil', short: 'Arc', desc: 'Lightning that jumps between aliens.', color: '#ffe066', cost: [120, 100, 150], dmg: [20, 32, 50], range: [2.2, 2.4, 2.6], rate: [1.1, 1, .85], chain: [3, 4, 6], kind: 'chain', air: true },
   mortar: { name: 'Nova mortar', short: 'Mortar', desc: 'Lobs shells that blast whole groups.', color: '#ff8a4c', cost: [130, 110, 170], dmg: [30, 50, 80], range: [3, 3.3, 3.6], rate: [1.7, 1.55, 1.35], splash: [.95, 1.1, 1.25], kind: 'shell', air: false },
   rail:   { name: 'Rail lance', short: 'Rail', desc: 'Huge long-range hits that ignore armor.', color: '#ff5fa8', cost: [150, 120, 190], dmg: [70, 125, 210], range: [3.9, 4.4, 4.9], rate: [1.9, 1.7, 1.5], pierce: true, kind: 'beam', air: true },
@@ -691,7 +692,7 @@ function specT(base, i) {
 }
 const ORDER = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'];
 // Default roster; a level lists its own defenses in LV.towers, otherwise it gets these
-const CLASSIC = ['pulse', 'frost', 'arc', 'mortar', 'rail', 'star', 'eclipse'];
+const CLASSIC = ['pulse', 'frost', 'arc', 'mortar', 'rail'];
 const roster = () => (LV.towers || CLASSIC).filter(k => TOWERS[k]);
 const FOES = {
   skitter:  { name: 'Skitter', hp: 28, spd: 2.1, bounty: 3, armor: 0, leak: 1, r: .22, color: '#b6ff3b' },
@@ -750,7 +751,7 @@ const TIPS = {
   shade: 'shades are cloaked: defenses can\'t aim at them unless a Beacon is in range. Frost and mortar blasts still hit them.',
   laser: 'New defense: the laser prism locks on and burns hotter the longer it holds one alien. Great against big, slow ones.',
   beacon: 'New defense: the beacon boosts every defense in its range and reveals cloaked shades. Build it in the middle of a cluster.',
-  upgrade: 'upgrading a defense roughly doubles its power and costs less than building a new one. Tap a defense with a green arrow.'
+  upgrade: 'tap a defense with a green arrow to upgrade it. At level 3, choose a specialty.'
 };
 const AIMS = ['first', 'strong', 'last'];
 const AIM_LABEL = { first: 'Aim: first', strong: 'Aim: strong', last: 'Aim: last' };
@@ -2577,7 +2578,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b13', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b14', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
@@ -2681,7 +2682,9 @@ function resumeGame() {
   if (g.endless) { S.wave = g.wave; enterEndless(); }
   Object.assign(S, { wave: g.wave, cash: g.cash, lives: g.lives, kills: g.kills, t: g.t, started: g.started, built: g.built || {}, ups: g.ups || 0, leaks: g.leaks || {}, sold: g.sold || 0, timer: WAVE_GAP });
   for (const [type, x, y, lv, aim, spent, spec, charge] of g.towers) {
-    const T = TOWERS[type]; if (!T || !roster().includes(type) || !canBuild(x, y)) continue;
+    // Keep already purchased towers from earlier rosters. New purchases still go through build().
+    const T = TOWERS[type];
+    if (!T || (!roster().includes(type) && type !== 'star' && type !== 'eclipse') || !canBuild(x, y)) continue;
     const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim, flash: 0, born: -9 };
     if (lv === 2 && spec != null && SPECS[type] && SPECS[type][spec]) { t.spec = spec; t.T = specT(T, spec); }
     if (type === 'star' && spec === 1) t.charge = charge || 0;
@@ -2830,8 +2833,10 @@ function levelList() {
     if (menuEndless && open) {
       return `<button class="lv" data-lv="${i}"><b>${i+1}</b><span>${L.name}<em>${L.blurb}</em></span><i class="record"><u>${DIFFS[DIFF].name} best</u>${eb ? waveText(eb) : '—'}</i></button>`;
     }
+    const omitted = missingOn(i);
+    const missing = omitted.length > 1 ? omitted.slice(0, -1).join(', ') + ' or ' + omitted[omitted.length - 1] : omitted[0];
     const tag = (r === 3 ? '<u class="hard">Hard</u>' : r === 1 ? '<u>Easy</u>' : '') + (eb ? `<u>${infinityIcon} ${eb}</u>` : '');
-    return `<button class="lv${i === next && open ? ' next' : ''}" data-lv="${i}"${open ? '' : ' data-locked="1"'}><b>${i + 1}</b><span>${L.name}<em>${open ? L.blurb + (i && newOn(i).length ? ` <u class="new">New: ${newOn(i).join(', ')}.</u>` : '') + (missingOn(i).length ? ` No ${missingOn(i).join(' or ')} here.` : '') : 'Beat ' + LEVELS[i - 1].name + ' to unlock, or tap to skip ahead'}</em></span><i${open ? '' : ' class="lk"'}>${st ? starTxt(st) + tag : open ? '' : 'Locked'}</i></button>`;
+    return `<button class="lv${i === next && open ? ' next' : ''}" data-lv="${i}"${open ? '' : ' data-locked="1"'}><b>${i + 1}</b><span>${L.name}<em>${open ? L.blurb + (i && newOn(i).length ? ` <u class="new">New: ${newOn(i).join(', ')}.</u>` : '') + (missing ? ` No ${missing} here.` : '') : 'Beat ' + LEVELS[i - 1].name + ' to unlock, or tap to skip ahead'}</em></span><i${open ? '' : ' class="lk"'}>${st ? starTxt(st) + tag : open ? '' : 'Locked'}</i></button>`;
   }).join('') + '</div>';
 }
 function startLevel(i, endless = false) {
