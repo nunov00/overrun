@@ -11,6 +11,7 @@ None.
 ## Ready
 
 - **First-minute controls** — Check coverage before spending, slide to compare positions and lift on the road to cancel. Verify the early-wave action looks tappable and the flying boss warning stays legible.
+- **Install on iOS and Android** — Add a short “Install Overrun” guide in Settings with Home Screen steps for Safari on iOS and Chrome on Android. Show it only when opened. Keep menus and gameplay free of install banners, pop-ups and reminders. Explain the first online launch and how to check offline play. On both platforms, verify that players can reopen the game in airplane mode and resume a saved run.
 
 ## Blocked
 
