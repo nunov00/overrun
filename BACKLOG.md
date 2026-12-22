@@ -18,13 +18,13 @@ None.
 
 ## Proposed
 
-- **Late waves on Hard** — Try one late-wave change at a time on maps with repeated flawless wins. Keep three lives. Check both experienced strategies and the separate Twin Canyons defence. Preserve viable alternatives and check the Easy and Normal results.
-
 - **Next threat on the wave button** — Test whether naming the next ordinary threat helps players judge an early call while enemies are still on the road. Preserve the flying boss warning and the 15-credit cap.
 - **Three-tower rematch** — Try Rust Flats with only Pulse, Frost and Rail in a test build. Keep the idea only if it changes placements and remains winnable without new maps, currency or rewards.
 - **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
 
 ## Done
+
+- **Late waves on Hard (b15)** — Tuned health and shields over the last five waves on each map. Kept three lives and the earlier waves unchanged. On the same seeds the experienced pair went from 211/260 wins to 107/260. In 2,600 additional games the pair won 42.3%, ranging from 31.5% to 50% by map. Control won 76.9% and assault 7.7%. The separate Twin Canyons defence won 41/100. Casual won 0/130 on the standard Hard seeds. Check the strategy gap before increasing difficulty further.
 
 - **Rotating shops and Frost pricing (b14)** — Star Spinner appears on six maps and Eclipse on five, with both on two. Retain purchased towers in older saves. In 100 matched wave cases per tier, the Frost final upgrade saved over three times the median damage per credit. A trial at 160 credits left neither experienced build winning on Rust Terrace Hard. At 130, they won 11/20 there. Across all maps the experienced players won 218/260 Hard games before rotation, 218/260 after rotation alone and 211/260 after pricing. Every map retained a winning strategy. The separate Twin Canyons defence still won 10/10 flawlessly. Checked the shops and save compatibility in portrait at 320 and 390 pixels.
 
