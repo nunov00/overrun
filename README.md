@@ -6,7 +6,7 @@ An original tower defense game, inspired by the mobile tower defense games I use
 
 [Play Overrun](https://nunov00.github.io/overrun/) or open `index.html` in any browser. It is one self-contained file, built for an iPhone held upright and also playable with a mouse on desktop.
 
-Win Twin Canyons on Hard in Campaign to unlock **Nightmare**. Survive all 13 waves with one life to earn the purple shield. Previous Hard wins count.
+All 13 maps have **Nightmare**. Beat a map on Hard in Campaign to unlock both Nightmare modes for that map. Previous Hard wins count. Survive the campaign with one life to earn its purple shield, or chase a separate Endless record.
 
 ## Status
 
@@ -32,7 +32,7 @@ The comparison selects edited levels by ID. Changes to shared game code trigger 
 For focused checks, use `node tools/sim.js [level|all] [runs] [difficulty|all] [endlessWaveLimit]`. Defaults are all maps, three seeds, Normal and Campaign. Map indices start at zero.
 
 - `node tools/sim.js 2 10 hard` includes the Twin Canyons build.
-- `node tools/sim.js all 50 nightmare` runs only maps with Nightmare enabled, regardless of local progress.
+- `node tools/sim.js all 50 nightmare` tests all 13 maps regardless of local progress.
 - `node tools/sim.js 10 3 hard 50` tests Endless on Ashen Pass. A result of `50+` means the player survived the test limit.
 - `JSON=1 node tools/sim.js all 10 all` appends the individual campaign runs as JSON.
 - `node tools/value.js 5` measures [tower value](DESIGN.md#tower-value) and proposes prices for testing. Set `GAME=/tmp/overrun-base.html` before this command to measure the base.

@@ -26,7 +26,9 @@ None.
 
 ## Done
 
-- **Nightmare pilot (b16)** — Twin Canyons now offers a one-life challenge after a Hard campaign win. Previous wins count. Tested the purple completion badge, transfer, checkpoints, retries and separate Endless records at 320 and 390 pixels. The two experienced builds won 2/20 on the standard seeds and 45/400 on seeds 401–600, within the 5–15% target. Control won all 45. Assault fell on wave 7. Four alternative purchase orders also won. Keep the pilot on Twin Canyons while gathering player impressions.
+- **Nightmare on all 13 maps (b17)** — Added 12 map-specific lineups and kept Twin Canyons unchanged. Existing Hard campaign wins unlock each map separately. The Campaign menu counts purple shields, and Endless keeps a separate record per map. Verified unlocks, retries, transfers and the next-map button at 320 and 390 pixels. Checked 160 earlier saves and 641 Nightmare checkpoints. See the release PR for per-map balance results.
+
+- **Nightmare pilot (b16)** — Twin Canyons introduced a one-life challenge after a Hard campaign win. Previous wins count. Tested the purple completion badge, transfer, checkpoints, retries and separate Endless records at 320 and 390 pixels. The two experienced builds won 2/20 on the standard seeds and 45/400 on seeds 401–600, within the 5–15% target. Control won all 45. Assault fell on wave 7. Four alternative purchase orders also won.
 
 - **Late waves on Hard (b15)** — Tuned health and shields over the last five waves on each map. Kept three lives and the earlier waves unchanged. On the same seeds the experienced pair went from 211/260 wins to 107/260. In 2,600 additional games the pair won 42.3%, ranging from 31.5% to 50% by map. Control won 76.9% and assault 7.7%. The separate Twin Canyons defence won 41/100. Casual won 0/130 on the standard Hard seeds. Check the strategy gap before increasing difficulty further.
 
