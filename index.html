@@ -111,8 +111,10 @@ button:disabled{opacity:.45;cursor:default}
 #ov[hidden]{display:none}
 #ov .box{max-width:400px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 20px 60px #000a}
 #ov .box{position:relative;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
-#ov #gear{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:#27d8ff99;box-shadow:none;color:var(--cyan)}
-#ov #gear svg{width:24px;height:24px}
+#ov #gear,#ov #fbOpen.home{position:absolute;top:12px;width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border-color:#27d8ff99;box-shadow:none;color:var(--cyan)}
+#ov #gear{right:12px}
+#ov #fbOpen.home{left:12px}
+#ov #gear svg,#ov #fbOpen.home svg{width:24px;height:24px}
 #ov .achs{display:grid;gap:6px;text-align:left}
 #ov .ach{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.6}
 #ov .ach.on{opacity:1;border-color:#ffd23a88}
@@ -122,7 +124,7 @@ button:disabled{opacity:.45;cursor:default}
 #ov .sgrid span{padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--dim)}#ov .sgrid b{display:block;font-size:18px;color:var(--ink)}
 #ov .achnew{display:grid;gap:6px;margin:4px 0 10px}#ov .achnew b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
 #ov .achnew{font-weight:700}#ov .achnew small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
-#ov h1{font-size:min(10vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:.02em;color:var(--acid);text-shadow:0 0 24px #b6ff3b55}
+#ov h1{font-size:clamp(22px,8.4vw,36px);line-height:44px;margin:-10px 0 6px;padding-inline:40px;letter-spacing:.02em;color:var(--acid);text-shadow:0 0 24px #b6ff3b55}
 #ov h2{font-size:30px;line-height:1.05;margin:0 0 8px}
 #ov p{margin:0 0 10px;color:var(--dim)}
 #ov ul{text-align:left;padding-left:20px;margin:6px 0 16px;color:var(--ink)}
@@ -265,14 +267,14 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #fb #fbShare{height:21px;width:21px;min-width:21px;accent-color:var(--accent)}
 #fb #fbNotice{color:var(--accent)}
 
-#ov #fbOpen {
+#ov #fbOpen.prompt {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;width:auto;margin:5px 0 12px;padding:0 16px;
   background:var(--panel2);border:1px solid #5fe1ff70;color:var(--cyan);
   font-size:15px;font-weight:650;box-shadow:none;text-shadow:none;
 }
 #ov #fbOpen:active{border-color:var(--cyan)}
-#ov h1:has(+ #fbOpen){font-size:clamp(22px,8.4vw,36px);padding-inline:28px}
+#ov #fbOpen.alt{margin-bottom:8px}
 #fb{
   --fb-accent:var(--acid,#b6ff3b);--fb-on-accent:var(--bg);--fb-panel:var(--panel);
   --fb-text:var(--ink);--fb-card:var(--panel2);--fb-muted:#dac4cd;--fb-line:#654253;
@@ -538,13 +540,30 @@ function attachGameButton(open, trial) {
   // Observe the existing menu like Install Helper. No game code or frame hook.
   const box = document.getElementById('ovbox');
   function mount() {
-    if (!box.querySelector('#lineup,#ovgo,#endl,#endless') || box.querySelector('#fbOpen')) return;
+    if (box.querySelector('#fbOpen')) return;
+    const gear = box.querySelector('#gear'), transfer = box.querySelector('#xfer');
+    if (!gear && !transfer && !box.querySelector('#ovgo,#endl,#endless')) return;
     const button = document.createElement('button');
     button.id = 'fbOpen';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.innerHTML = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2ZM8 9h8M8 13h5"/></svg>Feedback${trial ? ' · test' : ''}`;
     button.onclick = open;
-    box.querySelector('h1,h2')?.after(button);
+    const label = trial ? 'Send test feedback' : 'Send feedback';
+    const icon = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2ZM8 9h8M8 13h5"/></svg>`;
+    if (gear) {
+      button.className = 'home';
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = icon;
+      gear.before(button);
+    } else if (transfer) {
+      button.className = 'alt';
+      button.textContent = label;
+      transfer.after(button);
+    } else {
+      button.className = 'prompt';
+      button.innerHTML = icon + (trial ? 'Feedback · test' : 'Feedback');
+      box.querySelector('h2')?.after(button);
+    }
   }
   new MutationObserver(mount).observe(box, {childList:true});
   mount();
