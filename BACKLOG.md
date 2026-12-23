@@ -4,6 +4,8 @@ Resume eligible work first, then take the first suitable Ready item. Move an ite
 
 Follow the [development and release rules](AGENTS.md). Use Rust Flats as the reference map, test one change at a time and use the [balance tests](README.md#balance-tests) for any tuning.
 
+Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
+
 ## In progress
 
 None.
@@ -18,7 +20,7 @@ None.
 ## Blocked
 
 - **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
-- **New levels and daily maps** — On hold by owner decision. Keep work on the existing maps until the owner lifts this restriction. When level work resumes, follow the [progression plan](DESIGN.md#future-progression) from level 10 onward. Aim for one new tower and alien every 5–10 levels and rotate the lineups. Test distinct roles, available counters and value per credit.
+- **New levels and daily maps** — On hold by owner decision. Keep work on the existing maps until the owner lifts this restriction. When level work resumes, follow the plan for level 10 onward in the “Future progression” section of DESIGN.md. Aim for one new tower and alien every 5–10 levels and rotate the lineups. Test distinct roles, available counters and value per credit.
 
 ## Proposed
 
