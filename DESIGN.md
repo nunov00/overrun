@@ -62,7 +62,7 @@ Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN 
 
 ### Future progression
 
-From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Level 15 is the first opportunity once map work resumes. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
+From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Campaign expansion has resumed; start with level 14 using the existing units and a distinct tactical challenge. Level 15 is the first opportunity for a new alien and tower, followed by another pair around level 20 if justified. Develop and validate one map at a time. Daily maps remain on hold until separately approved. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
 
 ## The first map: Rust Flats
 
