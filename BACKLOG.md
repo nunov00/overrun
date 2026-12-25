@@ -14,7 +14,7 @@ None.
 
 ## Ready
 
-- **Campaign level 14** — Design a distinct layout and tactical challenge using the existing units and rotating shop. Append the map without changing existing map IDs or progress. Verify a winning strategy on all four difficulties, Endless pressure, unlocks, saves, portrait play and offline resume. After verified release, queue the next campaign level following the future progression in DESIGN.md.
+- **Campaign level 14** — Codex designs a distinct layout and tactical challenge using the existing units and rotating shop. Append the map without changing existing map IDs or progress. Verify a winning strategy on all four difficulties, Endless pressure, unlocks, saves, portrait play and offline resume. After verified release, unblock Campaign level 15 for Claude.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
@@ -23,7 +23,7 @@ None.
 ## Blocked
 
 - **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
-- **Daily maps** — Keep daily maps on hold by owner decision; do not design, implement or publish them until separately approved.
+- **Campaign level 15** — Claude develops the next distinct map after Codex releases level 14. Use the handoff in AGENTS.md and consider a new alien and tower with distinct roles, viable counters and value testing. Codex verifies balance in every difficulty and Endless, mobile play, unlocks and saves before release. If Claude is unavailable, hold this map and continue other approved work.
 
 ## Proposed
 
@@ -32,7 +32,8 @@ None.
 
 ## Done
 
-- **New levels and daily maps** — Combined restriction superseded by owner decision on 25 December 2026. Campaign work is allowed and tracked separately; daily maps remain blocked. This records the decision, not a released map.
+- **Daily maps** — Retired the obsolete five-file daily generator by owner decision. No tracked workflows or current balance tools referenced it; the game source, five previously generated maps and existing Daily driver achievement are unchanged. Campaign expansion remains deliberate and alternates designers.
+- **New levels and daily maps** — Combined restriction superseded by owner decision on 25 December 2026. Campaign work was allowed and daily maps remained blocked at that point. The later retirement is recorded separately under Daily maps. This records the decision, not a released map.
 - **First-minute controls** — Passed offline touch emulation at 320 × 568 and 390 × 844. On Rust Flats, sliding moved Pulse coverage without spending. Lifting on the road cancelled, while lifting on open ground spent 50 once and the tower survived a reload and resume. The 44-pixel button turned green for an early call and awarded 15 extra credits. The Ember Narrows wave 9 flying boss warning fit before and after the button became active. No gameplay change was needed.
 - **Install on iOS and Android** — Added Install Overrun to the level picker’s Settings. A tap opens the native prompt when available or shows Safari and Chrome instructions with an offline check. Hidden in installed mode. Checked portrait, landscape, dismissal and uninterrupted play in WebKit, Chromium and Firefox. WebKit and Chromium also resumed a previous build’s saved wave offline. Physical device checks remain listed above.
 - **Nightmare on all 13 maps (b17)** — Added 12 map-specific lineups and kept Twin Canyons unchanged. Existing Hard campaign wins unlock each map separately. The Campaign menu counts purple shields, and Endless keeps a separate record per map. Verified unlocks, retries, transfers and the next-map button at 320 and 390 pixels. Checked 160 earlier saves and 641 Nightmare checkpoints. See the release PR for per-map balance results.
