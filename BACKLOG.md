@@ -10,11 +10,10 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## In progress
 
-None.
+- **Campaign level 14** — Codex designed Hourglass Rift. All four settings have winning builds. Verified the split roads, mobile unlocks, offline resume and separate Endless records. Confirm publication before unblocking Campaign level 15.
 
 ## Ready
 
-- **Campaign level 14** — Codex designs a distinct layout and tactical challenge using the existing units and rotating shop. Append the map without changing existing map IDs or progress. Verify a winning strategy on all four difficulties, Endless pressure, unlocks, saves, portrait play and offline resume. After verified release, unblock Campaign level 15 for Claude.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
