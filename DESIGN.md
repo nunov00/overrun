@@ -15,7 +15,7 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 
 ## Levels
 
-The 13 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. On Hard, each remaining life earns one star. Existing saves and run records keep their original life maximum.
+The 14 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. On Hard, each remaining life earns one star. Existing saves and run records keep their original life maximum.
 
 | Difficulty | Lives | Three stars | Alien health | Starting credits |
 |---|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ The 13 maps unlock in order. Each starts with the life allowance for the selecte
 | Hard | 3 | 3 | 106% plus a map adjustment | 100% |
 | Nightmare | 1 | 1 | 93–118% by map plus the Hard map adjustment | 100% |
 
-**Nightmare** unlocks separately on all 13 maps. A Hard campaign victory unlocks both Nightmare modes for that map. Previous Hard wins count. Clearing the campaign on one life earns a purple shield and three stars. The shield stays on the map after replaying easier difficulties. The Campaign menu counts collected shields. A Nightmare win offers the next map only if its Hard requirement is already met. Endless has its own record and awards no badge.
+**Nightmare** unlocks separately on all 14 maps. A Hard campaign victory unlocks both Nightmare modes for that map. Previous Hard wins count. Clearing the campaign on one life earns a purple shield and three stars. The shield stays on the map after replaying easier difficulties. The Campaign menu counts collected shields. A Nightmare win offers the next map only if its Hard requirement is already met. Endless has its own record and awards no badge.
 
 Nightmare keeps each map’s routes, shop, starting credits and wave count. Each map adds groups by wave number in `nightmare.extra`. Its optional `nightmare.hp` replaces the 118% base health and shield factor. Some maps use a lower factor than Hard to allow a flawless defense against the extra groups. Endless repeats the modified last four waves.
 
@@ -57,12 +57,15 @@ Hard and Nightmare scale enemy health and shields in two stages. The `hardHp` mu
 | 11 | Ashen Pass | Brutes and shields protect the final queen | 12 | 340 | 1.97× |
 | 12 | Rust Terrace | Splitters on both roads and a one-sided rush | 14 | 495 | 1.54× |
 | 13 | Shale Crossing | Menders support a queen and a Sky Leviathan | 12 | 360 | 1.60× |
+| 14 | Hourglass Rift | Opposing columns share the neck before splitting into separate bends | 13 | 550 | 1.38× |
+
+In Hourglass Rift, the left entrance feeds the right wing and the right entrance feeds the left. Frost at the neck can slow both columns. Save space near the dome for anti-air fire and use a Beacon to reveal Shades. The two queens enter together on wave 13. Nightmare adds a Skyray escort.
 
 Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN */` and `/* LEVELS:END */`, so new levels can be appended without touching other code.
 
 ### Future progression
 
-From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Campaign expansion has resumed; start with level 14 using the existing units and a distinct tactical challenge. Level 15 is the first opportunity for a new alien and tower, followed by another pair around level 20 if justified. Develop and validate one map at a time. Codex designs even-numbered maps from level 14; Claude designs odd-numbered maps from level 15. Alternate by completed level, with Codex independently validating and publishing. The automatic daily generator is retired; keep legacy map dates and achievements. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
+From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Campaign expansion has resumed; level 14 uses existing units on a split route. Level 15 is the first opportunity for a new alien and tower, followed by another pair around level 20 if justified. Develop and validate one map at a time. Codex designs even-numbered maps from level 14; Claude designs odd-numbered maps from level 15. Alternate by completed level, with Codex independently validating and publishing. The automatic daily generator is retired; keep legacy map dates and achievements. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
 
 ## The first map: Rust Flats
 
