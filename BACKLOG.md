@@ -14,6 +14,7 @@ None.
 
 ## Ready
 
+- **Campaign level 15** — Claude designs the next distinct map after the verified release of Hourglass Rift. Follow the GitHub handoff in AGENTS.md once and hold the map if delivery is uncertain. Consider a new alien and tower with distinct roles, viable counters and value testing. Codex verifies balance in every difficulty and Endless, mobile play, unlocks and saves before release.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
@@ -21,9 +22,7 @@ None.
 
 ## Blocked
 
-- **Campaign level 14** — Codex designed Hourglass Rift. All four settings, Endless, portrait play and offline resume passed. Publication stalled on duplicate Pages artifacts after a retry. Verify a fresh deployment against the tested game before opening Campaign level 15.
 - **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
-- **Campaign level 15** — Claude develops the next distinct map after Codex releases level 14 and the GitHub event handoff is verified. Use the handoff in AGENTS.md; never use a browser to dispatch it. Consider a new alien and tower with distinct roles, viable counters and value testing. Codex verifies balance in every difficulty and Endless, mobile play, unlocks and saves before release. If Claude is unavailable, hold this map and continue other approved work.
 
 ## Proposed
 
@@ -32,6 +31,7 @@ None.
 
 ## Done
 
+- **Campaign level 14** — Codex designed Hourglass Rift. Verified the published game and offline cache. Experienced builds won 20/20 on Easy, 20/20 on Normal, 10/20 on Hard and 2/20 on Nightmare, plus 27/200 extra Nightmare trials. Checked Endless on every setting, unlocks, earlier saves and offline resume at 320 and 390 pixels.
 - **Daily maps** — Retired the obsolete five-file daily generator by owner decision. No tracked workflows or current balance tools referenced it; the game source, five previously generated maps and existing Daily driver achievement are unchanged. Campaign expansion remains deliberate and alternates designers.
 - **New levels and daily maps** — Combined restriction superseded by owner decision on 25 December 2026. Campaign work was allowed and daily maps remained blocked at that point. The later retirement is recorded separately under Daily maps. This records the decision, not a released map.
 - **First-minute controls** — Passed offline touch emulation at 320 × 568 and 390 × 844. On Rust Flats, sliding moved Pulse coverage without spending. Lifting on the road cancelled, while lifting on open ground spent 50 once and the tower survived a reload and resume. The 44-pixel button turned green for an early call and awarded 15 extra credits. The Ember Narrows wave 9 flying boss warning fit before and after the button became active. No gameplay change was needed.
