@@ -10,7 +10,7 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## In progress
 
-- **Campaign level 14** — Codex designed Hourglass Rift. All four settings have winning builds. Verified the split roads, mobile unlocks, offline resume and separate Endless records. Confirm publication before unblocking Campaign level 15.
+None.
 
 ## Ready
 
@@ -21,6 +21,7 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## Blocked
 
+- **Campaign level 14** — Codex designed Hourglass Rift. All four settings, Endless, portrait play and offline resume passed. Publication stalled on duplicate Pages artifacts after a retry. Verify a fresh deployment against the tested game before opening Campaign level 15.
 - **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
 - **Campaign level 15** — Claude develops the next distinct map after Codex releases level 14 and the GitHub event handoff is verified. Use the handoff in AGENTS.md; never use a browser to dispatch it. Consider a new alien and tower with distinct roles, viable counters and value testing. Codex verifies balance in every difficulty and Endless, mobile play, unlocks and saves before release. If Claude is unavailable, hold this map and continue other approved work.
 

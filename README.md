@@ -33,6 +33,7 @@ For focused checks, use `node tools/sim.js [level|all] [runs] [difficulty|all] [
 
 - `node tools/sim.js 2 10 hard` includes the Twin Canyons build.
 - `node tools/sim.js all 50 nightmare` tests all 14 maps regardless of local progress.
+- `node tools/sim.js 13 10 all` checks Hourglass Rift across all four difficulties. Add `36` at the end for Endless.
 - `node tools/sim.js 10 3 hard 50` tests Endless on Ashen Pass. A result of `50+` means the player survived the test limit.
 - `JSON=1 node tools/sim.js all 10 all` appends the individual campaign runs as JSON.
 - `node tools/value.js 5` measures [tower value](DESIGN.md#tower-value) and proposes prices for testing. Set `GAME=/tmp/overrun-base.html` before this command to measure the base.
