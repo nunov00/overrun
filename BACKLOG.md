@@ -29,6 +29,8 @@ None.
 
 - **Three-tower rematch** — Try Rust Flats with only Pulse, Frost and Rail in a test build. Keep the idea only if it changes placements and remains winnable without new maps, currency or rewards.
 - **Next threat on the wave button** — Test whether naming the next ordinary threat helps players judge an early call while enemies are still on the road. Preserve the flying boss warning and the 15-credit cap.
+- **Telling maps apart** — Rust Flats and Ashen Pass share a theme. Compare close-ups of both boards at 320 pixels and double speed. Test whether a distinct deck tint and alien rim light for Ashen Pass help players identify the map without obscuring roads, enemy types or shields.
+- **Reading tower ranks** — At 320 pixels, ask players to sort shuffled views of Pulse and Eclipse from weakest to strongest without opening the tower panel. Compare the current rank marks with a more pronounced silhouette at each tier. Include both final specialisations.
 
 ## Done
 
