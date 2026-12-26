@@ -22,7 +22,8 @@ None.
 
 ## Blocked
 
-- **Home Screen test on iOS and Android** — Needs physical devices. On each, install from Settings, open the icon online, save a run, close the game, then reopen in airplane mode and resume the run.
+- **Native sharing on both phones** — Needs a physical iPhone and Android phone with Overrun installed. In Settings, tap Share Overrun and check the native share sheet shows Overrun and its public game link. Cancel without sending, retry and confirm the sheet reopens, the menu works and play continues uninterrupted.
+- **Home Screen test on iOS and Android** — Needs physical phones. Watch new players use iPhone Safari and Android Chrome to find Install Overrun in Settings and install without coaching. On Android, dismiss the prompt and retry. Check the guide matches each phone’s menus, large text, screen reader navigation, rotation and the option to keep playing in the browser. On both phones, launch from the Home Screen online, confirm Share replaces Install, save a run, close the game, then reopen in airplane mode and resume the same run. Record devices, browsers and any friction.
 
 ## Proposed
 
