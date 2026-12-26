@@ -6,18 +6,31 @@ Follow the [development and release rules](AGENTS.md). Use Rust Flats as the ref
 
 Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 10 -->
+<!-- decisions-through: 14 -->
 
 ## In progress
 
-None.
+- **Campaign level 15** — Claude submitted Blackout Gulch in draft PR 76 following the verified release of Hourglass Rift. Review the Jammer and its counters, check alternative builds and verify balance on all difficulties and Endless, mobile play, unlocks and saves before release.
 
 ## Ready
 
-- **Campaign level 15** — Claude designs the next distinct map after the verified release of Hourglass Rift. Follow the GitHub handoff in AGENTS.md once and hold the map if delivery is uncertain. Consider a new alien and tower with distinct roles, viable counters and value testing. Codex verifies balance in every difficulty and Endless, mobile play, unlocks and saves before release.
+- **Strategy diversity testing** — Use matched seeds to compare alternative tower combinations and purchase orders with Control and Assault. Start with the reported 59 wins in 60 Nightmare runs on Blackout Gulch. Report results by build so an average cannot hide a dominant strategy.
+- **Air coverage preview** — While placing or selecting a tower that can hit flyers, highlight the stretches of each flight path in range. Check both entrances on Tidal Lock and confirm ground-only towers show no air coverage.
+- **Tower performance statistics** — After a battle, let players inspect damage and kills per tower. Show support contributions such as enemies slowed or revealed. Check totals after upgrades, sales and resuming a saved game.
+- **Smarter targeting** — Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when the preferred target is absent and saved aim settings.
+- **Distinct environments** — Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
+- **Telling maps apart** — Check all maps for visual overlap. Start with Rust Flats and Ashen Pass, Twin Canyons and Glass Run, and Ochre Drift and Rust Terrace. Use landmarks or colour changes so players can tell each pair apart at 320 pixels without reading the names.
+- **Reading tower ranks** — Make levels 1, 2 and 3 easy to distinguish on the board without opening the tower panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
+- **Undo last placement** — Let players undo the last tower placement before the first wave for a full refund. Check that the tile, credits and build count are restored exactly once and normal selling applies once combat starts.
+- **Tower specialisation preview** — Show both final upgrades side by side before purchase, with a visual example of each effect and its benefits. Check that players can compare and cancel on a narrow phone without spending credits.
+- **Battle report** — Show the hardest waves, where aliens slipped through and how the defence held up. Reuse run data and tower statistics. Check a flawless win and a defeat on a two-route map, including a loss during overlapping waves.
+- **Boss health bars** — Give major bosses clear health bars and show phase changes such as Frostfang losing his ice armour. Check two simultaneous bosses on a small phone without covering the road or controls.
+- **Challenge a friend** — Let players share an Endless score as a link that opens the same map and difficulty with the wave to beat. Check that opening it preserves progress, respects unlocks and leaves the recipient’s active run intact.
+- **Reverse mode** — On selected maps, swap the entrance and colony for a fresh tactical challenge. Pilot Rust Flats, check ground and air routes, verify a winning strategy and keep standard records separate.
+- **Environmental mechanics** — Try a map feature such as temporary flooding of building tiles or a moving platform. Start with one mechanic, warn players before it changes and check that the map stays fair, winnable and consistent after resume.
 - **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
 
 ## Blocked
@@ -27,10 +40,7 @@ None.
 
 ## Proposed
 
-- **Three-tower rematch** — Try Rust Flats with only Pulse, Frost and Rail in a test build. Keep the idea only if it changes placements and remains winnable without new maps, currency or rewards.
-- **Next threat on the wave button** — Test whether naming the next ordinary threat helps players judge an early call while enemies are still on the road. Preserve the flying boss warning and the 15-credit cap.
-- **Telling maps apart** — Rust Flats and Ashen Pass share a theme. Compare close-ups of both boards at 320 pixels and double speed. Test whether a distinct deck tint and alien rim light for Ashen Pass help players identify the map without obscuring roads, enemy types or shields.
-- **Reading tower ranks** — At 320 pixels, ask players to sort shuffled views of Pulse and Eclipse from weakest to strongest without opening the tower panel. Compare the current rank marks with a more pronounced silhouette at each tier. Include both final specialisations.
+None.
 
 ## Done
 
@@ -61,4 +71,5 @@ None.
 
 ## Rejected
 
-None.
+- **Three-tower rematch** — Try Rust Flats with only Pulse, Frost and Rail in a test build. Keep the idea only if it changes placements and remains winnable without new maps, currency or rewards.
+- **Next threat on the wave button** — Test whether naming the next ordinary threat helps players judge an early call while enemies are still on the road. Preserve the flying boss warning and the 15-credit cap.
