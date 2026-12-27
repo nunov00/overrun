@@ -62,7 +62,7 @@ Hard and Nightmare scale enemy health and shields in two stages. The `hardHp` mu
 
 In Hourglass Rift, the left entrance feeds the right wing and the right entrance feeds the left. Frost at the neck can slow both columns. Save space near the dome for anti-air fire and use a Beacon to reveal Shades. The two queens enter together on wave 13. Nightmare adds a Skyray escort.
 
-Blackout Gulch has one road and two very different building areas. The narrow strip before the dome touches two lanes and gives the best coverage, but every tile in it is within a Jammer's reach. The wide strip on the left has a safe column down its centre, two tiles from both lanes. Defenses there keep firing but cover less road. Rail and Mortar reach the road easily from it, and Frost reaches it with range upgrades. Two Jammers arrive with drones on wave 4 before they join armor, shields and swarms. On the final wave they keep coming while the queens walk, so a defense cannot rely on one cluster. Nightmare brings the first Jammer on wave 3 and adds shields and a Skyray escort.
+Blackout Gulch has one road and two very different building areas. The narrow strip before the dome touches two lanes and gives the best coverage, but every tile in it is within a Jammer's reach. The wide strip on the left has a safe column down its centre, two tiles from both lanes. Defenses there keep firing but cover less road. Rail and Mortar reach the road easily from it, and Frost reaches it with range upgrades. Two Jammers arrive with drones on wave 4 before they join armor, shields and swarms. On wave 10 two Shades join the shielded column. A Beacon can reveal them even while the Jammers silence its neighbours. On the final wave Jammers keep coming while the queens walk, so a defense cannot rely on one cluster. Nightmare brings the first Jammer on wave 3 and adds shields and a Skyray escort.
 
 Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN */` and `/* LEVELS:END */`, so new levels can be appended without touching other code.
 
@@ -95,7 +95,7 @@ Rust Flats opens with Pulse, Frost, Arc, Mortar and Rail. Star Spinner first app
 | Special towers offered | Campaign levels |
 |---|---|
 | Star Spinner only | 2, 5, 8, 13, 15 |
-| Eclipse only | 3, 6, 10 |
+| Eclipse only | 3, 6, 10, 14 |
 | Both | 9, 11 |
 | Neither | 1, 4, 7, 12 |
 
@@ -205,6 +205,8 @@ Run the [matched comparison](README.md#balance-tests) whenever a level changes. 
 - **Planner and spammer** are historical controls. Planner mixes towers and buys plain upgrades. Spammer never upgrades. These baseline players preserve the earlier comparisons.
 - **Control and assault** represent experienced play. Both upgrade earlier, account for air routes, substitute available towers and choose level-three specialisations. Control uses slow effects and group attacks. Assault focuses on armour and flyers. Report both, then give their equally weighted mean.
 - **Twin Canyons** separately reconstructs a ten-tower campaign defence with four Frost spires and two Moon Blades. It buys towers with earned credits. Purchase order and other specialisations are estimates. Update the fixture if the layout or roster changes.
+
+The [expert challenge](README.md#expert-challenge) replays Control, Assault and seven alternative plans. Four preserve the purchase orders from the Blackout Gulch review. The other three try early Beacon support, spacing towers apart with at least 80% of the best available coverage, and completing upgrades on a smaller core first. The expert learns which plan to use from practice games. Report its score on fresh games and the results for each plan separately. These test a player who experiments between attempts. They do not predict the percentage of people who will win.
 
 Use these ranges as review prompts across the campaign. Individual maps can deliberately vary. Compare win rates with flawless wins and the mean spare credits and deepest route progress on wins. A leak counts as 100%. The JSON includes each defeat wave, lives, seed and final boss progress. Endless reports waves cleared separately.
 

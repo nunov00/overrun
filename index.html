@@ -236,6 +236,12 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
 #top #spd.fast b{color:#05070f}
 #spd.nudge{animation:nudge 1s infinite}
 #top{position:relative}
+@media(max-width:389px){
+  #top{gap:4px}
+  #top .stat{gap:3px;padding:0 5px;font-size:15px}
+  #wvbox small{position:absolute;clip-path:inset(50%)}
+  #top #pz{flex:none}
+}
 #spdtip{position:absolute;z-index:20;top:calc(100% + 6px);right:52px;background:#3dffb5;color:#05070f;font-weight:700;font-size:13px;padding:6px 11px;border-radius:14px;white-space:nowrap;cursor:pointer;animation:bob 1.2s ease-in-out infinite}
 #spdtip::before{content:'';position:absolute;top:-6px;right:26px;border:6px solid transparent;border-top:0;border-bottom-color:#3dffb5}
 @keyframes bob{50%{transform:translateY(3px)}}
@@ -1041,9 +1047,9 @@ const LEVELS = [
   },
   {
     id: 'blackout-gulch', name: 'Blackout Gulch', blurb: 'Jammers silence defenses beside the road. Use the wide strip to stay out of reach.',
-    cols: 11, rows: 15, cash: 440, hp: 1.68, hardHp: 1.05, hardFinish: 2.1,
+    cols: 11, rows: 15, cash: 440, hp: 1.68, hardHp: 1.05, hardFinish: 3.02,
     nightmare: {
-      hp: 1.16, blurb: 'Jammers arrive sooner and lead the shields in.',
+      hp: 1.17, blurb: 'Jammers arrive sooner and lead the shields in.',
       extra: {
         3: [['jammer', 1, 1, 4]],
         7: [['aegis', 4, 1.8, 3]],
@@ -1064,7 +1070,7 @@ const LEVELS = [
       [['aegis', 5, 1.8, 0], ['wraith', 10, 1, 3], ['skyray', 6, 1.4, 6]],
       [['jammer', 4, 3, 0], ['brute', 6, 1.9, 1], ['mender', 4, 2, 4]],
       [['leviathan', 1, 1, 0], ['splitter', 9, 1.3, 2], ['skitter', 24, .4, 8]],
-      [['jammer', 4, 3, 0], ['aegis', 7, 1.6, 1], ['wraith', 12, .9, 5]],
+      [['jammer', 4, 3, 0], ['aegis', 7, 1.6, 1], ['wraith', 12, .9, 5], ['shade', 2, 2, 6]],
       [['skyray', 14, 1, 0], ['brute', 9, 1.6, 2], ['mender', 6, 1.8, 4]],
       [['jammer', 5, 2.6, 0], ['splitter', 11, 1.2, 1], ['skitter', 40, .35, 6], ['aegis', 5, 1.8, 8]],
       [['queen', 1, 1, 0], ['jammer', 10, 5, 2], ['brute', 7, 1.8, 4], ['mender', 6, 1.8, 6], ['queen', 1, 1, 22]]
@@ -1410,6 +1416,7 @@ function launch() {
     types.includes('leviathan') ? (types.includes('queen') ? 'Hive Queen + Sky Leviathan' : 'Sky Leviathan incoming!') :
     types.includes('queen') ? 'A hive queen approaches' :
     nextWaveHas('frostfang') ? 'Frostfang next wave! Guard the last bend.' :
+    types.includes('jammer') && types.includes('shade') ? 'Beacons reveal Shades and resist jamming' :
     types.includes('jammer') ? 'Jammers silence roadside defenses' :
     types.includes('shade') ? 'Cloaked shades: beacons reveal them' :
     types.some(t => FOES_FLY.has(t)) ? 'Flyers incoming: they skip the road' : '';
