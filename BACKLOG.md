@@ -10,11 +10,11 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## In progress
 
-- **Campaign level 15** — Claude submitted Blackout Gulch in draft PR 76 following the verified release of Hourglass Rift. Review the Jammer and its counters, check alternative builds and verify balance on all difficulties and Endless, mobile play, unlocks and saves before release.
+None.
 
 ## Ready
 
-- **Strategy diversity testing** — Use matched seeds to compare alternative tower combinations and purchase orders with Control and Assault. Start with the reported 59 wins in 60 Nightmare runs on Blackout Gulch. Report results by build so an average cannot hide a dominant strategy.
+- **Campaign level 16** — Codex designs the next map after the verified release of Blackout Gulch. Introduce a distinct tactical problem. Test every mode, expert strategies, earlier saves and offline play. Verify the release before assigning level 17.
 - **Air coverage preview** — While placing or selecting a tower that can hit flyers, highlight the stretches of each flight path in range. Check both entrances on Tidal Lock and confirm ground-only towers show no air coverage.
 - **Tower performance statistics** — After a battle, let players inspect damage and kills per tower. Show support contributions such as enemies slowed or revealed. Check totals after upgrades, sales and resuming a saved game.
 - **Smarter targeting** — Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when the preferred target is absent and saved aim settings.
@@ -40,10 +40,13 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## Proposed
 
-None.
+- **Earlier Nightmare openings** — Start with Hourglass Rift and Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 7, 8, 13 and 14. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
+- **Earlier Hard openings** — Review the strongest individual Hard plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14. Each reached at least 32 wins in 40. Compare ordinary play with the strongest build before tuning. Preserve three lives.
 
 ## Done
 
+- **Campaign level 15** — Claude designed Blackout Gulch and the Jammer. Codex tuned wave 10 and the final five waves. Verified Pages, portrait play and offline resume. The standard pair won 78 of 200 on Hard and 36 of 400 on Nightmare. Assault and Support both won Nightmare. Earlier map results matched the base.
+- **Strategy diversity testing** — Both designers now use nine plans with separate practice and scoring seeds. The automatic comparison checks new Nightmare maps for dominant openings and multiple winners. Reproduced the 40 of 40 Star Spinner and Rail opening before tuning. Screened all 14 earlier maps and extended 43 high-win results to 40 trials per plan in PR 76.
 - **Campaign level 14** — Codex designed Hourglass Rift. Verified the published game and offline cache. Experienced builds won 20/20 on Easy, 20/20 on Normal, 10/20 on Hard and 2/20 on Nightmare, plus 27/200 extra Nightmare trials. Checked Endless on every setting, unlocks, earlier saves and offline resume at 320 and 390 pixels.
 - **Daily maps** — Retired the obsolete five-file daily generator by owner decision. No tracked workflows or current balance tools referenced it; the game source, five previously generated maps and existing Daily driver achievement are unchanged. Campaign expansion remains deliberate and alternates designers.
 - **New levels and daily maps** — Combined restriction superseded by owner decision on 25 December 2026. Campaign work was allowed and daily maps remained blocked at that point. The later retirement is recorded separately under Daily maps. This records the decision, not a released map.
