@@ -60,7 +60,9 @@ Hard and Nightmare scale enemy health and shields in two stages. The `hardHp` mu
 | 14 | Hourglass Rift | Opposing columns share the neck before splitting into separate bends | 13 | 550 | 1.38× |
 | 15 | Blackout Gulch | Jammers silence defenses beside the road, including the whole narrow strip | 13 | 440 | 1.68× |
 
-In Hourglass Rift, the left entrance feeds the right wing and the right entrance feeds the left. Frost at the neck can slow both columns. Save space near the dome for anti-air fire and use a Beacon to reveal Shades. The two queens enter together on wave 13. Nightmare adds a Skyray escort.
+On Nightmare, Dust Sea adds a Splitter near the front of wave 4. Cover the skitters it releases before investing in support. Shattered Basin sends a second flight of three Skyrays from the left on wave 7 while ground enemies occupy both roads.
+
+In Hourglass Rift, the left entrance feeds the right wing and the right entrance feeds the left. Frost at the neck can slow both columns. Save space near the dome for anti-air fire and use a Beacon to reveal Shades. The two queens enter together on wave 13. Nightmare tests both flight paths on wave 3 and sends a second large flight behind the queens in the finale.
 
 Blackout Gulch has one road and two very different building areas. The narrow strip before the dome touches two lanes and gives the best coverage, but every tile in it is within a Jammer's reach. The wide strip on the left has a safe column down its centre, two tiles from both lanes. Defenses there keep firing but cover less road. Rail and Mortar reach the road easily from it, and Frost reaches it with range upgrades. Two Jammers arrive with drones on wave 4 before they join armor, shields and swarms. On wave 10 two Shades join the shielded column. A Beacon can reveal them even while the Jammers silence its neighbours. On the final wave Jammers keep coming while the queens walk, so a defense cannot rely on one cluster. Nightmare brings the first Jammer on wave 3 and adds shields and a Skyray escort.
 
