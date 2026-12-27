@@ -1,5 +1,5 @@
 // Use today's players and identical seeds on both versions. Match levels by ID, even if reordered.
-const { Worker, workerData } = require('node:worker_threads');
+const { fork } = require('node:child_process');
 const { availableParallelism } = require('node:os');
 const game = require('./game'), simulate = require('./sim'), challenge = require('./expert');
 const [file, count = '10'] = process.argv.slice(2);
@@ -21,16 +21,19 @@ const changed = levels.map((_, i) => i).filter(i => all || JSON.stringify(old[i]
 
 // Share the existing runner across maps. Keep each map's before/after output together.
 const size = Math.min(4, availableParallelism(), changed.length);
-if (!workerData && size > 1) {
+if (process.send) {
+  process.once('message', indices => indices.forEach(compare));
+} else if (size > 1) {
   for (let k = 0; k < size; k++) {
     const indices = changed.filter((_, n) => n % size === k);
-    const worker = new Worker(__filename, { argv: [file, count], workerData: indices });
-    worker.on('exit', code => { if (code) process.exitCode = 1; });
+    const worker = fork(__filename, [file, count]);
+    worker.send(indices);
+    worker.on('exit', code => { if (code !== 0) process.exitCode = 1; });
   }
 } else {
-  for (const i of workerData || changed) compare(i);
+  changed.forEach(compare);
 }
-if (!workerData) process.once('beforeExit', () => console.log('Compared', changed.length, 'of', levels.length, 'maps.'));
+if (!process.send) process.once('beforeExit', () => console.log('Compared', changed.length, 'of', levels.length, 'maps.'));
 
 function compare(i) {
   const level = levels[i], j = old.findIndex(l => l.id === level.id);

@@ -2,11 +2,18 @@
 const game = require('./game'), simulate = require('./sim');
 function challenge(w, level, difficulty, count, log = console.log) {
   const names = w.expertNames;
-  const practice = simulate(w, level, difficulty, 3, 0, () => {}, names, 301);
+  function practiceRound(start, runs) {
+    const rows = simulate(w, level, difficulty, runs, 0, () => {}, names, start);
+    log('Practice ' + start + '–' + (start + runs - 1) + ':', rows.map(r => r.bot + '=' + r.wins).join(' '));
+    return rows;
+  }
+  let practice = practiceRound(301, 3);
+  // A short round can miss every rare win. Try one longer round before choosing.
+  if (!practice.some(r => r.rate > 0)) practice = practiceRound(304, 20);
   const survived = row => row.runs.reduce((sum, r) => sum + r.wave, 0);
   const pick = practice.sort((a, b) => b.rate - a.rate || b.flawless - a.flawless ||
     survived(b) - survived(a) || (a.reach ?? 100) - (b.reach ?? 100))[0];
-  log('Practice 301–303:', practice.map(r => r.bot + '=' + r.wins).join(' '));
+  if (!pick.rate) log('No practice wins. Selection is inconclusive.');
   log('Selected', pick.bot, 'for', difficulty, 'seeds 401–' + (400 + count));
   const results = simulate(w, level, difficulty, count, 0, log, names, 401);
   const selected = results.find(r => r.bot === pick.bot);
