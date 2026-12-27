@@ -1,7 +1,8 @@
 // Pick a strategy from practice games only. Replay every option on unseen, matched seeds.
 const game = require('./game'), simulate = require('./sim');
 function challenge(w, level, difficulty, count, log = console.log) {
-  const names = w.expertNames;
+  w.overrun.load(level);
+  const names = w.overrun.ROSTER.includes('beacon') ? [...w.expertNames, 'lateBeacon', 'saveSpot'] : w.expertNames;
   function practiceRound(start, runs) {
     const rows = simulate(w, level, difficulty, runs, 0, () => {}, names, start);
     log('Practice ' + start + '–' + (start + runs - 1) + ':', rows.map(r => r.bot + '=' + r.wins).join(' '));
@@ -21,7 +22,8 @@ function challenge(w, level, difficulty, count, log = console.log) {
   // Existing levels may already have a dominant opening. Report it separately.
   const strong = results.filter(r => r.rate >= 80);
   if (strong.length) log('Review strong builds:', strong.map(r => r.bot + ' ' + r.wins).join(', '));
-  const few = results.filter(r => r.rate > 0).length < 2;
+  const winners = results.filter(r => r.rate > 0);
+  const few = new Set(winners.map(r => ['lateBeacon', 'saveSpot'].includes(r.bot) ? 'support' : r.bot)).size < 2;
   if (few) log('Review limited winning strategies');
   return { selected, results, needsReview: few || strong.length > 0 };
 }
