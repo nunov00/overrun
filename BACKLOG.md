@@ -40,11 +40,13 @@ None.
 
 ## Proposed
 
-- **Earlier Nightmare openings** — Start with Hourglass Rift and Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 7, 8, 13 and 14. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
+- **Earlier Nightmare openings** — Start with Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 8 and 13. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
 - **Earlier Hard openings** — Review the strongest individual Hard plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14. Each reached at least 32 wins in 40. Compare ordinary play with the strongest build before tuning. Preserve three lives.
 
 ## Done
 
+- **Nightmare on levels 6, 7 and 14 (b20)** — Dust Sea adds a Splitter, Shattered Basin tests a second flight from the left and Hourglass Rift tests both wings. On seeds 901–1000 the experienced pair won 11, 22 and 20 of 200 respectively. Keep the shops and other difficulties unchanged.
+- **Tower reviews** — Both designers now review every fifth level and every tower change through the existing comparison. The level 15 review tested all nine towers and both final upgrades in 3,700 wave trials. Frost showed strong value on the test boards. Check full campaign outcomes before considering a price change.
 - **Campaign level 15** — Claude designed Blackout Gulch and the Jammer. Codex tuned wave 10 and the final five waves. Verified Pages, portrait play and offline resume. The standard pair won 78 of 200 on Hard and 36 of 400 on Nightmare. Assault and Support both won Nightmare. Earlier map results matched the base.
 - **Strategy diversity testing** — Both designers now use nine plans with separate practice and scoring seeds. The automatic comparison checks new Nightmare maps for dominant openings and multiple winners. Reproduced the 40 of 40 Star Spinner and Rail opening before tuning. Screened all 14 earlier maps and extended 43 high-win results to 40 trials per plan in PR 76.
 - **Campaign level 14** — Codex designed Hourglass Rift. Verified the published game and offline cache. Experienced builds won 20/20 on Easy, 20/20 on Normal, 10/20 on Hard and 2/20 on Nightmare, plus 27/200 extra Nightmare trials. Checked Endless on every setting, unlocks, earlier saves and offline resume at 320 and 390 pixels.

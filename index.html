@@ -758,6 +758,7 @@ const LEVELS = [
     nightmare: {
       hp: 1.1, blurb: 'Use Beacons to spot Shades among the queens.',
       extra: {
+        4: [['splitter', 1, 1, .5]],
         5: [['aegis', 3, 2, 2]],
         8: [['shade', 6, 1.2, 5]],
         11: [['aegis', 6, 1.5, 4]],
@@ -791,6 +792,7 @@ const LEVELS = [
       hp: 1.13, blurb: 'While the queen takes one road, guard the other.',
       extra: {
         6: [['aegis', 4, 2, 0]],
+        7: [['skyray', 3, .7, 12, 0]],
         9: [['brute', 5, 2, 1, 1]],
         12: [['skyray', 5, 1.5, 6, 0]],
         15: [['aegis', 6, 2, 2]]
@@ -1015,12 +1017,13 @@ const LEVELS = [
     id: 'hourglass-rift', name: 'Hourglass Rift', blurb: 'Both roads share a narrow neck, then split. Cover the wings before the flyers arrive.',
     cols: 11, rows: 15, cash: 550, hp: 1.38, hardHp: 1.2, hardFinish: 2.65,
     nightmare: {
-      hp: 1.12, blurb: 'Shields meet at the neck. Skyrays flank the final queens.',
+      hp: 1.18, blurb: 'Skyrays fly down both wings on wave 3 and return behind the queens.',
       extra: {
+        3: [['skyray', 11, .2, 7]],
         5: [['aegis', 2, 1.6, 0]],
         8: [['skyray', 6, 1.2, 6, 0]],
         11: [['mender', 4, 1.6, 4]],
-        13: [['skyray', 10, 1.1, 7]]
+        13: [['skyray', 28, .25, 22]]
       }
     },
     towers: ['pulse', 'frost', 'arc', 'eclipse', 'rail', 'mortar', 'beacon'],
@@ -3155,7 +3158,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Run history (kept on this device) ---------- */
-const BALANCE = 'b19', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
+const BALANCE = 'b20', RUNS_KEY = 'dustline-runs', CUR_KEY = 'dustline-current';
 function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function worstLeak() {
   return Object.keys(S.leaks).filter(k => Object.hasOwn(FOES, k) && S.leaks[k] > 0)
