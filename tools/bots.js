@@ -56,6 +56,18 @@
       upgrades: true, every: 1, pick: 'best', extras: 'all', skyStep: .125, spec: { pulse: 1, frost: 1, eclipse: 0, star: 0, arc: 1, mortar: 1, rail: 0, laser: 0, beacon: 0 } }
   };
 
+  // Keep the five benchmarks stable. Only the expert challenge adds these plans.
+  const EXPERTS = {
+    starRail: { ...BOTS.assault, seq: ['star', 'rail', 'pulse', 'frost', 'arc', 'mortar'] },
+    railFrost: { ...BOTS.control, seq: ['rail', 'frost', 'star', 'mortar', 'arc', 'pulse'] },
+    mortarFrost: { ...BOTS.control, seq: ['mortar', 'frost', 'rail', 'arc', 'star', 'pulse'] },
+    doubleStar: { ...BOTS.control, seq: ['star', 'star', 'frost', 'rail', 'mortar', 'arc'] },
+    support: { ...BOTS.assault, seq: ['pulse', 'frost', 'rail', 'beacon', 'star', 'arc', 'mortar'], extras: 'laser' },
+    spread: { ...BOTS.control, seq: ['rail', 'star', 'frost', 'arc', 'mortar', 'pulse'], spread: true },
+    focus: { ...BOTS.assault, seq: ['pulse', 'star', 'frost', 'rail', 'arc', 'mortar'], focus: true }
+  };
+  window.expertNames = ['control', 'assault', ...Object.keys(EXPERTS)];
+
   // Twin Canyons campaign regression. Coordinates match the observed board. Purchase order and other
   // specialisations are estimates. Each repeated index upgrades that tower, paid for as credits arrive.
   const twin = [['frost', 2, 2], ['frost', 6, 2], ['pulse', 2, 4], ['pulse', 6, 4], ['eclipse', 1, 4],
@@ -83,13 +95,21 @@
     const shadeSoon = bot.extras && D.ROSTER.includes('beacon') && [S.wave - 1, S.wave].some(w => D.WAVES[w] && D.WAVES[w].some(g => g[0] === 'shade'));
     const early = shadeSoon && !S.towers.some(t => t.type === 'beacon');
     const type = early ? 'beacon' : seq[state.i % seq.length];
-    const needTowers = bot.spec ? 2 + .45 * S.wave : 3 + .7 * S.wave;
+    const needTowers = bot.focus ? 2 + .32 * S.wave : bot.spec ? 2 + .45 * S.wave : 3 + .7 * S.wave;
     const ups = bot.upgrades ? S.towers.filter(t => t.lv < 2).sort((a, b) => a.lv - b.lv || a.T.cost[a.lv + 1] - b.T.cost[b.lv + 1]) : [];
     if (bot.upgrades && !early && S.towers.length >= needTowers && ups.length) {
-      const t = ups[0]; if (S.cash >= t.T.cost[t.lv + 1]) { D.upgrade(t, bot.spec?.[t.type]); return true; } return false;
+      // Focus finishes the first core tower before spreading upgrades.
+      const t = bot.focus ? S.towers.find(o => o.lv < 2) : ups[0];
+      if (S.cash >= t.T.cost[t.lv + 1]) { D.upgrade(t, bot.spec?.[t.type]); return true; } return false;
     }
     if (!type || S.cash < D.TOWERS[type].cost[0]) return false;
     const tiles = (type === 'beacon' ? beaconSpots() : coverage(type, bot.skyStep)).filter(t => t.c > 0); if (!tiles.length) return false;
+    // A spread defence trades up to 20% coverage to avoid adjacent clusters.
+    if (bot.spread && type !== 'beacon') {
+      const room = tiles.find(p => p.c >= .8 * tiles[0].c &&
+        S.towers.every(t => Math.max(Math.abs(p.x - t.gx), Math.abs(p.y - t.gy)) > 1));
+      if (room) tiles[0] = room;
+    }
     const pool = bot.pick === 'best' ? tiles.slice(0, 1) : tiles.slice(0, Math.max(1, Math.ceil(tiles.length * .4)));
     const tile = pool[Math.floor(rnd() * pool.length)];
     if (D.build(type, tile.x, tile.y)) { if (!early) state.i++; return true; }
@@ -97,7 +117,7 @@
   }
 
   window.playLevel = function (level, botName, seed, limit = 0) {
-    const bot = botName === 'twin' ? { fixed: true, every: 1 } : BOTS[botName], rnd = rand(seed || 7);
+    const bot = botName === 'twin' ? { fixed: true, every: 1 } : BOTS[botName] || EXPERTS[botName], rnd = rand(seed || 7);
     D.load(level);
     if (bot.fixed && !twinFits(level, limit)) throw Error('Twin Canyons build unavailable for this map, roster or mode');
     if (limit) D.newGame(true);

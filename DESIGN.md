@@ -15,7 +15,7 @@ Plays in the browser, built first for an iPhone held upright, and works just as 
 
 ## Levels
 
-The 14 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. On Hard, each remaining life earns one star. Existing saves and run records keep their original life maximum.
+The 15 maps unlock in order. Each starts with the life allowance for the selected difficulty. A campaign win earns three stars for keeping at least 90% of the starting lives, two for at least half and one otherwise. On Hard, each remaining life earns one star. Existing saves and run records keep their original life maximum.
 
 | Difficulty | Lives | Three stars | Alien health | Starting credits |
 |---|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ The 14 maps unlock in order. Each starts with the life allowance for the selecte
 | Hard | 3 | 3 | 106% plus a map adjustment | 100% |
 | Nightmare | 1 | 1 | 93–118% by map plus the Hard map adjustment | 100% |
 
-**Nightmare** unlocks separately on all 14 maps. A Hard campaign victory unlocks both Nightmare modes for that map. Previous Hard wins count. Clearing the campaign on one life earns a purple shield and three stars. The shield stays on the map after replaying easier difficulties. The Campaign menu counts collected shields. A Nightmare win offers the next map only if its Hard requirement is already met. Endless has its own record and awards no badge.
+**Nightmare** unlocks separately on all 15 maps. A Hard campaign victory unlocks both Nightmare modes for that map. Previous Hard wins count. Clearing the campaign on one life earns a purple shield and three stars. The shield stays on the map after replaying easier difficulties. The Campaign menu counts collected shields. A Nightmare win offers the next map only if its Hard requirement is already met. Endless has its own record and awards no badge.
 
 Nightmare keeps each map’s routes, shop, starting credits and wave count. Each map adds groups by wave number in `nightmare.extra`. Its optional `nightmare.hp` replaces the 118% base health and shield factor. Some maps use a lower factor than Hard to allow a flawless defense against the extra groups. Endless repeats the modified last four waves.
 
@@ -58,14 +58,17 @@ Hard and Nightmare scale enemy health and shields in two stages. The `hardHp` mu
 | 12 | Rust Terrace | Splitters on both roads and a one-sided rush | 14 | 495 | 1.54× |
 | 13 | Shale Crossing | Menders support a queen and a Sky Leviathan | 12 | 360 | 1.60× |
 | 14 | Hourglass Rift | Opposing columns share the neck before splitting into separate bends | 13 | 550 | 1.38× |
+| 15 | Blackout Gulch | Jammers silence defenses beside the road, including the whole narrow strip | 13 | 440 | 1.68× |
 
 In Hourglass Rift, the left entrance feeds the right wing and the right entrance feeds the left. Frost at the neck can slow both columns. Save space near the dome for anti-air fire and use a Beacon to reveal Shades. The two queens enter together on wave 13. Nightmare adds a Skyray escort.
+
+Blackout Gulch has one road and two very different building areas. The narrow strip before the dome touches two lanes and gives the best coverage, but every tile in it is within a Jammer's reach. The wide strip on the left has a safe column down its centre, two tiles from both lanes. Defenses there keep firing but cover less road. Rail and Mortar reach the road easily from it, and Frost reaches it with range upgrades. Two Jammers arrive with drones on wave 4 before they join armor, shields and swarms. On wave 10 two Shades join the shielded column. A Beacon can reveal them even while the Jammers silence its neighbours. On the final wave Jammers keep coming while the queens walk, so a defense cannot rely on one cluster. Nightmare brings the first Jammer on wave 3 and adds shields and a Skyray escort.
 
 Level data lives in one `LEVELS` list in `index.html`, between `/* LEVELS:BEGIN */` and `/* LEVELS:END */`, so new levels can be appended without touching other code.
 
 ### Future progression
 
-From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Campaign expansion has resumed; level 14 uses existing units on a split route. Level 15 is the first opportunity for a new alien and tower, followed by another pair around level 20 if justified. Develop and validate one map at a time. Codex designs even-numbered maps from level 14; Claude designs odd-numbered maps from level 15. Alternate by completed level, with Codex independently validating and publishing. The automatic daily generator is retired; keep legacy map dates and achievements. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
+From level 10 onward, aim for a new alien and tower about every five levels, allowing ten when existing combinations still offer fresh challenges. Campaign expansion has resumed; level 14 uses existing units on a split route. Level 15 adds the Jammer. It has no matching new tower because longer range, spacing and Beacons already answer it. Consider another alien, and a tower with a role the roster lacks, around level 20 if justified. Develop and validate one map at a time. Codex designs even-numbered maps from level 14; Claude designs odd-numbered maps from level 15. Alternate by completed level, with Codex independently validating and publishing. The automatic daily generator is retired; keep legacy map dates and achievements. Give each addition a distinct role. Introduce the threat and a viable counter before combining them with other mechanics. Rotate enemies and shop lineups to reward different strategies and keep accessible answers to flyers, armour and cloaking. Check both specialisations and measure value per credit before setting prices.
 
 ## The first map: Rust Flats
 
@@ -91,8 +94,8 @@ Rust Flats opens with Pulse, Frost, Arc, Mortar and Rail. Star Spinner first app
 
 | Special towers offered | Campaign levels |
 |---|---|
-| Star Spinner only | 2, 5, 8, 13 |
-| Eclipse only | 3, 6, 10 |
+| Star Spinner only | 2, 5, 8, 13, 15 |
+| Eclipse only | 3, 6, 10, 14 |
 | Both | 9, 11 |
 | Neither | 1, 4, 7, 12 |
 
@@ -116,8 +119,11 @@ Each attacking defense can be set to aim at the **first** alien on the road, the
 | Mender | medium (110) | medium-slow | Every 2.5 s heals the aliens around it (and itself) by 5% of their health; one alien takes at most one heal every 2 s, so menders don't stack | 9 | 1 |
 | Aegis | medium (100) plus a 120 shield | slow | The blue shield bubble soaks up every hit before health. One arc coil zap pops the whole shield | 12 | 2 |
 | Shade | low (75) | fast | Cloaked: defenses can't aim at it unless a beacon is in range. Frost auras and mortar blasts still hit it, like a phased wraith | 8 | 1 |
+| Jammer | medium (190) | medium-slow | Every 4 s its pulse silences attacking defenses within 1.5 tiles for 3 s | 13 | 2 |
 
 On Easy, Normal and Hard, Menders arrive in Twin Canyons, Aegis in Ember Narrows and Shades in Dust Sea alongside the Beacon. Nightmare can bring these threats forward where the shop has the right counters.
+
+Jammers first appear in Blackout Gulch. A dashed ring shows their reach. It covers the tiles touching the road, including corners, and stops short of tiles two back. A silenced defense goes dark with flickering static. Lasers also lose their lock. Each defense then resists further pulses until 5.5 seconds after it was silenced, so a pack cannot hold it down for good. Beacons keep boosting and revealing. Jammers have no armor, so fast fire can also bring them down before they reach a cluster. Each one starts at a random point in its cycle, so no roadside tile is reliably missed.
 
 Frostfang is a ground mini-boss with swept-back ice crystals and oversized claws. He appears once on Hive Gate (wave 7), Shattered Basin (10), Tidal Lock (7), Ashen Pass (8) and Shale Crossing (11). The wave button warns players even with tips off. Laser and Rail bypass his ice. After the crystals shatter, even a Mender cannot restore the armor. Frost can still slow his sprint. Cover the last bend with fast towers. In Endless, the repeated Shale Crossing wave keeps a single Frostfang.
 
@@ -189,7 +195,7 @@ Every attempt is saved in the player's browser: when it started, whether it was 
 
 ## Counter tips
 
-Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, aim: strong for menders, arc coils for aegis shields and beacons for shades. If a player has six or more defenses and has never upgraded, the tip explains the green arrow and the level-three choice.
+Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, aim: strong for menders, arc coils for aegis shields, beacons for shades and a step back from the road for jammers. If a player has six or more defenses and has never upgraded, the tip explains the green arrow and the level-three choice.
 
 ## Balance testing
 
@@ -199,6 +205,8 @@ Run the [matched comparison](README.md#balance-tests) whenever a level changes. 
 - **Planner and spammer** are historical controls. Planner mixes towers and buys plain upgrades. Spammer never upgrades. These baseline players preserve the earlier comparisons.
 - **Control and assault** represent experienced play. Both upgrade earlier, account for air routes, substitute available towers and choose level-three specialisations. Control uses slow effects and group attacks. Assault focuses on armour and flyers. Report both, then give their equally weighted mean.
 - **Twin Canyons** separately reconstructs a ten-tower campaign defence with four Frost spires and two Moon Blades. It buys towers with earned credits. Purchase order and other specialisations are estimates. Update the fixture if the layout or roster changes.
+
+The [expert challenge](README.md#expert-challenge) replays Control, Assault and seven alternative plans. Four preserve the purchase orders from the Blackout Gulch review. The other three try early Beacon support, spacing towers apart with at least 80% of the best available coverage, and completing upgrades on a smaller core first. The expert learns which plan to use from practice games. Report its score on fresh games and the results for each plan separately. These test a player who experiments between attempts. They do not predict the percentage of people who will win.
 
 Use these ranges as review prompts across the campaign. Individual maps can deliberately vary. Compare win rates with flawless wins and the mean spare credits and deepest route progress on wins. A leak counts as 100%. The JSON includes each defeat wave, lives, seed and final boss progress. Endless reports waves cleared separately.
 
