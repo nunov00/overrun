@@ -10,6 +10,12 @@ const boards = [
     support: [['rail',3,4], ['pulse',5,4], ['laser',4,5], ['arc',6,5]] }
 ];
 D.setDifficulty('hard');
+// The isolated boards need every tower, including new ones sold only on later maps.
+for (const board of boards) {
+  const level = D.LEVELS.find(l => l.id === board.id);
+  if (!level) throw Error('Missing fixture ' + board.id);
+  level.towers = Object.keys(D.TOWERS);
+}
 function trial(board, wave, slot, seed, type, tier, spec) {
   const i = D.LEVELS.findIndex(l => l.id === board.id);
   if (i < 0 || !D.LEVELS[i].waves[wave - 1]) throw Error('Missing fixture ' + board.id + ' wave ' + wave);

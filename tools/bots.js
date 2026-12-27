@@ -67,6 +67,9 @@
     focus: { ...BOTS.assault, seq: ['pulse', 'star', 'frost', 'rail', 'arc', 'mortar'], focus: true }
   };
   window.expertNames = ['control', 'assault', ...Object.keys(EXPERTS)];
+  // Same support build. Delay only the first Beacon and optionally keep its early tile free.
+  EXPERTS.lateBeacon = { ...EXPERTS.support, delay: true };
+  EXPERTS.saveSpot = { ...EXPERTS.lateBeacon, reserve: true };
 
   // Twin Canyons campaign regression. Coordinates match the observed board. Purchase order and other
   // specialisations are estimates. Each repeated index upgrades that tower, paid for as credits arrive.
@@ -93,8 +96,13 @@
     const S = D.S, seq = state.seq || (state.seq = plan(bot.seq, bot.extras));
     // shades are cloaked: a planning player puts up a beacon before the first wave that brings them
     const shadeSoon = bot.extras && D.ROSTER.includes('beacon') && [S.wave - 1, S.wave].some(w => D.WAVES[w] && D.WAVES[w].some(g => g[0] === 'shade'));
-    const early = shadeSoon && !S.towers.some(t => t.type === 'beacon');
-    const type = early ? 'beacon' : seq[state.i % seq.length];
+    const early = !bot.delay && shadeSoon && !S.towers.some(t => t.type === 'beacon');
+    let index = state.i % seq.length;
+    if (bot.delay && state.i >= 3 && state.i <= 6) {
+      if (bot.reserve && !state.spot) state.spot = beaconSpots()[0];
+      index = state.i === 6 ? 3 : state.i + 1;
+    }
+    const type = early ? 'beacon' : seq[index];
     const needTowers = bot.focus ? 2 + .32 * S.wave : bot.spec ? 2 + .45 * S.wave : 3 + .7 * S.wave;
     const ups = bot.upgrades ? S.towers.filter(t => t.lv < 2).sort((a, b) => a.lv - b.lv || a.T.cost[a.lv + 1] - b.T.cost[b.lv + 1]) : [];
     if (bot.upgrades && !early && S.towers.length >= needTowers && ups.length) {
@@ -103,7 +111,12 @@
       if (S.cash >= t.T.cost[t.lv + 1]) { D.upgrade(t, bot.spec?.[t.type]); return true; } return false;
     }
     if (!type || S.cash < D.TOWERS[type].cost[0]) return false;
-    const tiles = (type === 'beacon' ? beaconSpots() : coverage(type, bot.skyStep)).filter(t => t.c > 0); if (!tiles.length) return false;
+    const tiles = (type === 'beacon' ? beaconSpots() : coverage(type, bot.skyStep)).filter(t => {
+      if (!state.spot || state.i > 6) return t.c > 0;
+      const reserved = t.x === state.spot.x && t.y === state.spot.y;
+      return t.c > 0 && reserved === (type === 'beacon');
+    });
+    if (!tiles.length) return false;
     // A spread defence trades up to 20% coverage to avoid adjacent clusters.
     if (bot.spread && type !== 'beacon') {
       const room = tiles.find(p => p.c >= .8 * tiles[0].c &&
