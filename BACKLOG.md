@@ -10,7 +10,7 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## In progress
 
-- **Campaign level 15** — Claude submitted Blackout Gulch in draft PR 76 following the verified release of Hourglass Rift. Review the Jammer and its counters, check alternative builds and verify balance on all difficulties and Endless, mobile play, unlocks and saves before release.
+None.
 
 ## Ready
 
@@ -35,6 +35,7 @@ Keep sections in order and titles unique and stable. Write each entry on one lin
 
 ## Blocked
 
+- **Campaign level 15** — Blackout Gulch is held in draft PR 76. On 40 matched Nightmare seeds, standard Assault won zero and the same strategy with an early Star Spinner and Rail order won all 40 flawlessly. Resume once a revised draft demonstrates credible Nightmare difficulty and multiple viable builds. Keep level 16 waiting for a verified release.
 - **Native sharing on both phones** — Needs a physical iPhone and Android phone with Overrun installed. In Settings, tap Share Overrun and check the native share sheet shows Overrun and its public game link. Cancel without sending, retry and confirm the sheet reopens, the menu works and play continues uninterrupted.
 - **Home Screen test on iOS and Android** — Needs physical phones. Watch new players use iPhone Safari and Android Chrome to find Install Overrun in Settings and install without coaching. On Android, dismiss the prompt and retry. Check the guide matches each phone’s menus, large text, screen reader navigation, rotation and the option to keep playing in the browser. On both phones, launch from the Home Screen online, confirm Share replaces Install, save a run, close the game, then reopen in airplane mode and resume the same run. Record devices, browsers and any friction.
 
