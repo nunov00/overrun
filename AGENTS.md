@@ -1,35 +1,42 @@
-# Overrun development
+# Overrun
 
-Codex is the project lead for existing maps and campaign expansion. Codex and Claude alternate new campaign maps. The automatic daily generator is retired; preserve its five existing maps and their achievement metadata. Use the [backlog](BACKLOG.md) for current priorities.
+## Governance
 
-- Check recent changes on `main` and open PRs before starting. Skip overlapping runs. Pick at most one worthwhile, testable improvement per run.
-- For game changes, play or inspect the affected behavior in a portrait phone viewport. Test relevant regressions and preserve saved progress, offline play and performance.
-- Develop at most one new campaign map at a time, starting with level 14 (Codex). Codex designs even-numbered maps; Claude designs odd-numbered maps starting with level 15. Alternate by completed level, not by day. Give each map a distinct tactical challenge; follow the future progression in DESIGN.md. Use the existing roster for level 14 and consider the next new alien and tower at level 15. Preserve existing map IDs and progress. Publish only after all four difficulties and Endless have passed the applicable tests; queue or unblock the next campaign level after verified release and keep other approved work in the backlog.
-- Codex may tune difficulty, including Rust Flats on Hard. Keep Hard at three starting lives unless the owner changes that decision.
+Before substantive work, follow trusted private instructions to read the current approved principles once. Record the short revision privately. Pin it for the run except for urgent safety changes. If unavailable, use a previously verified private revision where safe or hold affected actions. Protect private sources and evidence. Keep private communication settings and run details out of public records.
 
-## Map handoff
+## Purpose
 
-- Codex selects the next map from current main and the agreed backlog. For an odd-numbered map, first check open branches, PRs and the one GitHub issue for that level. Record the assigned level, full main revision, author and dedicated `claude/` branch in that issue. Dispatch the assignment once through the approved, verified GitHub issue-label event route to Claude, never through a browser or recurring task. Until the Claude-side listener has passed a delivery test, hold the odd map and do not send a real assignment. Send only public repository context relevant to the map. Do not duplicate an existing or uncertain dispatch. Claude may develop the assigned map on its own branch and open one draft PR linked to the issue. No changes to main, publishing, permissions, schedules, feedback, or unrelated work. Claude should document its tactical idea and run the local balance and portrait checks. If handoff fails, hold the odd map and continue independent approved work; do not silently substitute Codex.
-- After testing, Claude adds `overrun-claude` to the linked draft once per new signed head and sends one completion notice for that revision. Keep the PR in draft. Codex begins independent review on verified notification. The regular development run checks for missed or interrupted work first. Both paths use the same release checks. Skip concurrent work and completed reviews of the same revision. A receipt alone does not finish a review.
-- Codex verifies the open assignment, previous release, unique linked draft, authorship of the request, acknowledgement and readiness label, signed Claude head, unchanged base and full diff. Repeat the balance and regression checks below on the exact candidate. Record the revisions and evidence in the PR. Hold stale, failed, uncertain or incomplete work for correction on the same PR. Do not waive a hold on fallback.
-- Only Codex may mark the tested PR ready and merge after all checks pass. Recheck both revisions and competing work immediately before merging with the expected head. Verify Pages for that merge before recording the map and designer in the backlog or starting the next map. If already merged, verify deployment without another merge. Keep private communication settings and run details out of public records.
+Make every campaign map a distinct tactical challenge. Follow [design and progression](DESIGN.md). Preserve map IDs, saved progress, performance, offline play and the retired generator’s five maps and achievement metadata.
+
+## Responsibilities
+
+- **Lead** — Codex
+- Codex maintains existing maps and designs even maps from 14. Claude designs assigned odd maps from 15. Alternate by completed map, one at a time. Codex alone reviews for release and merges.
+
+## Development
+
+Use verified assignments. Check main, open PRs and the [backlog](BACKLOG.md). Skip overlapping work. Recover unfinished reviews and verify releases first. Advance at most one worthwhile testable improvement per run. Record public-safe evidence in a focused PR.
+
+## Integrations
+
+### Map handoff
+
+Follow the [assignment and review procedure](README.md#map-handoff) and [contributor rules](CLAUDE.md). Use only the tested issue-label route. No polling, substitution, duplicate dispatch or player inbox access.
 
 ### Corrections on the same draft
 
-The assignment and first draft count as pair 1. Keep one history for the same map across runs, revisions and recovery. Count substantive requests and replies, excluding receipts. Apply the verified, owner-approved shared collaboration rules for this topic. For each pair requiring justification, only Codex as initiating lead may authorise it by naming the unresolved issue and test in that request. Stop when settled or when another correction would not help. At the limit decide or escalate once. If the rules or count are uncertain, hold the exchange. Never reset the count or release with an unresolved concern.
+Follow the [same-draft procedure](README.md#corrections-on-the-same-draft). Keep one topic history across all revisions and recoveries. Hold uncertain exchanges.
 
-For a useful, in-scope correction, Codex checks the complete issue and PR histories, current base, reviewed head and absence of concurrent or pending work. Post one numbered request on the original issue with the next round, draft number, full assigned base and reviewed head SHAs, specific problem and reproducible test. Verify the saved request and unchanged revisions. Only then remove and re-add the existing `overrun-claude` issue label once for that request, verifying both events. Never repeat a dispatch, use a receipt to start a round or retry an uncertain write. Claude updates the same draft. Review and test its new revision in full.
+## Verification
 
-## Balance changes
+### Balance changes
 
-- Before merging any change to a map, wave, path, roster, economy, tower, alien or shared rule, rerun the [matched tests](README.md#balance-tests) against the current base and final proposal. Repeat after further gameplay edits. Use the same players and seeds on both versions. Include all difficulties and Endless. For a new map, test the candidate alone with the same suite, judge it against the design targets and check unlocking, replay, Nightmare, saved progress and Endless records in portrait; compare any affected existing maps with the base. Pure artwork or text may skip simulation.
-- Both designers must run the [expert challenge](README.md#expert-challenge) before submitting gameplay changes and after retuning. Include the per-build results on matched seeds and the strategy chosen in practice. Codex repeats the checks and owns final balance on the same PR, preserving the designer and tactical idea. Keep the standard players for historical comparisons. Investigate dominant openings and confirm multiple viable Nightmare strategies before release. Never average new builds into the experienced target.
-- Report per-map results in the PR. Separate casual, experienced and fixed builds. Include wins, flawless clears, remaining credits, deepest enemy progress and Endless waves. Investigate outliers and keep at least one demonstrated winning strategy on every affected map and difficulty. Hold changes with missing or inconclusive evidence.
-- Both Codex and Claude must run and report the [tower review](README.md#tower-review) at every fifth campaign level and on any tower addition or change, including upgrades, costs, stats and behaviour. Repeat on the final revision. Codex verifies it again before release on either review path. Hold incomplete evidence. Test one adjustment at a time in matched games and preserve valid saves. Only change prices or stats when authorised and supported by full games.
-- Keep existing saves playable when changing rosters. Check shop cards, map previews and at least one resume in portrait.
+Apply every [release check](README.md#balance-changes). Verify relevant regressions in portrait on a phone viewport. Gameplay requires all four difficulties, Endless, expert challenge and applicable tower review. Hold inconclusive results.
 
-## Releases
+## Release
 
-Use a focused PR for each change. Codex may merge its own or Claude's verified, in-scope, low-risk, reversible changes and deploy them to GitHub Pages without further approval. Every merge to `main` triggers publication, so check the full diff and release eligibility before merging. Never merge unrelated work. Verify the Pages run for the merged commit.
+Every merge to `main` publishes to GitHub Pages. Check the full diff and eligibility first. Codex may merge only verified, in-scope, low-risk, reversible changes by either designer without further approval. Never merge unrelated work. Verify Pages for that commit before recording the designer or advancing the next map.
 
-Get owner approval first for anything outside those limits, including significant or irreversible changes, paid services, new access or new infrastructure.
+## Exceptions
+
+Codex may tune difficulty including Rust Flats on Hard. Keep Hard at three starting lives unless the owner decides otherwise. Seek owner approval outside release limits, including significant or irreversible changes, paid services, new access or infrastructure.
