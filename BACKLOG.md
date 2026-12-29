@@ -4,7 +4,7 @@ Resume eligible work first, then take the first suitable Ready item. Move an ite
 
 Follow the [development and release rules](AGENTS.md). Use Rust Flats as the reference map, test one change at a time and use the [balance tests](README.md#balance-tests) for any tuning.
 
-Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
+Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Current context; proposed change and benefit; check or evidence.` Use plain text after the dash, without links or other markup. Include enough context to assess the item without reading another chat, issue or file. Keep titles stable; use a few sentences if needed. For an empty section, write `None.` on its own line.
 
 <!-- decisions-through: 25 -->
 
@@ -14,11 +14,11 @@ None.
 
 ## Ready
 
-- **Tower performance statistics** — After a battle, let players inspect damage and kills per tower. Show support contributions such as enemies slowed or revealed. Check totals after upgrades, sales and resuming a saved game.
-- **Smarter targeting** — Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when the preferred target is absent and saved aim settings.
-- **Distinct environments** — Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
+- **Tower performance statistics** — Players can see the battle result but may struggle to tell which towers contributed most. After a battle, let them inspect damage and kills per tower, including support contributions such as enemies slowed or revealed. Use this to compare tower choices. Check totals after upgrades, sales and resuming a saved game.
+- **Smarter targeting** — When a wave combines ground and flying enemies or support aliens, players need more control over what a tower attacks. Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when a preferred target is absent and saved aim settings.
+- **Distinct environments** — Several campaign maps share a similar visual palette; new environments should make progression feel distinct without hiding tactical information. Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
 - **Telling maps apart** — Check all maps for visual overlap. Start with Rust Flats and Ashen Pass, Twin Canyons and Glass Run, and Ochre Drift and Rust Terrace. Use landmarks or colour changes so players can tell each pair apart at 320 pixels without reading the names.
-- **Reading tower ranks** — Make levels 1, 2 and 3 easy to distinguish on the board without opening the tower panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
+- **Reading tower ranks** — Players currently need the tower panel to confirm its level or final specialisation. Make levels 1, 2 and 3 easy to distinguish on the board without opening the panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
 - **Campaign level 16** — Codex designs the next map after the verified release of Blackout Gulch. Introduce a distinct tactical problem. Test every mode, expert strategies, earlier saves and offline play. Verify the release before assigning level 17.
@@ -30,9 +30,9 @@ None.
 - **Challenge a friend** — Let players share an Endless score as a link that opens the same map and difficulty with the wave to beat. Check that opening it preserves progress, respects unlocks and leaves the recipient’s active run intact.
 - **Reverse mode** — On selected maps, swap the entrance and colony for a fresh tactical challenge. Pilot Rust Flats, check ground and air routes, verify a winning strategy and keep standard records separate.
 - **Environmental mechanics** — Try a map feature such as temporary flooding of building tiles or a moving platform. Start with one mechanic, warn players before it changes and check that the map stays fair, winnable and consistent after resume.
-- **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
-- **Earlier Hard openings** — Review the strongest individual Hard plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14. Each reached at least 32 wins in 40. Compare ordinary play with the strongest build before tuning. Preserve three lives.
-- **Earlier Nightmare openings** — Start with Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 8 and 13. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
+- **Best-score board** — Before adding a leaderboard-like screen, investigate what score comparison players actually need: their best Endless performance or a comparison across their own runs. Check whether the existing personal bests and saved runs already answer that question. Propose only a missing local comparison if justified; keep scores local.
+- **Earlier Hard openings** — Hard is intended to challenge experienced players while allowing three lives. The strongest individual opening plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14 each reached at least 32 wins in 40 simulations, suggesting some strategies may be too forgiving. Compare ordinary play with the strongest build before tuning. Preserve three lives.
+- **Earlier Nightmare openings** — Nightmare is intended to be a much tougher challenge, but on maps 2, 4, 8 and 13 one or more openings won at least 80% of 40 simulated attempts. Start with Crater Spiral. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
 
 ## Planned
 
