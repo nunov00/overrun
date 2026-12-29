@@ -103,6 +103,8 @@ Rust Flats opens with Pulse, Frost, Arc, Mortar and Rail. Star Spinner first app
 
 Pulse, Arc, Rail, Laser, Star Spinner and Eclipse can hit flyers. Look for ✈ on the dock card or “Flyers: Yes” in the stats. Frost and Mortar only hit ground targets.
 
+Pick a tower, then hold and slide over free tiles to preview its reach. Tap a built tower to check its current range. Solid lines show the stretches of road it covers. Lilac dashes show the parts of each flight path it can hit.
+
 Each attacking defense can be set to aim at the **first** alien on the road, the **strongest**, or the **last**.
 
 ## Aliens
