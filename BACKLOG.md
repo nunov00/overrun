@@ -6,7 +6,7 @@ Follow the [development and release rules](AGENTS.md). Use Rust Flats as the ref
 
 Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 14 -->
+<!-- decisions-through: 25 -->
 
 ## In progress
 
@@ -14,8 +14,6 @@ None.
 
 ## Ready
 
-- **Campaign level 16** — Codex designs the next map after the verified release of Blackout Gulch. Introduce a distinct tactical problem. Test every mode, expert strategies, earlier saves and offline play. Verify the release before assigning level 17.
-- **Air coverage preview** — While placing or selecting a tower that can hit flyers, highlight the stretches of each flight path in range. Check both entrances on Tidal Lock and confirm ground-only towers show no air coverage.
 - **Tower performance statistics** — After a battle, let players inspect damage and kills per tower. Show support contributions such as enemies slowed or revealed. Check totals after upgrades, sales and resuming a saved game.
 - **Smarter targeting** — Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when the preferred target is absent and saved aim settings.
 - **Distinct environments** — Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
@@ -23,6 +21,7 @@ None.
 - **Reading tower ranks** — Make levels 1, 2 and 3 easy to distinguish on the board without opening the tower panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
 - **One-tap tower upgrades** — Show an “Upgrade all” button only when at least one placed tower has an affordable upgrade. One tap buys the cheapest available upgrade, then checks all towers again, including the one just upgraded. Repeat until nothing else fits the current budget. For each level 3 upgrade, randomly choose one of that tower’s available specialisations. Keep manual upgrades unchanged. Verify exact costs, leftover credits and a tower going from level 1 to 3 in one tap.
+- **Campaign level 16** — Codex designs the next map after the verified release of Blackout Gulch. Introduce a distinct tactical problem. Test every mode, expert strategies, earlier saves and offline play. Verify the release before assigning level 17.
 - **Field Guide for aliens and towers** — Let players look up what they’ve discovered from the main menu or while paused. Use scrollable Aliens and Towers tabs with readable icons and names. Tap an entry for alien health, speed, armour, abilities and counters, or tower cost, range, targets, damage or support effects and upgrades. Show aliens once encountered and towers once offered in the shop. Remember discoveries across levels and reloads, including earlier progress where known. Use the game’s definitions so new units and balance changes appear automatically. Verify offline on a narrow phone with an older save and twice the current roster. Keep the menu compact and the game paused until the player resumes.
 - **Undo last placement** — Let players undo the last tower placement before the first wave for a full refund. Check that the tile, credits and build count are restored exactly once and normal selling applies once combat starts.
 - **Tower specialisation preview** — Show both final upgrades side by side before purchase, with a visual example of each effect and its benefits. Check that players can compare and cancel on a narrow phone without spending credits.
@@ -32,6 +31,12 @@ None.
 - **Reverse mode** — On selected maps, swap the entrance and colony for a fresh tactical challenge. Pilot Rust Flats, check ground and air routes, verify a winning strategy and keep standard records separate.
 - **Environmental mechanics** — Try a map feature such as temporary flooding of building tiles or a moving platform. Start with one mechanic, warn players before it changes and check that the map stays fair, winnable and consistent after resume.
 - **Best-score board** — First check whether the existing personal bests and saved runs already answer the comparison players want. Keep scores local.
+- **Earlier Hard openings** — Review the strongest individual Hard plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14. Each reached at least 32 wins in 40. Compare ordinary play with the strongest build before tuning. Preserve three lives.
+- **Earlier Nightmare openings** — Start with Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 8 and 13. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
+
+## Planned
+
+None.
 
 ## Blocked
 
@@ -40,11 +45,11 @@ None.
 
 ## Proposed
 
-- **Earlier Nightmare openings** — Start with Crater Spiral. Across 40 games each, one or more openings won at least 80% of Nightmare attempts on maps 2, 4, 8 and 13. Test one map at a time with the same strategies and confirm multiple counters before changing the next.
-- **Earlier Hard openings** — Review the strongest individual Hard plans on maps 1, 2, 3, 4, 7, 8, 9, 10, 11, 13 and 14. Each reached at least 32 wins in 40. Compare ordinary play with the strongest build before tuning. Preserve three lives.
+None.
 
 ## Done
 
+- **Air coverage preview** — Lilac dashes trace each flight path in range during placement and selection. On Tidal Lock, Rail showed both lanes at 320 pixels and Frost showed only the road at 390 pixels. Verified upgrades, zoom, cancellation and resume.
 - **Nightmare on levels 6, 7 and 14 (b20)** — Dust Sea adds a Splitter, Shattered Basin tests a second flight from the left and Hourglass Rift tests both wings. On seeds 901–1000 the experienced pair won 11, 22 and 20 of 200 respectively. Keep the shops and other difficulties unchanged.
 - **Tower reviews** — Both designers now review every fifth level and every tower change through the existing comparison. The level 15 review tested all nine towers and both final upgrades in 3,700 wave trials. Frost showed strong value on the test boards. Check full campaign outcomes before considering a price change.
 - **Campaign level 15** — Claude designed Blackout Gulch and the Jammer. Codex tuned wave 10 and the final five waves. Verified Pages, portrait play and offline resume. The standard pair won 78 of 200 on Hard and 36 of 400 on Nightmare. Assault and Support both won Nightmare. Earlier map results matched the base.

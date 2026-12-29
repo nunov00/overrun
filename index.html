@@ -2683,6 +2683,18 @@ function showCoverage(x, y, radius, tower) {
     for (let i = 1; i < path.length; i++) ctx.lineTo(...path[i]);
   }
   ctx.stroke();
+  if (HAS_FLY && tower.air) {
+    // Keep the dotted flight lanes distinct from the solid road under the same range clip.
+    ctx.beginPath();
+    for (const {pts} of SKY) {
+      ctx.moveTo(...pts[0]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(...pts[i]);
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#302352'; ctx.lineWidth = .16; ctx.stroke();
+    ctx.setLineDash([.16, .18]);
+    ctx.strokeStyle = '#ded8ff'; ctx.lineWidth = .085; ctx.stroke();
+  }
   if (tower.kind === 'boost') {
     ctx.lineWidth = .06;
     for (const t of S.towers) if (t.T.kind !== 'boost' && Math.hypot(t.x-x, t.y-y) <= radius) {
