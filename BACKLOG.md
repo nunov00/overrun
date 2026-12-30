@@ -6,7 +6,7 @@ Follow the [development and release rules](AGENTS.md). Use Rust Flats as the ref
 
 Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Current context; proposed change and benefit; check or evidence.` Use plain text after the dash, without links or other markup. Include enough context to assess the item without reading another chat, issue or file. Keep titles stable; use a few sentences if needed. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 25 -->
+<!-- decisions-through: 27 -->
 
 ## In progress
 
@@ -40,8 +40,8 @@ None.
 
 ## Blocked
 
-- **Native sharing on both phones** — Needs a physical iPhone and Android phone with Overrun installed. In Settings, tap Share Overrun and check the native share sheet shows Overrun and its public game link. Cancel without sending, retry and confirm the sheet reopens, the menu works and play continues uninterrupted.
-- **Home Screen test on iOS and Android** — Needs physical phones. Watch new players use iPhone Safari and Android Chrome to find Install Overrun in Settings and install without coaching. On Android, dismiss the prompt and retry. Check the guide matches each phone’s menus, large text, screen reader navigation, rotation and the option to keep playing in the browser. On both phones, launch from the Home Screen online, confirm Share replaces Install, save a run, close the game, then reopen in airplane mode and resume the same run. Record devices, browsers and any friction.
+- **Native sharing on both phones** — Android remains unverified. The simulated share sheet received only the game title and public link and reopened after cancellation. On a physical Android phone, open the installed game and tap Share Overrun in Settings. Check the title and link, cancel without sending, retry and confirm the menu and game still work.
+- **Home Screen test on iOS and Android** — The remaining device check is on Android. Simulated prompt dismissal and retry passed. All 120 map, difficulty and mode combinations restored the first checkpoint in a fresh game. Watch a new player find Install in Chrome without coaching, then dismiss the prompt and retry. Check the guide, large text, screen reader, rotation and browser fallback. Open the installed game online and confirm Share replaces Install. Clear a wave there, close the game, reopen in airplane mode and resume the same run. Record the browser and any friction.
 
 ## Proposed
 
