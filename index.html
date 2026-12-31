@@ -135,6 +135,17 @@ button:disabled{opacity:.45;cursor:default}
 #ov .row{display:flex;gap:8px}#ov .row button{margin-top:0;font-size:16px;min-height:44px}
 #ov .row #bk{background:var(--panel2);border-color:var(--line)}
 #ov .note{font-size:13px}
+.tower-report{margin:0 0 12px;text-align:left;background:var(--panel2);border:1px solid #27d8ff66;border-radius:12px;padding:0 10px;font-variant-numeric:tabular-nums}
+.tower-report summary{cursor:pointer;color:var(--cyan);font-weight:700;padding:12px 0;min-height:46px}
+.tower-report table{width:100%;border-collapse:collapse;font-size:14px}
+.tower-report th,.tower-report td{padding:7px 2px;border-top:1px solid var(--line);text-align:right}
+.tower-report th{font-size:12px;color:var(--dim)}
+.tower-report tr>:first-child{text-align:left}
+.tower-report td:nth-child(2){font-weight:700;color:var(--ink)}
+.tower-report small{display:block;color:var(--dim);font-size:12px;line-height:1.4}
+.tower-report .support{color:var(--cyan)}
+.tower-report .meter{height:3px;border-radius:3px;background:var(--cyan);margin:4px 0 0 auto}
+#ov .tower-report p{margin:8px 0 12px;font-size:13px;line-height:1.4}
 .runs{max-height:46vh;overflow:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:10px}
 .runs table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
 .runs th{position:sticky;top:0;background:var(--panel2);color:var(--dim);font-weight:600;padding:6px}
@@ -1391,7 +1402,7 @@ function newGame(endless = false) {
     for (const [wave, extra] of Object.entries(LV.nightmare.extra)) WAVES[wave - 1] = WAVES[wave - 1].concat(extra);
   }
   HAS_FLY = WAVES.some(w => w.some(g => FOES_FLY.has(g[0])));
-  S = { level: LEVEL, diff, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
+  S = { level: LEVEL, diff, cash: Math.round(LV.cash * difficulty.cash), lives: difficulty.lives, maxLives: difficulty.lives, wave: 0, towers: [], retired: [], grid: new Map(), foes: [], shots: [], fx: [], texts: [], decals: [], spawners: [], timer: null, speed: 1, paused: false, over: false, won: false, t: 0, sel: null, build: null, kills: 0, built: {}, ups: 0, leaks: {}, sold: 0, shake: 0, hurtFlash: 0 };
   S.started = null; S.build = null;
   if (endless) enterEndless();
   refreshUI(true);
@@ -1434,17 +1445,30 @@ function makeFoe(type, w, d, pi) {
   return { type, D, pi, fly: !!D.fly, hp: D.hp * sc, max: D.hp * sc, sh, shMax: sh, d, x, y, a, w, slowT: 0, slowA: 0, pt: Math.random() * 3, phased: !!D.cloak, st: D.spawn || 0, ht: D.heal ? 1 + Math.random() : 0, jt: D.jam ? Math.random() * JAM_EVERY : 0, hit: 0, dead: false, seed: Math.random() * 10, face: 1, off: (Math.random() - .5) * .3 };
 }
 
-// src is the attacking defense type: an arc zap pops a shield outright, other hits wear it down
-function hurt(e, dmg, pierce, src) {
+// Each placement keeps one tally through upgrades. Count each affected alien once per support tower.
+function tally({damage, kills, helped} = {}) {
+  return { damage: +damage || 0, kills: +kills || 0, helped: +helped || 0 };
+}
+function markSupport(t, e) {
+  t.affected ??= new WeakSet();
+  if (!t.affected.has(e)) { t.affected.add(e); t.stats.helped++; }
+}
+
+// Credit only health and shield actually removed, including the full shield popped by Arc.
+function hurt(e, dmg, pierce, tower) {
   if (e.dead) return;
+  const src = tower.type, stats = tower.stats;
   if (e.sh > 0) {
+    stats.damage += src === 'arc' ? e.sh : Math.min(e.sh, dmg);
     if (src === 'arc') { e.sh = 0; ring(e.x, e.y, e.D.r * 1.8, '#9fe0ff', .35); burst(e.x, e.y, '#9fe0ff', 10); sfx('shield'); }
     else { e.sh -= dmg; if (src !== 'laser') e.hit = .06; }
     return;
   }
   const a = pierce ? 0 : e.D.armor;
-  e.hp -= Math.max(dmg * .25, dmg - a); if (src !== 'laser') e.hit = .12;
-  if (e.hp <= 0) kill(e);
+  const hit = Math.max(dmg * .25, dmg - a);
+  stats.damage += Math.min(e.hp, hit);
+  e.hp -= hit; if (src !== 'laser') e.hit = .12;
+  if (e.hp <= 0) { stats.kills++; kill(e); }
   else if (e.D === FOES.frostfang && e.hp < e.max / 2) {
     e.D = FROSTFANG_SPRINT;
     S.fx.push({ k: 'ice', x: e.x, y: e.y, t: 0, life: .65 });
@@ -1466,7 +1490,7 @@ function canBuild(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS && !RO
 function build(type, x, y) {
   const T = TOWERS[type]; if (!T || !roster().includes(type) || !canBuild(x, y) || S.cash < T.cost[0]) return null;
   S.cash -= T.cost[0];
-  const t = { type, T, lv: 0, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent: T.cost[0], aim: type === 'rail' ? 'strong' : 'first', flash: 0, born: S.t };
+  const t = { type, T, lv: 0, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent: T.cost[0], aim: type === 'rail' ? 'strong' : 'first', flash: 0, born: S.t, stats: tally() };
   S.towers.push(t); S.grid.set(x + ',' + y, t); S.built[type] = (S.built[type] || 0) + 1; boosts();
   ring(t.x, t.y, .7, T.color, .4); sfx('build'); audioOn();
   return t;
@@ -1504,6 +1528,8 @@ let pickSpec = false, specFor = null;
 function sell(t) {
   if (!t) return;
   const v = Math.floor(t.spent * .7); S.cash += v; S.sold++;
+  // Shots already in flight can still score for this tower after the sale.
+  S.retired.push({ type: t.type, gx: t.gx, gy: t.gy, lv: t.lv, spec: t.spec, stats: t.stats, sold: true });
   S.towers = S.towers.filter(o => o !== t); S.grid.delete(t.gx + ',' + t.gy); boosts();
   addText(t.x, t.y, '+' + v, '#ffd166'); burst(t.x, t.y, '#aaaaaa', 10);
   S.sel = null; refreshUI();
@@ -1540,7 +1566,7 @@ function moveBlade(s, dt) {
     if (e.dead || e.phased || e.d < 0 || s.hit.has(e)) return;
     if ((s.x - e.x) ** 2 + (s.y - e.y) ** 2 > (e.D.r + .2) ** 2) return;
     s.hit.add(e);
-    hurt(e, s.dmg, false, 'eclipse');
+    hurt(e, s.dmg, false, s.owner);
     sfx('hit');
   });
   if (!returning && s.d >= s.range) s.hit.clear();
@@ -1579,7 +1605,14 @@ function step(dt) {
     e.hit -= dt;
     e.d += foeSpeed(e) * dt;
     if (e.D.phase) { e.pt += dt; e.phased = (e.pt % 3.4) > 2.4; }
-    if (e.D.cloak) { let seen = false; for (const b of S.towers) if (b.T.kind === 'boost' && (b.x - e.x) ** 2 + (b.y - e.y) ** 2 <= b.T.range[b.lv] ** 2) { seen = true; break; } if (seen && e.phased && e.d > 0) ring(e.x, e.y, .5, '#b98cff', .3); e.phased = !seen; }
+    if (e.D.cloak) {
+      const beacon = S.towers.find(b => b.T.kind === 'boost' && (b.x - e.x) ** 2 + (b.y - e.y) ** 2 <= b.T.range[b.lv] ** 2);
+      if (beacon && e.phased && e.d > 0) {
+        markSupport(beacon, e);
+        ring(e.x, e.y, .5, '#b98cff', .3);
+      }
+      e.phased = !beacon;
+    }
     if (e.D.heal) { e.ht -= dt; if (e.ht <= 0 && e.d > 0) { e.ht = 2.5; let any = false; for (const o of S.foes) if (!o.dead && o.hp < o.max && !(o.healT > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 <= 1.44) { o.hp = Math.min(o.max, o.hp + o.max * e.D.heal); o.healT = S.t + 2; any = true; } if (any) ring(e.x, e.y, 1.2, e.D.color, .5); } }
     if (e.D.spawn) { e.st -= dt; if (e.st <= 0 && e.d > .5) { e.st = e.D.spawn; S.foes.push(makeFoe(e.D.child, e.w, e.d - .3, e.pi)); } }
     if (e.D.jam) { e.jt -= dt; if (e.jt <= 0 && e.d > 0) { e.jt = JAM_EVERY; jamPulse(e); } }
@@ -1615,7 +1648,7 @@ function step(dt) {
       if (!e) continue;
       t.heat = Math.min(1, (t.heat || 0) + dt / T.warm);
       t.ang = Math.atan2(e.y - t.y, e.x - t.x);
-      hurt(e, T.dmg[lv] * (1 + (T.heat[lv] - 1) * t.heat) * pw * dt, true, 'laser');
+      hurt(e, T.dmg[lv] * (1 + (T.heat[lv] - 1) * t.heat) * pw * dt, true, t);
       if (e.dead) t.tg = null;
       continue;
     }
@@ -1625,7 +1658,8 @@ function step(dt) {
         for (const e of S.foes) {
           if (e.dead || e.fly) continue;
           const dx = e.x - t.x, dy = e.y - t.y; if (dx * dx + dy * dy > R * R) continue;
-          any = true; e.slowA = e.slowT > 0 ? Math.max(e.slowA, T.slow[lv]) : T.slow[lv]; e.slowT = 1.1; hurt(e, T.dmg[lv] * pw, false, 'frost');
+          markSupport(t, e);
+          any = true; e.slowA = e.slowT > 0 ? Math.max(e.slowA, T.slow[lv]) : T.slow[lv]; e.slowT = 1.1; hurt(e, T.dmg[lv] * pw, false, t);
         }
         if (any) { ring(t.x, t.y, R, T.color, .5); t.cd = T.rate[lv]; t.flash = .2; sfx('frost'); }
       }
@@ -1639,7 +1673,7 @@ function step(dt) {
     if (t.cd > 0) continue;
     t.cd = T.rate[lv]; t.flash = .1;
     const mx = t.x + Math.cos(t.ang) * .38, my = t.y + Math.sin(t.ang) * .38;
-    if (T.kind === 'bullet') { S.shots.push({ k: 'b', x: mx, y: my, tg: e, tx: e.x, ty: e.y, dmg: T.dmg[lv] * pw, c: T.color }); sfx('pulse'); }
+    if (T.kind === 'bullet') { S.shots.push({ owner: t, k: 'b', x: mx, y: my, tg: e, tx: e.x, ty: e.y, dmg: T.dmg[lv] * pw, c: T.color }); sfx('pulse'); }
     else if (T.kind === 'eclipse') {
       const dmg = T.dmg[lv] * pw;
       if (t.spec === 1) {
@@ -1647,15 +1681,15 @@ function step(dt) {
         const lead = Math.hypot(e.x - t.x, e.y - t.y) / BLADE_SPEED;
         const [px, py] = posAt(e.d + foeSpeed(e) * lead, e.pi, e.fly);
         const angle = Math.atan2(py - t.y, px - t.x);
-        S.shots.push({ k: 'moon', sx: t.x, sy: t.y, x: t.x, y: t.y, angle, range: R, d: 0, hit: new Set(), dmg });
+        S.shots.push({ owner: t, k: 'moon', sx: t.x, sy: t.y, x: t.x, y: t.y, angle, range: R, d: 0, hit: new Set(), dmg });
       } else {
-        S.shots.push({ k: 'ninja', x: t.x, y: t.y, tg: e, tx: e.x, ty: e.y, dmg, c: T.color });
+        S.shots.push({ owner: t, k: 'ninja', x: t.x, y: t.y, tg: e, tx: e.x, ty: e.y, dmg, c: T.color });
       }
       sfx('eclipse');
     }
     else if (T.kind === 'star') {
       const dmg = T.dmg[lv] * pw;
-      const shoot = target => S.shots.push({ k: 'star', x: t.x, y: t.y - .1, sx: t.x, sy: t.y - .1,
+      const shoot = target => S.shots.push({ owner: t, k: 'star', x: t.x, y: t.y - .1, sx: t.x, sy: t.y - .1,
         tg: target, tx: target.x, ty: target.y, dmg, c: T.color });
       shoot(e);
       if (t.spec === 0) {
@@ -1668,29 +1702,29 @@ function step(dt) {
           // A split caused by the blast must not hit the newborn skitters too.
           S.foes.forEach(o => {
             if (!o.dead && !o.phased && o.d >= 0 && (o.x - t.x) ** 2 + (o.y - t.y) ** 2 <= R * R)
-              hurt(o, dmg * .5, false, 'star');
+              hurt(o, dmg * .5, false, t);
           });
         }
       }
       sfx('star');
     }
     else if (T.kind === 'beam') {
-      hurt(e, T.dmg[lv] * pw, true, 'rail');
+      hurt(e, T.dmg[lv] * pw, true, t);
       S.fx.push({ k: 'beam', x: mx, y: my, x2: e.x, y2: e.y, armor: e.D.armor ? e.D.r : 0, c: T.color, t: 0, life: .26 });
       ring(mx, my, .25, T.color, .2); sfx('rail');
     }
     else if (T.kind === 'shell') {
       const [px, py] = posAt(e.d + foeSpeed(e) * .8, e.pi);
-      S.shots.push({ k: 's', sx: mx, sy: my, tx: px, ty: py, t: 0, dur: .8, dmg: T.dmg[lv] * pw, rad: T.splash[lv], c: T.color }); sfx('mortar');
+      S.shots.push({ owner: t, k: 's', sx: mx, sy: my, tx: px, ty: py, t: 0, dur: .8, dmg: T.dmg[lv] * pw, rad: T.splash[lv], c: T.color }); sfx('mortar');
     } else if (T.kind === 'chain') {
       const hit = [e]; let cur = e, dmg = T.dmg[lv] * pw;
       const pts = [[t.x, t.y - .2], [e.x, e.y]];
-      hurt(e, dmg, false, 'arc');
+      hurt(e, dmg, false, t);
       for (let i = 1; i < T.chain[lv]; i++) {
         let nx = null, nd = 1.7 * 1.7;
         for (const o of S.foes) { if (o.dead || o.phased || hit.includes(o)) continue; const dd = (o.x - cur.x) ** 2 + (o.y - cur.y) ** 2; if (dd < nd) { nd = dd; nx = o; } }
         if (!nx) break;
-        dmg *= .85; hit.push(nx); pts.push([nx.x, nx.y]); hurt(nx, dmg, false, 'arc'); cur = nx;
+        dmg *= .85; hit.push(nx); pts.push([nx.x, nx.y]); hurt(nx, dmg, false, t); cur = nx;
       }
       S.fx.push({ k: 'zap', pts, c: T.color, t: 0, life: .25 }); sfx('arc');
     }
@@ -1705,8 +1739,7 @@ function step(dt) {
       if (d <= v + .1) {
         s.done = true;
         if (!s.tg.dead) {
-          const src = s.k === 'b' ? 'pulse' : s.k === 'ninja' ? 'eclipse' : 'star';
-          hurt(s.tg, s.dmg, false, src); burst(s.tx, s.ty, s.c, 3); sfx('hit');
+          hurt(s.tg, s.dmg, false, s.owner); burst(s.tx, s.ty, s.c, 3); sfx('hit');
         }
       }
       else { s.px = s.x; s.py = s.y; s.x += dx / d * v; s.y += dy / d * v; }
@@ -1715,7 +1748,7 @@ function step(dt) {
       if (Math.random() < .5) { const f = s.t / s.dur; S.fx.push({ k: 'smoke', x: s.sx + (s.tx - s.sx) * f, y: s.sy + (s.ty - s.sy) * f - Math.sin(f * Math.PI) * 1.2, t: 0, life: .5 }); }
       if (s.t >= s.dur) {
         s.done = true;
-        for (const e of S.foes) if (!e.dead && !e.fly && (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2 <= s.rad * s.rad) hurt(e, s.dmg, false, 'mortar');
+        for (const e of S.foes) if (!e.dead && !e.fly && (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2 <= s.rad * s.rad) hurt(e, s.dmg, false, s.owner);
         S.fx.push({ k: 'boom', x: s.tx, y: s.ty, r: s.rad, c: s.c, t: 0, life: .4 });
         S.shake = Math.max(S.shake, .08); sfx('boom');
       }
@@ -3259,7 +3292,8 @@ const SAVE_KEY = 'dustline-save';
 function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ id: LV.id, diff: S.diff, endless: !!S.endless, wave: S.wave, cash: S.cash, lives: S.lives, maxLives: S.maxLives, kills: S.kills, t: S.t, started: S.started, built: S.built, ups: S.ups, leaks: S.leaks, sold: S.sold,
-      towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent, t.spec, t.charge]) }));
+      retired: S.retired, partialStats: S.partialStats,
+      towers: S.towers.map(t => [t.type, t.gx, t.gy, t.lv, t.aim, t.spent, t.spec, t.charge, t.stats]) }));
   } catch (e) {}
 }
 function loadSave() {
@@ -3279,11 +3313,13 @@ function resumeGame() {
   S.maxLives = g.maxLives ?? 20;
   if (g.endless) { S.wave = g.wave; enterEndless(); }
   Object.assign(S, { wave: g.wave, cash: g.cash, lives: g.lives, kills: g.kills, t: g.t, started: g.started, built: g.built || {}, ups: g.ups || 0, leaks: g.leaks || {}, sold: g.sold || 0, timer: WAVE_GAP });
-  for (const [type, x, y, lv, aim, spent, spec, charge] of g.towers) {
+  S.partialStats = g.partialStats || !g.retired;
+  S.retired = g.retired || [];
+  for (const [type, x, y, lv, aim, spent, spec, charge, stats] of g.towers) {
     // Keep already purchased towers from earlier rosters. New purchases still go through build().
     const T = TOWERS[type];
     if (!T || (!roster().includes(type) && type !== 'star' && type !== 'eclipse') || !canBuild(x, y)) continue;
-    const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim, flash: 0, born: -9 };
+    const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim, flash: 0, born: -9, stats: tally(stats) };
     if (lv === 2 && spec != null && SPECS[type] && SPECS[type][spec]) { t.spec = spec; t.T = specT(T, spec); }
     if (type === 'star' && spec === 1) t.charge = charge || 0;
     S.towers.push(t); S.grid.set(x + ',' + y, t);
@@ -3495,6 +3531,26 @@ function retryTip() {
   }
   return `<p><b>${subject} cost you ${lost} ${lost === 1 ? 'life' : 'lives'}.</b> ${advice}</p>`;
 }
+function towerReport() {
+  const towers = [...S.towers, ...S.retired].sort((a, b) => b.stats.damage - a.stats.damage);
+  if (!towers.length) return '';
+  const peak = towers[0].stats.damage || 1;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const rows = towers.map(({type, lv, gx, gy, spec, sold, stats}) => {
+    const T = TOWERS[type], name = SPECS[type]?.[spec]?.name;
+    const support = type === 'frost' ? 'slowed' : type === 'beacon' ? 'revealed' : '';
+    return `<tr><td><b style="color:${T.color}">${T.short}</b> L${+lv + 1}${sold ? ' · Sold' : ''}
+      <small>${String.fromCharCode(65 + +gx)}${+gy + 1}${name ? ' · ' + name : ''}</small>
+      ${support ? `<small class="support">${fmt(stats.helped)} ${support}</small>` : ''}</td>
+      <td>${fmt(stats.damage)}<div class="meter" style="width:${100 * stats.damage / peak}%"></div></td>
+      <td>${fmt(stats.kills)}</td></tr>`;
+  }).join('');
+  return `<details class="tower-report"><summary>Tower stats</summary>
+    ${S.partialStats ? '<p>Older save · counts start at the first resume after the update.</p>' : ''}
+    <table><thead><tr><th>Tower</th><th>Damage</th><th>Kills</th></tr></thead><tbody>${rows}</tbody></table>
+    <p>A1 is the top left. Damage includes shields. Slows and reveals count each alien once per tower.</p></details>`;
+}
+
 function showOverlay(kind) {
   const box = $('ovbox'); ovKind = kind;
   const runsBtn = loadRuns().length ? '<button id="runs" class="alt">Your runs</button>' : '';
@@ -3518,16 +3574,16 @@ function showOverlay(kind) {
     const reached = S.cleared, best = endlessBest(LV.id, S.diff); newAch.push(...checkAch());
     const result = reached > S.bestAtStart && reached === best ? ' New personal best!' :
       best && best >= reached ? ' Your best is ' + waveText(best) + '.' : '';
-    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you cleared ${waveText(reached)} and destroyed ${S.kills} aliens.${result}</p>${retryTip()}<button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
+    box.innerHTML = `<h2>Endless run over</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you cleared ${waveText(reached)} and destroyed ${S.kills} aliens.${result}</p>${retryTip()}${towerReport()}<button id="endl">Try endless again</button><button id="menu" class="alt">All levels</button>${runsBtn}`;
   } else if (kind === 'lose') {
     pushRun(snapshot('lose')); clearSave();
-    box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.</p>${retryTip()}<button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
+    box.innerHTML = `<h2>The colony fell</h2>${achHtml()}<p>${LV.name} (${diffOf().name}): you held out until wave ${S.wave} of ${WAVES.length} and destroyed ${S.kills} aliens.</p>${retryTip()}${towerReport()}<button id="ovgo">Try again</button><button id="menu" class="alt">All levels</button>${runsBtn || '<button id="runs" class="alt">Your runs</button>'}`;
   } else if (kind === 'win') {
     pushRun(snapshot('win')); clearSave();
     const best = endlessBest(LV.id, S.diff);
     const n = starsFor(S.lives, S.maxLives); saveStars(LV.id, n); saveBeat(LV.id, diffOf().rank); newAch.push(...checkAch());
     const offer = S.diff === 'hard' && nightmareOpen(LV);
-    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${night ? nightBadge : ''}${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.maxLives === 1 ? 'a perfect defense' : S.lives + ' of ' + S.maxLives + ' lives left'}.${n < 3 ? ' Keep at least ' + lifeText(Math.ceil(S.maxLives * .9)) + ' for 3 stars.' : ''}${hasNext || night ? '' : ' That was the last level. You saved every colony!'}</p>
+    box.innerHTML = `<h2>${LV.name} saved</h2><div class="stars">${starTxt(n)}</div>${night ? nightBadge : ''}${achHtml()}<p>All ${WAVES.length} waves beaten on ${diffOf().name} with ${S.maxLives === 1 ? 'a perfect defense' : S.lives + ' of ' + S.maxLives + ' lives left'}.${n < 3 ? ' Keep at least ' + lifeText(Math.ceil(S.maxLives * .9)) + ' for 3 stars.' : ''}${hasNext || night ? '' : ' That was the last level. You saved every colony!'}</p>${towerReport()}
       ${hasNext ? `<button id="ovgo">Next: ${LEVELS[LEVEL + 1].name}</button>` : ''}${offer ? '<button id="playNightmare">Play Nightmare · 1 life</button>' : ''}<button id="endless" class="alt">Keep going: endless mode${best ? ' · best ' + best : ''}</button>${hasNext ? '<button id="restart" class="alt">Play again</button>' : '<button id="ovgo">Play again</button>'}<button id="menu" class="alt">All levels</button><button id="runs" class="alt">Your runs</button>`;
   }
   $('ov').hidden = false; $('ov').scrollTop = 0; box.scrollTop = 0;
