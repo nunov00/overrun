@@ -35,7 +35,7 @@ Apply every [release check](README.md#balance-changes). Verify relevant regressi
 
 ## Release
 
-Every merge to `main` publishes to GitHub Pages. Check the full diff and eligibility first. Codex may merge only verified, in-scope, low-risk, reversible changes by either designer without further approval. Never merge unrelated work. Verify Pages for that commit before recording the designer or advancing the next map.
+Pushes to `main` publish to GitHub Pages except when only the root `BACKLOG.md` changes. Verify the saved queue and absence of a Pages run for backlog-only changes. Mixed changes and manual releases still publish. Check the full diff and eligibility first. Codex may merge only verified, in-scope, low-risk, reversible changes by either designer without further approval. Never merge unrelated work. For releases, verify Pages for that commit before recording the designer or advancing the next map.
 
 ## Exceptions
 
