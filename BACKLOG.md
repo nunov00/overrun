@@ -14,7 +14,6 @@ None.
 
 ## Ready
 
-- **Tower performance statistics** — Players can see the battle result but may struggle to tell which towers contributed most. After a battle, let them inspect damage and kills per tower, including support contributions such as enemies slowed or revealed. Use this to compare tower choices. Check totals after upgrades, sales and resuming a saved game.
 - **Smarter targeting** — When a wave combines ground and flying enemies or support aliens, players need more control over what a tower attacks. Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when a preferred target is absent and saved aim settings.
 - **Distinct environments** — Several campaign maps share a similar visual palette; new environments should make progression feel distinct without hiding tactical information. Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
 - **Telling maps apart** — Check all maps for visual overlap. Start with Rust Flats and Ashen Pass, Twin Canyons and Glass Run, and Ochre Drift and Rust Terrace. Use landmarks or colour changes so players can tell each pair apart at 320 pixels without reading the names.
@@ -49,6 +48,7 @@ None.
 
 ## Done
 
+- **Tower performance statistics** — Open Tower stats on a Campaign or Endless result to compare damage, kills, slows and reveals by placement. Tested both specialisations of all nine towers, a sale with a shot in flight, replacement on the same tile and offline resume at 320 and 390 pixels. All 120 older checkpoint combinations reopened. Older saves count contributions from resume.
 - **Air coverage preview** — Lilac dashes trace each flight path in range during placement and selection. On Tidal Lock, Rail showed both lanes at 320 pixels and Frost showed only the road at 390 pixels. Verified upgrades, zoom, cancellation and resume.
 - **Nightmare on levels 6, 7 and 14 (b20)** — Dust Sea adds a Splitter, Shattered Basin tests a second flight from the left and Hourglass Rift tests both wings. On seeds 901–1000 the experienced pair won 11, 22 and 20 of 200 respectively. Keep the shops and other difficulties unchanged.
 - **Tower reviews** — Both designers now review every fifth level and every tower change through the existing comparison. The level 15 review tested all nine towers and both final upgrades in 3,700 wave trials. Frost showed strong value on the test boards. Check full campaign outcomes before considering a price change.

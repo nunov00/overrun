@@ -195,6 +195,10 @@ Design references for earlier experiments include [damage coverage in Defense Gr
 
 ## Run history
 
+Open **Tower stats** on the result screen to compare individual placements, highest damage first. A1 is the top left tile. Damage counts health and shields removed, rounded for display. The hit that finishes an alien earns the kill. Frost counts distinct aliens slowed and Beacon counts distinct Shades it reveals. Boosted damage goes to the attacking tower.
+
+Upgrades keep the same row. Sold towers keep their own totals, including hits that land after the sale. Totals follow the current battle through checkpoints and continuing into Endless. Older saves start counting at resume. The breakdown stays out of the run archive and export.
+
 Every attempt is saved in the player's browser: when it started, whether it was won, lost or left unfinished, the wave reached, lives left, kills, time played, which defenses were built and upgraded, and how many lives each alien type took. "Your runs" on the start and end screens lists them with a summary, and "Copy all runs" copies the full data as JSON so it can be shared to help tune the balance. Each record carries a balance tag so data from different tunings can be told apart.
 
 ## Counter tips
