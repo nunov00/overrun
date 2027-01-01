@@ -88,6 +88,11 @@ button:disabled{opacity:.45;cursor:default}
 #stats span{background:var(--panel2);border-radius:8px;padding:3px 6px;color:var(--dim)}
 #stats span b{color:var(--ink);display:block;font-size:14px;white-space:nowrap}
 #stats em{color:var(--acid);font-style:normal}
+@media(max-width:480px){
+  #stats span{padding:3px 2px;text-align:center}
+  #stats span b{font-size:12px}
+  #stats em{display:block}
+}
 #acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}
 #up{background:#173a4a;border-color:#2b7fa0;font-weight:700}
 #up:not(:disabled){background:#2a5a10;border-color:#6fbf2a;color:#f2ffe0}
@@ -100,6 +105,11 @@ button:disabled{opacity:.45;cursor:default}
 #specs button small{display:block;font-size:11px;font-weight:400;opacity:.85}
 #specs button:disabled{background:#173a4a;border-color:#2b7fa0;color:#9fb3c8}
 #acts button{white-space:nowrap;padding:0 6px}
+#aimBox{position:relative;display:grid;align-content:center;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:14px}
+#aimBox small{color:var(--dim);font-size:12px}
+#aimBox:focus-within{outline:2px solid var(--mint)}
+#aim{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#aim:disabled{cursor:default}
 #x{width:44px;padding:0;flex:none}
 #ov{
   position:fixed;top:0;right:0;bottom:0;left:0;z-index:21;background:#120810d9;
@@ -330,7 +340,14 @@ body{background:radial-gradient(120% 70% at 50% 0%,#15143c 0%,var(--bg) 62%)}
       <header><canvas id="iic" width="76" height="76"></canvas><div><h3 id="iname"></h3><p id="idesc"></p></div><button id="x" aria-label="Close">&#x2715;</button></header>
       <div id="stats"></div>
       <div id="specs" hidden><p>Level 3: pick a specialty</p><div><button id="sp0"></button><button id="sp1"></button></div></div>
-      <div id="acts"><button id="up"></button><button id="sell"></button><button id="aim"></button></div>
+      <div id="acts"><button id="up"></button><button id="sell"></button><label id="aimBox">
+        <small id="aimTitle" aria-hidden="true">Aim ▾</small><b id="aimValue" aria-hidden="true"></b>
+        <select id="aim" aria-label="Tower aim">
+          <option value="first">First</option><option value="strong">Strongest</option><option value="last">Last</option>
+          <option value="flyers" id="airAim">Flyers first</option><option value="healers">Healers first</option>
+          <option value="colony">Closest to colony</option>
+        </select>
+      </label></div>
     </div>
   </div>
   <div id="dock">
@@ -1289,7 +1306,7 @@ const TIPS = {
   leviathan: 'the Sky Leviathan releases Skyrays. Upgrade ✈ defenses along the dotted path.',
   skyray: 'skyrays fly over the road. Place defenses marked ✈ along the dotted path.',
   queen: 'the hive queen is huge and armored and keeps spawning skitters. Upgraded rail lances bring her down.',
-  mender: 'menders heal the aliens around them. Set a defense to Aim: strong, or burst them down before they reach the pack.',
+  mender: 'menders heal the aliens around them. Choose Healers first to cut off their support.',
   aegis: 'aegis aliens carry a shield that soaks up hits. One zap from an arc coil pops it, then everything hurts again.',
   shade: 'shades are cloaked: defenses can\'t aim at them unless a Beacon is in range. Frost and mortar blasts still hit them.',
   laser: 'New defense: the laser prism locks on and burns hotter the longer it holds one alien. Great against big, slow ones.',
@@ -1297,8 +1314,10 @@ const TIPS = {
   jammer: 'jammers silence defenses touching the road. Two tiles back is safe, and Beacons keep working.',
   upgrade: 'tap a defense with a green arrow to upgrade it. At level 3, choose a specialty.'
 };
-const AIMS = ['first', 'strong', 'last'];
-const AIM_LABEL = { first: 'Aim: first', strong: 'Aim: strong', last: 'Aim: last' };
+const AIM_LABEL = { first: 'First', strong: 'Strong', last: 'Last', flyers: 'Flyers', healers: 'Healers', colony: 'Colony' };
+function validAim(T, aim) {
+  return Object.hasOwn(AIM_LABEL, aim) && (aim !== 'flyers' || T.air) ? aim : T.kind === 'beam' ? 'strong' : 'first';
+}
 
 /* ---------- Sound ----------
    Everything is synthesised live with Web Audio: no audio files. Sound effects and music
@@ -1543,12 +1562,16 @@ function ring(x, y, r, c, life) { S.fx.push({ k: 'r', x, y, r, c, t: 0, life });
 
 /* ---------- Simulation ---------- */
 function pickTarget(t, range, skip) {
-  let best = null, bv = -Infinity;
+  let best = null, bv = -Infinity, preferred = false;
   for (const e of S.foes) {
     if (e === skip || e.dead || e.phased || e.d < 0 || (e.fly && !t.T.air)) continue;
     const dx = e.x - t.x, dy = e.y - t.y; if (dx * dx + dy * dy > range * range) continue;
-    const v = t.aim === 'first' ? e.d : t.aim === 'last' ? -e.d : e.hp;
-    if (v > bv) { bv = v; best = e; }
+    // Within a preferred group, or when none qualify, use the original First rule.
+    const priority = t.aim === 'flyers' ? e.fly : t.aim === 'healers' && !!e.D.heal;
+    if (preferred && !priority) continue;
+    const v = t.aim === 'colony' ? e.d - (e.fly ? SKY : ROUTES)[e.pi].total
+      : t.aim === 'strong' ? e.hp : t.aim === 'last' ? -e.d : e.d;
+    if (priority !== preferred || v > bv) { preferred = priority; bv = v; best = e; }
   }
   return best;
 }
@@ -3074,7 +3097,12 @@ function refreshUI(force) {
       if (show) for (const i of [0, 1]) { const b = $('sp' + i); b.innerHTML = `${sp[i].name} · ${T.cost[nx]}<small>${sp[i].desc}</small>`; b.disabled = S.cash < T.cost[nx]; }
       up.classList.toggle('nudge', !learned && !!nx && S.cash >= T.cost[nx]);
       $('sell').textContent = 'Sell +' + Math.floor(t.spent * .7);
-      const aim = $('aim'); aim.textContent = AIM_LABEL[t.aim]; aim.disabled = T.kind === 'aura' || T.kind === 'boost'; if (T.kind === 'aura' || T.kind === 'boost') aim.textContent = 'Area';
+      const aim = $('aim');
+      aim.disabled = T.kind === 'aura' || T.kind === 'boost';
+      $('airAim').disabled = !T.air;
+      aim.value = t.aim;
+      $('aimTitle').hidden = aim.disabled;
+      $('aimValue').textContent = aim.disabled ? 'Area' : AIM_LABEL[t.aim];
     }
   }
   // hint line: what to do next, the next wave and a tip. It sits at the bottom of the board,
@@ -3179,11 +3207,17 @@ $('spdtip').onclick = () => { spdTipAt = 1; refreshUI(); };
 $('up').onclick = () => { const t = S.sel; if (t && t.lv === 1 && SPECS[t.type]) { pickSpec = !pickSpec; specFor = t; refreshUI(true); } else upgrade(t); };
 for (const i of [0, 1]) $('sp' + i).onclick = () => { const t = S.sel; if (t) { upgrade(t, i); refreshUI(true); } };
 $('sell').onclick = () => sell(S.sel);
-$('aim').onclick = () => { const t = S.sel; if (!t) return; t.aim = AIMS[(AIMS.indexOf(t.aim) + 1) % AIMS.length]; refreshUI(); };
+$('aim').onchange = () => {
+  const t = S.sel;
+  if (!t || $('aim').disabled) return;
+  t.aim = validAim(t.T, $('aim').value);
+  refreshUI();
+};
 $('wave').onclick = () => launch();
 $('spd').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; if (!spedUp) { spedUp = true; try { localStorage.setItem('dustline-sped', '1'); } catch (e) {} } refreshUI(); };
 $('pz').onclick = () => { audioOn(); showOverlay('pause'); };
 addEventListener('keydown', ev => {
+  if (ev.target === $('aim')) return; // Space opens the selector without launching a wave.
   if (!$('ov').hidden) {
     const activate = ev.key === 'Enter' || ev.key === ' ';
     if (activate && ev.target.closest?.('button, summary')) return;
@@ -3319,7 +3353,7 @@ function resumeGame() {
     // Keep already purchased towers from earlier rosters. New purchases still go through build().
     const T = TOWERS[type];
     if (!T || (!roster().includes(type) && type !== 'star' && type !== 'eclipse') || !canBuild(x, y)) continue;
-    const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim, flash: 0, born: -9, stats: tally(stats) };
+    const t = { type, T, lv, x: x + .5, y: y + .5, gx: x, gy: y, cd: 0, ang: -Math.PI / 2, spent, aim: validAim(T, aim), flash: 0, born: -9, stats: tally(stats) };
     if (lv === 2 && spec != null && SPECS[type] && SPECS[type][spec]) { t.spec = spec; t.T = specT(T, spec); }
     if (type === 'star' && spec === 1) t.charge = charge || 0;
     S.towers.push(t); S.grid.set(x + ',' + y, t);

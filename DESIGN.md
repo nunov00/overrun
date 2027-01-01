@@ -105,7 +105,9 @@ Pulse, Arc, Rail, Laser, Star Spinner and Eclipse can hit flyers. Look for ✈ o
 
 Pick a tower, then hold and slide over free tiles to preview its reach. Tap a built tower to check its current range. Solid lines show the stretches of road it covers. Lilac dashes show the parts of each flight path it can hit.
 
-Each attacking defense can be set to aim at the **first** alien on the road, the **strongest**, or the **last**.
+Tap **Aim** on an attacking defense to choose its next target. **First** and **Last** compare distance travelled. **Strongest** picks the most remaining health. **Closest to colony** compares distance left along each road or flight path, so a short route can take priority even when another alien has travelled farther.
+
+**Flyers first** and **Healers first** pick the first eligible flyer or healer, falling back to First when none is in range. Ground-only mortars cannot choose flyers. Lasers finish their current lock before choosing again. Checkpoints keep each tower’s aim.
 
 ## Aliens
 
@@ -203,7 +205,7 @@ Every attempt is saved in the player's browser: when it started, whether it was 
 
 ## Counter tips
 
-Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, aim: strong for menders, arc coils for aegis shields, beacons for shades and a step back from the road for jammers. If a player has six or more defenses and has never upgraded, the tip explains the green arrow and the level-three choice.
+Between waves the hint line names what is coming and gives one tip for the toughest alien in it: rail lances for armored brutes and the queen, frost and mortars for wraiths (they still hit phased wraiths), arc coils and mortars for skitter swarms and splitters, Healers first for menders, arc coils for aegis shields, beacons for shades and a step back from the road for jammers. If a player has six or more defenses and has never upgraded, the tip explains the green arrow and the level-three choice.
 
 ## Balance testing
 
