@@ -14,7 +14,6 @@ None.
 
 ## Ready
 
-- **Smarter targeting** — When a wave combines ground and flying enemies or support aliens, players need more control over what a tower attacks. Offer flyers first, healers first and closest to the colony alongside existing aim options. Test mixed waves on unequal routes, fallback when a preferred target is absent and saved aim settings.
 - **Distinct environments** — Several campaign maps share a similar visual palette; new environments should make progression feel distinct without hiding tactical information. Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
 - **Telling maps apart** — Check all maps for visual overlap. Start with Rust Flats and Ashen Pass, Twin Canyons and Glass Run, and Ochre Drift and Rust Terrace. Use landmarks or colour changes so players can tell each pair apart at 320 pixels without reading the names.
 - **Reading tower ranks** — Players currently need the tower panel to confirm its level or final specialisation. Make levels 1, 2 and 3 easy to distinguish on the board without opening the panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
@@ -39,6 +38,7 @@ None.
 
 ## Blocked
 
+- **Smarter targeting** — Give attacking towers Flyers first, Healers first and Closest to colony for mixed waves. The prototype passes unequal paths, fallback and saved settings. Hold release for a balance decision. On Shattered Basin Nightmare, Assault won 0 of 40 with each existing aim and 40 of 40 with either Flyers first or Closest to colony on seeds 401–440. Decide how to preserve the challenge before retesting all maps and modes.
 - **Native sharing on both phones** — Android remains unverified. The simulated share sheet received only the game title and public link and reopened after cancellation. On a physical Android phone, open the installed game and tap Share Overrun in Settings. Check the title and link, cancel without sending, retry and confirm the menu and game still work.
 - **Home Screen test on iOS and Android** — The remaining device check is on Android. Simulated prompt dismissal and retry passed. All 120 map, difficulty and mode combinations restored the first checkpoint in a fresh game. Watch a new player find Install in Chrome without coaching, then dismiss the prompt and retry. Check the guide, large text, screen reader, rotation and browser fallback. Open the installed game online and confirm Share replaces Install. Clear a wave there, close the game, reopen in airplane mode and resume the same run. Record the browser and any friction.
 
