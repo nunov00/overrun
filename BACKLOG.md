@@ -14,7 +14,6 @@ None.
 
 ## Ready
 
-- **Distinct environments** — Several campaign maps share a similar visual palette; new environments should make progression feel distinct without hiding tactical information. Give the campaign recognisable landscapes such as volcanic terrain, ice fields, abandoned industrial sites and alien jungles. Pilot one setting and check that roads, enemies and effects stay clear at double speed on a phone.
 - **Telling maps apart** — Check all maps for visual overlap. Start with Rust Flats and Ashen Pass, Twin Canyons and Glass Run, and Ochre Drift and Rust Terrace. Use landmarks or colour changes so players can tell each pair apart at 320 pixels without reading the names.
 - **Reading tower ranks** — Players currently need the tower panel to confirm its level or final specialisation. Make levels 1, 2 and 3 easy to distinguish on the board without opening the panel. Test silhouettes and rank marks on Pulse and Eclipse at 320 pixels, including both final specialisations, then check the rest of the roster.
 - **Sort towers by cost** — In every map and mode, show available towers from left to right by increasing purchase price. Use current prices so new towers and price changes sort automatically. Keep the existing order for ties and match number keys to the visible cards. Verify all current shops, including after resuming a game. Keep tower prices and availability unchanged.
@@ -48,6 +47,7 @@ None.
 
 ## Done
 
+- **Distinct environments** — Ashen Pass now has basalt build tiles, glowing lava seams and an ice-blue road to distinguish it from Rust Flats. Checked waves 8 and 9 at 2× in 320 and 390 px portrait previews. The other 14 backgrounds matched pixel for pixel, all four difficulties and Endless gave the same results, and 120 existing checkpoint cases resumed offline.
 - **Tower performance statistics** — Open Tower stats on a Campaign or Endless result to compare damage, kills, slows and reveals by placement. Tested both specialisations of all nine towers, a sale with a shot in flight, replacement on the same tile and offline resume at 320 and 390 pixels. All 120 older checkpoint combinations reopened. Older saves count contributions from resume.
 - **Air coverage preview** — Lilac dashes trace each flight path in range during placement and selection. On Tidal Lock, Rail showed both lanes at 320 pixels and Frost showed only the road at 390 pixels. Verified upgrades, zoom, cancellation and resume.
 - **Nightmare on levels 6, 7 and 14 (b20)** — Dust Sea adds a Splitter, Shattered Basin tests a second flight from the left and Hourglass Rift tests both wings. On seeds 901–1000 the experienced pair won 11, 22 and 20 of 200 respectively. Keep the shops and other difficulties unchanged.

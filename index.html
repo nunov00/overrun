@@ -945,7 +945,7 @@ const LEVELS = [
       }
     },
     towers: ['pulse', 'frost', 'arc', 'mortar', 'rail', 'laser', 'beacon', 'star', 'eclipse'],
-    theme: {crystal: '#7dfff0', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39']},
+    theme: {volcanic: true, crystal: '#a4ebff', ground: ['#2c1020', '#3d1a1c'], road: ['#8f5b45', '#a8705a', '#7d4a39']},
     paths: [[[1.5, -0.8], [1.5, 1.5], [7.5, 1.5], [7.5, 3.5], [2.5, 3.5], [2.5, 6.5], [7.5, 6.5], [7.5, 10.5], [4.5, 10.5], [4.5, 11.4]]],
     waves: [
       [['drone', 7, 0.99, 0]],
@@ -1819,6 +1819,61 @@ function makeBg() {
   bg = document.createElement('canvas'); bg.width = Math.round(COLS * TS * DPR); bg.height = Math.round(ROWS * TS * DPR); bgTS = TS;
   const g = bg.getContext('2d'); g.setTransform(TS * DPR, 0, 0, TS * DPR, 0, 0);
   const R = rng(7 + LEVEL * 101), nc = accent(), px = TS * DPR;
+  if (LV.theme.volcanic) drawBasalt(g, R);
+  else drawDeck(g, R, nc, px);
+  drawRoad(g, R, nc, px);
+}
+
+// Ashen Pass: lava shows through chipped edges, leaving the centre of each build tile clear.
+function drawBasalt(g, R) {
+  g.fillStyle = '#220f19'; g.fillRect(0, 0, COLS, ROWS);
+  for (const [x, y, r] of [[5, 0, 2.4], [8.7, 4.8, 2], [1, 4, 2.5], [4, 5, 1.7], [2, 9, 3], [5.8, 9, 1.8], [9, 12, 2.7]]) {
+    const heat = g.createRadialGradient(x, y, 0, x, y, r);
+    heat.addColorStop(0, '#ffad44'); heat.addColorStop(.23, '#fd5b21');
+    heat.addColorStop(.55, '#a62c20'); heat.addColorStop(1, '#79152600');
+    g.fillStyle = heat; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    // Dark fragments float in the hottest seams.
+    g.fillStyle = '#551527aa';
+    for (let i = 0; i < 60; i++) {
+      const u = x + R() * 2 - 1, v = y + R() * 2 - 1;
+      g.beginPath(); g.moveTo(u, v); g.lineTo(u + R() * .16, v - .05);
+      g.lineTo(u + .04, v + R() * .08); g.fill();
+    }
+  }
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    if (ROAD.has(x + ',' + y)) continue;
+    g.save(); g.translate(x + .5, y + .5);
+    // Uneven basalt columns, with a dark lip and a cool upper facet.
+    const cut = () => .09 + R() * .29, edge = () => .38 + R() * .1;
+    const rock = [[-cut(), -edge()], [cut(), -edge()], [edge(), -cut()], [edge(), cut()],
+      [cut(), edge()], [-cut(), edge()], [-edge(), cut()], [-edge(), -cut()]];
+    g.beginPath();
+    for (const [u, v] of rock) g.lineTo(u, v);
+    g.closePath(); g.strokeStyle = '#120c16'; g.lineWidth = .032; g.stroke();
+    g.fillStyle = '#100e1b'; g.fill();
+    const top = g.createLinearGradient(-.25, -.45, .2, .4);
+    top.addColorStop(0, mixHex('#393344', '#523437', R()));
+    top.addColorStop(.48, '#241f2e'); top.addColorStop(1, '#141423');
+    g.translate(0, -.025); g.scale(.94, .9);
+    g.beginPath();
+    for (const [u, v] of rock) g.lineTo(u, v);
+    g.closePath(); g.fillStyle = top; g.fill();
+    g.strokeStyle = '#ffa37a46'; g.lineWidth = .018; g.stroke();
+    g.beginPath(); g.moveTo(...rock[7]); g.lineTo(...rock[0]); g.lineTo(...rock[1]);
+    g.lineTo(-.1 + R() * .2, -.25); g.closePath(); g.fillStyle = '#ffe2c014'; g.fill();
+    // A fracture catches the light along one side of the column.
+    const [a, b] = rock[Math.floor(R() * rock.length)];
+    g.beginPath(); g.moveTo(a, b); g.lineTo(a * .55 - b * .28, b * .55 + a * .28);
+    g.lineTo(a * .32, b * .32); g.lineTo(a * .63 - b * .22, b * .63 + a * .22);
+    g.lineTo(a + b * .18, b - a * .18); g.fillStyle = '#0f0c1c99'; g.fill();
+    // Recessed socket for a tower.
+    g.beginPath(); g.arc(0, .025, .25, 0, 2 * Math.PI);
+    g.fillStyle = '#0b0b1966'; g.fill(); g.strokeStyle = '#bdb7e42b'; g.stroke();
+    g.restore();
+  }
+}
+
+function drawDeck(g, R, nc, px) {
   // night ground, faintly tinted with the level's colours
   const grd = g.createLinearGradient(0, 0, 0, ROWS); grd.addColorStop(0, mixHex(LV.theme.ground[0], NEON.bg, .7)); grd.addColorStop(1, mixHex(LV.theme.ground[1], NEON.bg, .78));
   g.fillStyle = grd; g.fillRect(0, 0, COLS, ROWS);
@@ -1906,6 +1961,10 @@ function makeBg() {
     const q = g.createRadialGradient(x, y - .3, 0, x, y - .3, .22); q.addColorStop(0, NEON.pink + '99'); q.addColorStop(1, NEON.pink + '00'); g.fillStyle = q; g.fillRect(x - .22, y - .52, .44, .44);
     g.fillStyle = '#ffd0e0'; g.beginPath(); g.arc(x, y - .3, .022, 0, 6.283); g.fill();
   }
+}
+
+function drawRoad(g, R, nc, px) {
+  const fine = px >= 44;
   // ---- light-trail road ----
   const road = () => { g.beginPath(); for (const P of PATHS) { g.moveTo(P[0][0], P[0][1]); for (const p of P.slice(1)) g.lineTo(p[0], p[1]); } };
   g.lineJoin = 'round'; g.lineCap = 'round';
